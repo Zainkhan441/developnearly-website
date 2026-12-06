@@ -214,8 +214,8 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       },
     ],
     budgetOptions: [
-      { label: "Under $100", target: 90 },
-      { label: "$100 – $300", target: 250 },
+      { label: "Under $150", target: 140 },
+      { label: "$150 – $300", target: 250 },
       { label: "$300 – $600", target: 500 },
       { label: "$600 – $1,000", target: 850 },
       { label: "$1,000+", target: 1500 },
@@ -231,10 +231,6 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       {
         q: "Can I get a free sample first?",
         a: "Yes. Send us your script, voiceover or footage and we will edit a free 30 second to 1 minute sample, so you can judge our work before paying anything. The sample comes with a watermark",
-      },
-      {
-        q: "Do you edit for faceless YouTube channels?",
-        a: "Yes, most of our work is faceless: story videos, list videos, explainers and sports videos. We build them from your script and voiceover with stock footage, B-roll and text animation",
       },
       {
         q: "What do I need to send you?",
@@ -253,8 +249,8 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
         a: "Yes. Start with the free sample or the Essential package, and move to a monthly plan once you like the results",
       },
       {
-        q: "Do you work with clients outside Pakistan?",
-        a: "Yes, we work with creators and brands worldwide, fully remote, in English",
+        q: "Where are your clients based?",
+        a: "We work with creators and brands in the US, UK, Canada and Europe, fully remote, in English, and we reply in your time zone",
       },
     ],
   },
@@ -376,8 +372,8 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
         a: "Yes. We help you pick a domain and set up hosting. You pay those fees directly, so everything stays in your name",
       },
       {
-        q: "Do you work with clients outside Pakistan?",
-        a: "Yes, we work with businesses worldwide, fully remote, in English",
+        q: "Where are your clients based?",
+        a: "We work with businesses in the US, UK, Canada and Europe, fully remote, in English",
       },
     ],
   },
@@ -461,8 +457,8 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 
 // Per-video rates used only to work out how many videos a budget covers.
 // The package price itself always follows the budget.
-const BASE_LONG_UNIT = 27; // one long-form edit, 10–20 min
-const BASE_SHORT_UNIT = 7.2; // one Short / Reel / TikTok
+const BASE_LONG_UNIT = 90; // one long-form edit, 10–20 min
+const BASE_SHORT_UNIT = 18; // one Short / Reel / TikTok
 const SHORT_FIRST = new Set(["shorts", "reels", "tiktok", "facebook"]);
 const SHORT_LABEL: Record<string, string> = {
   shorts: "YouTube Shorts",

@@ -83,11 +83,11 @@ export default function Footer({ year, servicePage = false, choice }: { year: nu
             <div className="col-span-2 sm:col-span-1">
               <h3 className="text-xs font-semibold tracking-[0.2em] text-mist">CONTACT</h3>
               <a
-                href="mailto:developnearly@gmail.com"
+                href="mailto:zain@developnearly.online"
                 className="mt-4 flex min-w-0 items-center gap-2 text-sm text-white/85 transition-colors hover:text-bright"
               >
                 <Mail className="h-4 w-4 shrink-0 text-bright" />
-                <span className="min-w-0 break-all">developnearly@gmail.com</span>
+                <span className="min-w-0 break-all">zain@developnearly.online</span>
               </a>
               <a
                 href={waLink(introMessage(choice))}

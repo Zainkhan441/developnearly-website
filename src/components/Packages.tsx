@@ -1,8 +1,8 @@
 "use client";
 
-import { BadgePercent, Check, Gift, Scale, ShieldCheck, Sparkles } from "lucide-react";
+import { BadgePercent, Check, Gift, ShieldCheck, Sparkles } from "lucide-react";
 import type { Choice } from "../data/services";
-import { FREE_SAMPLE, NON_PAYMENT_RULES, PAYMENT_RULES, REVISIONS, SERVICES, buildPackages } from "../data/services";
+import { FREE_SAMPLE, PAYMENT_RULES, REVISIONS, SERVICES, buildPackages } from "../data/services";
 import { discountMessage, packageMessage, waLink } from "../data/whatsapp";
 import CustomBuilder from "./CustomBuilder";
 import Reveal from "./Reveal";
@@ -158,30 +158,12 @@ export default function Packages({ choice }: { choice: Choice }) {
               ))}
             </ol>
 
-            <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-              <h4 className="flex items-center gap-2.5 font-display text-lg font-bold text-white">
-                <Scale className="h-5 w-5 text-bright" />
-                Keeping it fair for everyone
-              </h4>
-              <p className="mt-2 text-[15px] leading-relaxed text-mist">
-                We trust our clients, that is why you pay after the work. We hope we never need
-                the rules below. They are only here to keep things fair for both sides
-              </p>
-              <ul className="mt-4 space-y-2.5">
-                {NON_PAYMENT_RULES[choice.service].map((rule) => (
-                  <li key={rule} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-white/85">
-                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-bright" />
-                    {rule}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-sm text-mist">
-                Thanks for understanding. These rules are what let us offer pay after delivery to everyone. See our{" "}
-                <a href="/terms" className="font-semibold text-bright underline-offset-4 hover:underline">
-                  Terms of Service
-                </a>
-              </p>
-            </div>
+            <p className="mt-5 text-sm text-mist">
+              The full-quality file is unlocked once the video is paid. Full details in our{" "}
+              <a href="/terms" className="font-semibold text-bright underline-offset-4 hover:underline">
+                Terms of Service
+              </a>
+            </p>
           </div>
         </Reveal>
 

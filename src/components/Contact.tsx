@@ -10,7 +10,7 @@ import WhatsAppIcon from "./WhatsAppIcon";
 import { WHATSAPP_DISPLAY as WHATSAPP_NUMBER, introMessage, waLink } from "../data/whatsapp";
 
 
-const CONTACT_EMAIL = "developnearly@gmail.com";
+const CONTACT_EMAIL = "zain@developnearly.online";
 
 interface FormState {
   name: string;
