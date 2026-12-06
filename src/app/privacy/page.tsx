@@ -37,8 +37,8 @@ export default async function PrivacyPage() {
             <h2 className="font-display text-2xl font-bold text-white">How it is sent</h2>
             <p className="mt-3">
               Submitting the form sends your inquiry straight to our email inbox at{" "}
-              <a href="mailto:developnearly@gmail.com" className="font-medium text-bright hover:underline">
-                developnearly@gmail.com
+              <a href="mailto:zain@developnearly.online" className="font-medium text-bright hover:underline">
+                zain@developnearly.online
               </a>
               , we do not use a third-party form service, and your details are only
               used to reply to your inquiry
@@ -66,8 +66,8 @@ export default async function PrivacyPage() {
             <p className="mt-3">
               If you have any questions about this policy, or you would like us to delete
               an inquiry you sent, email us at{" "}
-              <a href="mailto:developnearly@gmail.com" className="font-medium text-bright hover:underline">
-                developnearly@gmail.com
+              <a href="mailto:zain@developnearly.online" className="font-medium text-bright hover:underline">
+                zain@developnearly.online
               </a>
             </p>
           </section>

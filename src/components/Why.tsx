@@ -11,7 +11,7 @@ const PRINCIPLES: Record<ServiceKey, Array<{ icon: LucideIcon; title: string; te
   video: [
     { icon: Sparkles, title: "Retention-First Editing", text: "Every cut, caption and sound effect is there to keep viewers watching to the end" },
     { icon: Target, title: "Your Channel's Style", text: "We study your channel and edit in the style your audience already loves" },
-    { icon: Cpu, title: "Fast Turnaround", text: "Shorts in about 48 hours and long videos in a few days, so you never miss an upload" },
+    { icon: Cpu, title: "On-Time Delivery", text: "We agree on a delivery date with you and stick to it, so you never miss an upload" },
     { icon: ScanSearch, title: "Attention to Detail", text: "Clean audio, smooth cuts and no typos in captions, from the first frame to the last" },
     { icon: MessagesSquare, title: "Easy to Work With", text: "Send files on Google Drive, get updates on WhatsApp, ask for changes any time" },
     { icon: TrendingUp, title: "Built to Grow Your Channel", text: "Strong hooks and pacing that help your videos get more views and subscribers" },

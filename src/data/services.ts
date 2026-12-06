@@ -214,8 +214,8 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       },
     ],
     budgetOptions: [
-      { label: "Under $100", target: 90 },
-      { label: "$100 – $300", target: 250 },
+      { label: "Under $150", target: 140 },
+      { label: "$150 – $300", target: 250 },
       { label: "$300 – $600", target: 500 },
       { label: "$600 – $1,000", target: 850 },
       { label: "$1,000+", target: 1500 },
@@ -233,16 +233,8 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
         a: "Yes. Send us your script, voiceover or footage and we will edit a free 30 second to 1 minute sample, so you can judge our work before paying anything. The sample comes with a watermark",
       },
       {
-        q: "Do you edit for faceless YouTube channels?",
-        a: "Yes, most of our work is faceless: story videos, list videos, explainers and sports videos. We build them from your script and voiceover with stock footage, B-roll and text animation",
-      },
-      {
         q: "What do I need to send you?",
         a: "For faceless videos, your script and voiceover, plus a few videos you like. For anything else, your raw footage. Everything can go through Google Drive",
-      },
-      {
-        q: "How fast is delivery?",
-        a: "Shorts and Reels in about 48 hours, long videos in 3–4 days. Monthly clients get priority",
       },
       {
         q: "How many revisions do I get?",
@@ -253,8 +245,8 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
         a: "Yes. Start with the free sample or the Essential package, and move to a monthly plan once you like the results",
       },
       {
-        q: "Do you work with clients outside Pakistan?",
-        a: "Yes, we work with creators and brands worldwide, fully remote, in English",
+        q: "Where are your clients based?",
+        a: "We work with creators and brands in the US, UK, Canada and Europe, fully remote, in English, and we reply in your time zone",
       },
     ],
   },
@@ -356,10 +348,6 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
     faqs: [
       PAY_FAQ,
       {
-        q: "How long does a website take?",
-        a: "Once we have your content, a landing page takes about 5–7 days, a business website 1–2 weeks and an online store 2–3 weeks",
-      },
-      {
         q: "Will my website work on phones?",
         a: "Yes, every site is designed mobile-first and tested on phones, tablets and computers",
       },
@@ -376,8 +364,8 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
         a: "Yes. We help you pick a domain and set up hosting. You pay those fees directly, so everything stays in your name",
       },
       {
-        q: "Do you work with clients outside Pakistan?",
-        a: "Yes, we work with businesses worldwide, fully remote, in English",
+        q: "Where are your clients based?",
+        a: "We work with businesses in the US, UK, Canada and Europe, fully remote, in English",
       },
     ],
   },
@@ -461,8 +449,8 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 
 // Per-video rates used only to work out how many videos a budget covers.
 // The package price itself always follows the budget.
-const BASE_LONG_UNIT = 27; // one long-form edit, 10–20 min
-const BASE_SHORT_UNIT = 7.2; // one Short / Reel / TikTok
+const BASE_LONG_UNIT = 90; // one long-form edit, 10–20 min
+const BASE_SHORT_UNIT = 18; // one Short / Reel / TikTok
 const SHORT_FIRST = new Set(["shorts", "reels", "tiktok", "facebook"]);
 const SHORT_LABEL: Record<string, string> = {
   shorts: "YouTube Shorts",
@@ -534,7 +522,7 @@ function videoPackage(target: number, purpose: string, name: string, tagline: st
   if (!shortsOnly && longs && (raw >= 400 || (opts.quality === "premium" && raw >= 150))) features.push("Thumbnail for every long video");
   if (raw >= 700 || (opts.quality === "premium" && raw >= 250)) features.push("Motion graphics & custom animations");
   if (raw >= 250) features.push("One dedicated editor");
-  features.push(raw >= 600 ? "Priority, same-week delivery" : shortsOnly || longs === 0 ? "Delivered in 2–3 days" : "Delivered in 3–4 days");
+  if (raw >= 600) features.push("Priority support");
   features.push(`${REVISIONS} free revisions on every video`);
   return { name, price: usd(price), value: price, per, tagline, features };
 }
@@ -577,8 +565,6 @@ function webPackage(target: number, purpose: string, name: string, tagline: stri
   if (price >= 4000) features.push("Advanced SEO & speed optimization");
   if (price >= 4000) features.push("Dedicated project manager & strategy calls");
   features.push(price >= 1200 ? `${price >= 2500 ? 3 : 1} month${price >= 2500 ? "s" : ""} of free updates after launch` : "Speed & security setup");
-  const days = actual < 300 ? "5–7 days" : actual < 800 ? "1–2 weeks" : actual < 1500 ? "2–3 weeks" : "3–5 weeks";
-  features.push(`Ready in ${days}`);
   features.push(`${REVISIONS} free revisions`);
   return { name, price: usd(actual), value: actual, per: store || actual >= 1200 ? "starting" : undefined, tagline, features };
 }

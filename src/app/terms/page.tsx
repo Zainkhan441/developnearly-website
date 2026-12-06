@@ -116,8 +116,8 @@ export default async function TermsPage() {
             <h2 className="font-display text-2xl font-bold text-white">Contact us</h2>
             <p className="mt-3">
               Questions about these terms can be sent to{" "}
-              <a href="mailto:developnearly@gmail.com" className="font-medium text-bright hover:underline">
-                developnearly@gmail.com
+              <a href="mailto:zain@developnearly.online" className="font-medium text-bright hover:underline">
+                zain@developnearly.online
               </a>
             </p>
           </section>

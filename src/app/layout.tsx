@@ -17,7 +17,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "DevelopNearly | Creative Digital Agency",
+  title: "DevelopNearly | YouTube Video Editing & Websites",
   description:
     "DevelopNearly is a creative digital agency that helps creators and businesses grow online",
   metadataBase: new URL("https://developnearly.online"),
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "DevelopNearly | Creative Digital Agency",
+    title: "DevelopNearly | YouTube Video Editing & Websites",
     description:
       "DevelopNearly is a creative digital agency that helps creators and businesses grow online",
     type: "website",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DevelopNearly | Creative Digital Agency",
+    title: "DevelopNearly | YouTube Video Editing & Websites",
     description:
       "DevelopNearly is a creative digital agency that helps creators and businesses grow online",
     images: ["/og.png"],
@@ -56,7 +56,7 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "DevelopNearly",
   url: "https://developnearly.online",
-  email: "developnearly@gmail.com",
+  email: "zain@developnearly.online",
   description:
     "DevelopNearly is a creative digital agency that helps creators and businesses grow online",
 };
