@@ -237,10 +237,6 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
         a: "For faceless videos, your script and voiceover, plus a few videos you like. For anything else, your raw footage. Everything can go through Google Drive",
       },
       {
-        q: "How fast is delivery?",
-        a: "Shorts and Reels in about 48 hours, long videos in 3–4 days. Monthly clients get priority",
-      },
-      {
         q: "How many revisions do I get?",
         a: `Every video includes ${REVISIONS} free revisions, so you are happy with the final cut before you upload`,
       },
@@ -351,10 +347,6 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
     ],
     faqs: [
       PAY_FAQ,
-      {
-        q: "How long does a website take?",
-        a: "Once we have your content, a landing page takes about 5–7 days, a business website 1–2 weeks and an online store 2–3 weeks",
-      },
       {
         q: "Will my website work on phones?",
         a: "Yes, every site is designed mobile-first and tested on phones, tablets and computers",
@@ -530,7 +522,7 @@ function videoPackage(target: number, purpose: string, name: string, tagline: st
   if (!shortsOnly && longs && (raw >= 400 || (opts.quality === "premium" && raw >= 150))) features.push("Thumbnail for every long video");
   if (raw >= 700 || (opts.quality === "premium" && raw >= 250)) features.push("Motion graphics & custom animations");
   if (raw >= 250) features.push("One dedicated editor");
-  features.push(raw >= 600 ? "Priority, same-week delivery" : shortsOnly || longs === 0 ? "Delivered in 2–3 days" : "Delivered in 3–4 days");
+  if (raw >= 600) features.push("Priority support");
   features.push(`${REVISIONS} free revisions on every video`);
   return { name, price: usd(price), value: price, per, tagline, features };
 }
@@ -573,8 +565,6 @@ function webPackage(target: number, purpose: string, name: string, tagline: stri
   if (price >= 4000) features.push("Advanced SEO & speed optimization");
   if (price >= 4000) features.push("Dedicated project manager & strategy calls");
   features.push(price >= 1200 ? `${price >= 2500 ? 3 : 1} month${price >= 2500 ? "s" : ""} of free updates after launch` : "Speed & security setup");
-  const days = actual < 300 ? "5–7 days" : actual < 800 ? "1–2 weeks" : actual < 1500 ? "2–3 weeks" : "3–5 weeks";
-  features.push(`Ready in ${days}`);
   features.push(`${REVISIONS} free revisions`);
   return { name, price: usd(actual), value: actual, per: store || actual >= 1200 ? "starting" : undefined, tagline, features };
 }

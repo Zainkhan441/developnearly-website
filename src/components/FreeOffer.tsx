@@ -20,7 +20,7 @@ const COPY = {
     sub: "Send us a script, voiceover or raw footage. We edit a 30 second to 1 minute sample for free, and you decide if you like it.",
     steps: [
       { icon: Link2, title: "Share a link", text: "Google Drive, Dropbox or YouTube, anything works" },
-      { icon: Clock, title: "We edit it in 48 hours", text: "In the style you pick, with music and captions" },
+      { icon: Clock, title: "We edit it", text: "In the style you pick, with music and captions" },
       { icon: Check, title: "You decide", text: "Love it? Let's work. Not for you? No hard feelings" },
     ],
     linkLabel: "Link to your script, voiceover or footage",
@@ -35,10 +35,10 @@ const COPY = {
   web: {
     eyebrow: "FREE HOMEPAGE MOCKUP",
     title: "See your new website before you decide",
-    sub: "Tell us about your business. We design a free homepage mockup in 48 hours, so you can see exactly what you would get.",
+    sub: "Tell us about your business. We design a free homepage mockup, so you can see exactly what you would get.",
     steps: [
       { icon: Link2, title: "Share your business", text: "Your current website, or just your business name" },
-      { icon: Clock, title: "We design it in 48 hours", text: "A real homepage design, made for your business" },
+      { icon: Clock, title: "We design it", text: "A real homepage design, made for your business" },
       { icon: Check, title: "You decide", text: "Like it? We build it. If not, it costs you nothing" },
     ],
     linkLabel: "Your current website, or your business name",
@@ -150,7 +150,7 @@ export default function FreeOffer({ choice }: { choice: Choice }) {
                     </span>
                     <p className="mt-5 font-display text-2xl font-bold text-white">Request received</p>
                     <p className="mt-2 text-[15px] leading-relaxed text-mist">
-                      {c.done} <span className="text-white">{sentTo}</span> within 48 hours.
+                      {c.done} <span className="text-white">{sentTo}</span>.
                     </p>
                     <a
                       href={waLink(`${c.wa}${link.trim()}`)}
