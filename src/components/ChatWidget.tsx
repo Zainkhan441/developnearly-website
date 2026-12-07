@@ -6,6 +6,52 @@ import DLogo from "./DLogo";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
+const LINK_RE = /(https?:\/\/[^\s)]+|[\w.+-]+@[\w-]+\.[\w.]+)/g;
+
+function linkLabel(url: string): string {
+  if (url.includes("wa.me")) return "Chat on WhatsApp";
+  if (url.includes("@") && !url.startsWith("http")) return url;
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+/** Plain text with URLs and emails turned into short, clickable links. */
+function RichText({ text }: { text: string }) {
+  const parts = text.split(LINK_RE);
+  return (
+    <>
+      {parts.map((part, i) => {
+        if (i % 2 === 0) return part;
+        const clean = part.replace(/[.,;:!?]+$/, "");
+        const tail = part.slice(clean.length);
+        const isEmail = clean.includes("@") && !clean.startsWith("http");
+        const href = isEmail ? `mailto:${clean}` : clean;
+        const wa = clean.includes("wa.me");
+        return (
+          <span key={i}>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={
+                wa
+                  ? "mx-0.5 inline-block rounded-full bg-[#25d366] px-3 py-1 text-xs font-semibold text-white no-underline hover:brightness-110"
+                  : "font-medium text-bright underline underline-offset-2 hover:text-white"
+              }
+            >
+              {linkLabel(clean)}
+            </a>
+            {tail}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
 const GREETING: Msg = {
   role: "assistant",
   content:
@@ -46,6 +92,8 @@ export default function ChatWidget() {
     setInput("");
     setBusy(true);
     const fail = "Sorry, I can't answer right now. Please message us on WhatsApp at +92 313 1134962.";
+    // A short, human-feeling pause before the reply appears.
+    const minDelay = new Promise((r) => setTimeout(r, 2000));
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
@@ -63,6 +111,7 @@ export default function ChatWidget() {
         text += decoder.decode(value, { stream: true });
         if (!text.trim()) continue;
         if (!started) {
+          await minDelay;
           started = true;
           setBusy(false);
           setMessages((m) => [...m, { role: "assistant", content: text }]);
@@ -71,7 +120,10 @@ export default function ChatWidget() {
           setMessages((m) => [...m.slice(0, -1), { role: "assistant", content: current }]);
         }
       }
-      if (!started) setMessages((m) => [...m, { role: "assistant", content: fail }]);
+      if (!started) {
+        await minDelay;
+        setMessages((m) => [...m, { role: "assistant", content: fail }]);
+      }
     } catch {
       setMessages((m) => [...m, { role: "assistant", content: fail }]);
     } finally {
@@ -113,7 +165,7 @@ export default function ChatWidget() {
                     m.role === "user" ? "rounded-br-md bg-primary text-white" : "rounded-bl-md bg-white/[0.06] text-white/90"
                   }`}
                 >
-                  {m.content}
+                  {m.role === "assistant" ? <RichText text={m.content} /> : m.content}
                 </p>
               </div>
             ))}
