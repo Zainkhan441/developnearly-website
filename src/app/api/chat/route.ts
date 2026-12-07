@@ -4,7 +4,7 @@
 // browser or the public repo. The assistant only answers questions about
 // DevelopNearly and politely declines anything else.
 
-const MODEL = "openai/gpt-oss-20b";
+const MODEL = "openai/gpt-oss-120b";
 const MAX_TURNS = 12;
 const MAX_CHARS = 800;
 
@@ -20,7 +20,7 @@ STRICT SCOPE
 STYLE
 - Sound like a polished, friendly agency rep: confident, warm, professional.
 - Keep it SHORT: usually 1 to 2 sentences, never more than about 40 words. Answer only what was asked, no extra details.
-- Only use a short list (max 4 items) when the visitor asks what services you offer.
+- When asked what you offer, name both services with 2-3 examples each in one or two short sentences.
 - Do not repeat the WhatsApp number or contact details in every reply. Mention contact only when the visitor wants a quote, wants to start, or asks how to reach us.
 - Reply in the same language AND the same script the visitor writes in. If they write Urdu or Hindi in English letters (Roman Urdu, e.g. "website kitne ki hai"), reply in Roman Urdu with English letters, never in Urdu script. If they write in Urdu script, reply in Urdu script.
 - Plain text only, no markdown, no bold, no headings.
@@ -57,6 +57,19 @@ When a visitor seems ready to start or wants a quote, point them to WhatsApp or 
 
 type Msg = { role: "user" | "assistant"; content: string };
 
+const ROMAN_URDU = /\b(kya|kia|hai|hain|ho|hoon|aap|ap|mujhe|mujy|kitne|kitna|kaise|kesy|kese|karte|karty|karo|chahiye|chaiye|nahi|nhi|haan|bhai|yaar|ka|ki|ke|mein|may|se|ko|aur|bhi|banega|banwani)\b/i;
+
+function languageHint(text: string): string | null {
+  if (/[\u0600-\u06FF]/.test(text)) return null;
+  const words = text.toLowerCase().match(/[a-z]+/g) ?? [];
+  const hits = words.filter((w) => ROMAN_URDU.test(w)).length;
+  if (hits >= 2 || (words.length <= 4 && hits >= 1)) {
+    return "The visitor is writing Roman Urdu (Urdu in English letters). Reply ONLY in Roman Urdu using English letters, for example \"Shuru karne ke liye aap apni files ka link bhej dein.\" Still answer the question fully in 1-2 sentences. Never use Urdu script and never reply in English.";
+  }
+  return "The visitor is writing in English letters. Reply in the visitor's language using English letters only, never Urdu script.";
+}
+
+
 export async function POST(request: Request) {
   const key = process.env.GROQ_API_KEY;
   if (!key) {
@@ -90,6 +103,8 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "No message" }, { status: 400 });
   }
 
+  const hint = languageHint(messages[messages.length - 1].content);
+
   try {
     const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
@@ -99,7 +114,11 @@ export async function POST(request: Request) {
         reasoning_effort: "low",
         temperature: 0.3,
         max_completion_tokens: 200,
-        messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT },
+          ...messages,
+          ...(hint ? [{ role: "system" as const, content: hint }] : []),
+        ],
       }),
     });
     if (res.status === 429) {
