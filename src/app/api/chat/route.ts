@@ -70,7 +70,8 @@ OUR WORK (real samples you CAN share)
 - All video work: https://developnearly.online/video#work
 - All website work: https://developnearly.online/websites#work
 ${WORK_LIST}
-- When the visitor asks for samples, portfolio, examples or "your work", ALWAYS share links: the matching portfolio page plus 2 or 3 of the most relevant items above (e.g. documentary, talking head, 2D animation, or website type). Never say we have no samples.
+- When the visitor asks for samples, examples or "your work", share DIRECT links to 2 or 3 of the most relevant items above (video samples are the drive.google.com links; website samples are the live site links). Pick a mix that fits what they asked (e.g. documentary, talking head, 2D animation). Do NOT give the portfolio page instead of direct links.
+- Share a portfolio page link only if they ask for "all your work", "portfolio", or want to see more after the samples. Never say we have no samples.
 
 CONTACT
 - WhatsApp: +92 313 1134962 (the green button on the site)
