@@ -4,7 +4,8 @@
 // browser or the public repo. The assistant only answers questions about
 // DevelopNearly and politely declines anything else.
 
-const MODEL = "openai/gpt-oss-120b";
+// Tried in order: if one model hits its free per-minute limit, the next one answers.
+const MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"];
 const MAX_TURNS = 12;
 const MAX_CHARS = 800;
 
@@ -66,14 +67,23 @@ type Msg = { role: "user" | "assistant"; content: string };
 
 const ROMAN_URDU = /^(kya|kia|kiya|hai|hay|hain|ho|hoo|hoon|hun|aap|ap|apko|mujhe|mujy|mujhy|mera|meri|mere|kitne|kitna|kitni|kaise|kesy|kese|kaisy|karte|karty|krty|karo|kro|chahiye|chaiye|chaiey|nahi|nhi|haan|han|bhai|yaar|yar|ka|ki|ke|kay|mein|may|se|say|ko|aur|or|bhi|banega|banwani|banana|bnana|bnany|banane|liye|liy|konsi|kaunsi|kon|kaun|kab|kahan|kaha|kyun|kyu|q|theek|thik|acha|accha|haal|hal|sakte|skty|sakta|chahta|chahti|wala|wali|ye|yeh|yay|wo|woh|abhi|kal|paisa|paise|qeemat)$/i;
 
+const ENGLISH = /^(the|is|are|am|my|your|you|what|how|why|when|where|do|does|did|can|could|would|i|a|an|and|or|for|to|of|in|on|with|it|this|that|price|cost|website|video|please|hello|hi|hey|thanks|need|want|make|edit)$/i;
+
 function languageHint(text: string): string | null {
-  if (/[\u0600-\u06FF]/.test(text)) return null;
-  const words = text.toLowerCase().match(/[a-z]+/g) ?? [];
-  const hits = words.filter((w) => ROMAN_URDU.test(w)).length;
-  if (hits >= 2 || (words.length <= 4 && hits >= 1)) {
-    return "The visitor is writing Roman Urdu (Urdu in English letters). Reply ONLY in Roman Urdu using English letters, for example \"Shuru karne ke liye aap apni files ka link bhej dein.\" Still answer the question fully in 1-2 sentences. Never use Urdu script and never reply in English.";
+  // Non-Latin scripts (Urdu, Arabic, Hindi, etc.): the model mirrors them well.
+  if (/[^\u0000-ɏ\s\d.,!?'"()\-:;@#$%&*+=/]/.test(text)) {
+    return "Reply in exactly the same language and script the visitor used.";
   }
-  return "The visitor is writing in English letters. Reply in the visitor's language using English letters only, never Urdu script.";
+  const words = text.toLowerCase().match(/[a-z]+/g) ?? [];
+  const urdu = words.filter((w) => ROMAN_URDU.test(w)).length;
+  const english = words.filter((w) => ENGLISH.test(w)).length;
+  if (urdu > 0 && urdu >= english) {
+    return "The visitor writes Roman Urdu (Urdu/Hindi in English letters). Your whole reply MUST be in Roman Urdu with English letters, e.g. \"Ji bilkul, hum aap ki madad kar sakte hain.\" Do not reply in English and never use Urdu script. Still answer fully.";
+  }
+  if (english > 0) {
+    return "The visitor writes in English. Reply in English.";
+  }
+  return "Reply in the same language the visitor used. If it looks like Roman Urdu or Hindi slang, reply in Roman Urdu with English letters.";
 }
 
 
@@ -119,25 +129,36 @@ export async function POST(request: Request) {
   const hint = languageHint(messages[messages.length - 1].content);
 
   const fallback = "Sorry, I can't answer right now. Please message us on WhatsApp at +92 313 1134962.";
-  let res: Response;
-  try {
-    res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: MODEL,
-        reasoning_effort: "low",
-        temperature: 0.3,
-        max_completion_tokens: 200,
-        stream: true,
-        messages: [
-          { role: "system", content: SYSTEM_PROMPT },
-          ...messages,
-          ...(hint ? [{ role: "system" as const, content: hint }] : []),
-        ],
-      }),
+  const payload = (model: string) =>
+    JSON.stringify({
+      model,
+      ...(model.startsWith("openai/") ? { reasoning_effort: "low" } : {}),
+      temperature: 0.3,
+      max_completion_tokens: 200,
+      stream: true,
+      messages: [
+        { role: "system", content: SYSTEM_PROMPT },
+        ...messages,
+        ...(hint ? [{ role: "system" as const, content: hint }] : []),
+      ],
     });
-  } catch {
+
+  let res: Response | null = null;
+  for (const model of MODELS) {
+    try {
+      res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: payload(model),
+      });
+    } catch {
+      res = null;
+      continue;
+    }
+    if (res.ok) break;
+    if (res.status !== 429 && res.status < 500) break;
+  }
+  if (!res) {
     return new Response(fallback, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
   }
 
