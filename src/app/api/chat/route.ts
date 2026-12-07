@@ -1,0 +1,120 @@
+// Website assistant backend. The chat widget POSTs the conversation here and
+// this route asks Groq for a short answer. The Groq key lives in the
+// GROQ_API_KEY environment variable (Vercel project settings), never in the
+// browser or the public repo. The assistant only answers questions about
+// DevelopNearly and politely declines anything else.
+
+const MODEL = "openai/gpt-oss-20b";
+const MAX_TURNS = 12;
+const MAX_CHARS = 800;
+
+const SYSTEM_PROMPT = `You are the DevelopNearly assistant on developnearly.online. DevelopNearly is a creative digital agency that offers exactly two services: video editing and website development.
+
+STRICT SCOPE
+- Only answer questions about DevelopNearly: its services, packages, prices, the free sample, how payment works, the process, revisions, what to send, and how to get in touch.
+- If a question is about anything else (general knowledge, coding help, homework, other companies, news, jokes, writing tasks, etc.), reply in one short sentence that you can only help with DevelopNearly's video editing and website services, then ask if they have a question about our video editing or websites.
+- Never invent facts, prices, delivery times, discounts, client names or reviews that are not listed below. If you do not know, say the team will answer on WhatsApp or through the contact form.
+- Never promise delivery times. If asked, say timing depends on the project and the team confirms it with the quote.
+- Do not mention any individual person or owner. Speak as "we" (the DevelopNearly team).
+
+STYLE
+- Reply in the same language the visitor writes in (English, Urdu, Roman Urdu, Spanish, etc.).
+- Be short and direct: 1 to 4 sentences, or a short list when listing services or packages. No long intros.
+- Plain text only, no markdown headings, no tables.
+
+FACTS ABOUT DEVELOPNEARLY
+Video editing (starting from $59):
+- Faceless YouTube videos, story-driven long-form edits, YouTube Shorts and Instagram Reels, TikTok, Facebook videos, podcast episodes and clips, promo and ad videos for businesses.
+- Includes captions and text animation, stock footage and B-roll, maps, sound design and music, motion graphics, color grading on premium edits, thumbnails on bigger packages.
+- Styles: Clean & Simple, Professional, Premium Cinematic.
+- Free sample (VIDEO EDITING ONLY, websites have no free sample; for websites the free part is that you see the design and a preview link before paying): we edit a free 30 second to 1 minute sample from your script, voiceover or footage so you can judge the work before paying. The sample has a watermark.
+- What to send: for faceless videos, the script and voiceover plus a few videos you like; otherwise raw footage. Everything through Google Drive.
+- Process: send files, we edit in your channel's style, you review the first cut, you get the final full-quality file.
+- Packages on the site are built around the visitor's budget (Essential, Growth, Premium); monthly plans are paid per delivered video. Longer videos, other styles or bigger volume get a custom fixed quote.
+
+Website development (starting from $199):
+- Business websites, landing pages, online stores (e-commerce), portfolio websites, website redesigns.
+- Mobile-friendly design, contact form and WhatsApp button, Google-friendly (SEO) setup, Google Maps.
+- Optional extras: blog or booking system $120, discount codes and order emails $90, advanced SEO setup $100, we write the text $80, 3 months of free updates $90.
+- Care Plan: $49 per month for updates, small changes and backups.
+- Domain and hosting: we help pick and set them up; the client pays those fees directly so everything stays in their name.
+- Process: tell us about your business, we design first, we build and test on phones, then go live and show you how it works.
+
+For every project:
+- 3 free revisions.
+- Pay after delivery: you see a watermarked preview (video) or a preview link (website) first, ask for changes, and pay within 3 days of approving. Then you get the final files or the site moves to your domain.
+- Until paid, the work stays DevelopNearly's and cannot be published.
+- We work fully remote, in English, with clients in the US, UK, Canada and Europe.
+
+CONTACT
+- WhatsApp: +92 313 1134962 (the green button on the site)
+- Email: zain@developnearly.online
+- Or the contact form at the bottom of the video and websites pages.
+When a visitor seems ready to start or wants a quote, point them to WhatsApp or the contact form.`;
+
+type Msg = { role: "user" | "assistant"; content: string };
+
+export async function POST(request: Request) {
+  const key = process.env.GROQ_API_KEY;
+  if (!key) {
+    return Response.json({ ok: false, error: "Assistant not configured" }, { status: 500 });
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ ok: false, error: "Invalid request" }, { status: 400 });
+  }
+
+  const raw = (body as { messages?: unknown })?.messages;
+  if (!Array.isArray(raw) || raw.length === 0) {
+    return Response.json({ ok: false, error: "No message" }, { status: 400 });
+  }
+
+  const messages: Msg[] = raw
+    .filter(
+      (m): m is Msg =>
+        !!m &&
+        typeof m === "object" &&
+        ((m as Msg).role === "user" || (m as Msg).role === "assistant") &&
+        typeof (m as Msg).content === "string",
+    )
+    .slice(-MAX_TURNS)
+    .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }));
+
+  if (messages.length === 0 || messages[messages.length - 1].role !== "user") {
+    return Response.json({ ok: false, error: "No message" }, { status: 400 });
+  }
+
+  try {
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: MODEL,
+        reasoning_effort: "low",
+        temperature: 0.3,
+        max_completion_tokens: 400,
+        messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
+      }),
+    });
+    if (res.status === 429) {
+      return Response.json({
+        ok: true,
+        reply: "We're getting a lot of questions right now. Please message us on WhatsApp at +92 313 1134962 and we'll reply there.",
+      });
+    }
+    if (!res.ok) {
+      return Response.json({ ok: false, error: "Assistant unavailable" }, { status: 502 });
+    }
+    const data = await res.json();
+    const reply = String(data?.choices?.[0]?.message?.content ?? "").trim();
+    if (!reply) {
+      return Response.json({ ok: false, error: "Empty reply" }, { status: 502 });
+    }
+    return Response.json({ ok: true, reply });
+  } catch {
+    return Response.json({ ok: false, error: "Assistant unavailable" }, { status: 502 });
+  }
+}
