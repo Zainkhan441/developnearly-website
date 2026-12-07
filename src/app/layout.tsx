@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import ChatWidget from "../components/ChatWidget";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -88,6 +89,7 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
+        <ChatWidget />
       </body>
     </html>
   );
