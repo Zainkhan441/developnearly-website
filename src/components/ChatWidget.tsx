@@ -10,6 +10,9 @@ const LINK_RE = /(https?:\/\/[^\s)]+|[\w.+-]+@[\w-]+\.[\w.]+)/g;
 
 function linkLabel(url: string): string {
   if (url.includes("wa.me")) return "Chat on WhatsApp";
+  if (url.includes("#work")) return "See our work";
+  if (url.includes("drive.google.com") || url.includes("youtu")) return "Watch video";
+  if (url.includes(".vercel.app") || url.includes(".store")) return "View website";
   if (url.includes("@") && !url.startsWith("http")) return url;
   try {
     return new URL(url).hostname.replace(/^www\./, "");

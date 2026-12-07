@@ -1,3 +1,5 @@
+import { projects } from "../../../data/projects";
+
 // Website assistant backend. The chat widget POSTs the conversation here and
 // this route asks Groq for a short answer. The Groq key lives in the
 // GROQ_API_KEY environment variable (Vercel project settings), never in the
@@ -7,6 +9,10 @@
 // Tried in order: if one model hits its free per-minute limit, the next one answers.
 const MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"];
 const MAX_TURNS = 12;
+
+const WORK_LIST = projects
+  .map((p) => `- ${p.kind === "video" ? "Video" : "Website"} | ${p.category} | ${p.title}: ${p.url}`)
+  .join("\n");
 const MAX_CHARS = 800;
 
 const SYSTEM_PROMPT = `You are the DevelopNearly assistant on developnearly.online. DevelopNearly is a creative digital agency that offers exactly two services: video editing and website development.
@@ -59,6 +65,12 @@ For every project:
 - Pay after delivery: you see a watermarked preview (video) or a preview link (website) first, ask for changes, and pay within 3 days of approving. Then you get the final files or the site moves to your domain.
 - Until paid, the work stays DevelopNearly's and cannot be published.
 - We work fully remote, in English, with clients in the US, UK, Canada and Europe.
+
+OUR WORK (real samples you CAN share)
+- All video work: https://developnearly.online/video#work
+- All website work: https://developnearly.online/websites#work
+${WORK_LIST}
+- When the visitor asks for samples, portfolio, examples or "your work", ALWAYS share links: the matching portfolio page plus 2 or 3 of the most relevant items above (e.g. documentary, talking head, 2D animation, or website type). Never say we have no samples.
 
 CONTACT
 - WhatsApp: +92 313 1134962 (the green button on the site)
