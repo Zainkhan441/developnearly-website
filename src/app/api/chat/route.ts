@@ -70,6 +70,12 @@ function languageHint(text: string): string | null {
 }
 
 
+// Warm-up ping: the widget calls this when it opens so the first real
+// question does not wait for a cold start.
+export async function GET() {
+  return Response.json({ ok: true });
+}
+
 export async function POST(request: Request) {
   const key = process.env.GROQ_API_KEY;
   if (!key) {
@@ -105,8 +111,10 @@ export async function POST(request: Request) {
 
   const hint = languageHint(messages[messages.length - 1].content);
 
+  const fallback = "Sorry, I can't answer right now. Please message us on WhatsApp at +92 313 1134962.";
+  let res: Response;
   try {
-    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -114,6 +122,7 @@ export async function POST(request: Request) {
         reasoning_effort: "low",
         temperature: 0.3,
         max_completion_tokens: 200,
+        stream: true,
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
           ...messages,
@@ -121,22 +130,52 @@ export async function POST(request: Request) {
         ],
       }),
     });
-    if (res.status === 429) {
-      return Response.json({
-        ok: true,
-        reply: "We're getting a lot of questions right now. Please message us on WhatsApp at +92 313 1134962 and we'll reply there.",
-      });
-    }
-    if (!res.ok) {
-      return Response.json({ ok: false, error: "Assistant unavailable" }, { status: 502 });
-    }
-    const data = await res.json();
-    const reply = String(data?.choices?.[0]?.message?.content ?? "").trim();
-    if (!reply) {
-      return Response.json({ ok: false, error: "Empty reply" }, { status: 502 });
-    }
-    return Response.json({ ok: true, reply });
   } catch {
-    return Response.json({ ok: false, error: "Assistant unavailable" }, { status: 502 });
+    return new Response(fallback, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
   }
+
+  if (!res.ok || !res.body) {
+    const text =
+      res.status === 429
+        ? "We're getting a lot of questions right now. Please message us on WhatsApp at +92 313 1134962 and we'll reply there."
+        : fallback;
+    return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  }
+
+  // Turn Groq's server-sent events into a plain text stream of the answer,
+  // so the widget can show words as they arrive.
+  const upstream = res.body.getReader();
+  const decoder = new TextDecoder();
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      let buffer = "";
+      try {
+        for (;;) {
+          const { value, done } = await upstream.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = lines.pop() ?? "";
+          for (const line of lines) {
+            const t = line.trim();
+            if (!t.startsWith("data:")) continue;
+            const payload = t.slice(5).trim();
+            if (payload === "[DONE]") continue;
+            try {
+              const delta = JSON.parse(payload)?.choices?.[0]?.delta?.content;
+              if (typeof delta === "string" && delta) controller.enqueue(encoder.encode(delta));
+            } catch {
+              /* ignore partial lines */
+            }
+          }
+        }
+      } finally {
+        controller.close();
+      }
+    },
+  });
+  return new Response(stream, {
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+  });
 }

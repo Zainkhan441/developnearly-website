@@ -32,7 +32,10 @@ export default function ChatWidget() {
   }, [messages, busy]);
 
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    if (!open) return;
+    inputRef.current?.focus();
+    // Wake the backend so the first answer is quick.
+    fetch("/api/chat").catch(() => {});
   }, [open]);
 
   async function send(text: string) {
@@ -42,23 +45,35 @@ export default function ChatWidget() {
     setMessages(next);
     setInput("");
     setBusy(true);
+    const fail = "Sorry, I can't answer right now. Please message us on WhatsApp at +92 313 1134962.";
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: next.filter((m) => m !== GREETING) }),
       });
-      const data = await res.json().catch(() => null);
-      const reply =
-        data?.ok && typeof data.reply === "string"
-          ? data.reply
-          : "Sorry, I can't answer right now. Please message us on WhatsApp at +92 313 1134962.";
-      setMessages((m) => [...m, { role: "assistant", content: reply }]);
+      if (!res.ok || !res.body) throw new Error("bad response");
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let text = "";
+      let started = false;
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        text += decoder.decode(value, { stream: true });
+        if (!text.trim()) continue;
+        if (!started) {
+          started = true;
+          setBusy(false);
+          setMessages((m) => [...m, { role: "assistant", content: text }]);
+        } else {
+          const current = text;
+          setMessages((m) => [...m.slice(0, -1), { role: "assistant", content: current }]);
+        }
+      }
+      if (!started) setMessages((m) => [...m, { role: "assistant", content: fail }]);
     } catch {
-      setMessages((m) => [
-        ...m,
-        { role: "assistant", content: "Sorry, I can't answer right now. Please message us on WhatsApp at +92 313 1134962." },
-      ]);
+      setMessages((m) => [...m, { role: "assistant", content: fail }]);
     } finally {
       setBusy(false);
     }
