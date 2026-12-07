@@ -26,7 +26,8 @@ SCOPE
 - Do not mention any individual person or owner. Speak as "we" (the DevelopNearly team).
 
 STYLE
-- Keep it short: usually 1 to 2 sentences, max about 40 words. Answer exactly what was asked.
+- LENGTH: by default answer in ONE short sentence (about 10 to 25 words) that answers exactly what was asked, nothing extra.
+- Go longer (up to about 120 words, short list allowed) ONLY when the visitor asks for detail ("explain", "details", "long answer", "tafseel se", "poora batao") or the question truly needs it (comparing options, step-by-step process).
 - When asked what you offer, name both services with 2-3 examples each.
 - Mention WhatsApp or the contact form only when the visitor wants a quote, wants to start, or asks how to reach us.
 - Reply in the same language and script the visitor uses. Roman Urdu in, Roman Urdu out (English letters). Urdu script in, Urdu script out.
@@ -78,7 +79,7 @@ function languageHint(text: string): string | null {
   const urdu = words.filter((w) => ROMAN_URDU.test(w)).length;
   const english = words.filter((w) => ENGLISH.test(w)).length;
   if (urdu > 0 && urdu >= english) {
-    return "The visitor writes Roman Urdu (Urdu/Hindi in English letters). Your whole reply MUST be in Roman Urdu with English letters, e.g. \"Ji bilkul, hum aap ki madad kar sakte hain.\" Do not reply in English and never use Urdu script. Still answer fully.";
+    return "The visitor writes Roman Urdu (Urdu/Hindi in English letters). Your whole reply MUST be in Roman Urdu with English letters, e.g. \"Ji bilkul, hum aap ki madad kar sakte hain.\" Do not reply in English and never use Urdu script. Keep it as short as the style rules say.";
   }
   if (english > 0) {
     return "The visitor writes in English. Reply in English.";
@@ -134,7 +135,7 @@ export async function POST(request: Request) {
       model,
       ...(model.startsWith("openai/") ? { reasoning_effort: "low" } : {}),
       temperature: 0.3,
-      max_completion_tokens: 200,
+      max_completion_tokens: 350,
       stream: true,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
