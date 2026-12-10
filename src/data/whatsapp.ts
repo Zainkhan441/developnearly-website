@@ -1,5 +1,5 @@
 import type { Choice } from "./services";
-import { LENGTH_OPTIONS, QUALITY_OPTIONS, SERVICES, purposeOf } from "./services";
+import { LENGTH_OPTIONS, QUALITY_OPTIONS, SERVICES, TIMING_OPTIONS, purposeOf } from "./services";
 
 /** DevelopNearly's WhatsApp number, digits only, with country code. */
 export const WHATSAPP_DIGITS = "923131134962";
@@ -13,14 +13,27 @@ export function waLink(text: string): string {
 const details = (choice: Choice) => {
   const parts: string[] = [];
   const q = QUALITY_OPTIONS[choice.service].find((o) => o.id === choice.quality);
-  if (q) parts.push(`${q.label} ${choice.service === "video" ? "editing" : "design"}`);
+  // Chatbots have no quality step in the quiz, so no quality is claimed for them.
+  if (q && choice.service !== "chatbot") parts.push(`${q.label} ${choice.service === "video" ? "editing" : "design"}`);
+  if (choice.service === "chatbot") {
+    if (choice.channels)
+      parts.push(
+        choice.channels === "website" ? "on your website" : choice.channels === "whatsapp" ? "on WhatsApp" : "on your website and WhatsApp",
+      );
+    const t = TIMING_OPTIONS.find((o) => o.id === choice.timing);
+    if (t) parts.push(t.label.toLowerCase());
+  }
   const l = LENGTH_OPTIONS.find((o) => o.id === choice.length);
   if (l) parts.push(`videos ${l.label.toLowerCase()}`);
   return parts.length ? ` (${parts.join(", ")})` : "";
 };
 
 const what = (choice: Choice) =>
-  (choice.service === "video" ? `video editing for ${purposeOf(choice).label}` : `a website (${purposeOf(choice).label})`) +
+  (choice.service === "video"
+    ? `video editing for ${purposeOf(choice).label}`
+    : choice.service === "chatbot"
+      ? `an AI chatbot (${purposeOf(choice).label})`
+      : `a website (${purposeOf(choice).label})`) +
   details(choice);
 
 /** General "I want to talk" message, with the visitor's answers. */

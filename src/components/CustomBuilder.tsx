@@ -4,6 +4,7 @@ import { BadgePercent, Minus, Plus, SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
 import type { Choice, LengthKey, PlanKey, QualityKey } from "../data/services";
 import {
+  CHATBOT_PRICE_LABEL,
   LENGTH_OPTIONS,
   PLAN_OPTIONS,
   QUALITY_OPTIONS,
@@ -104,9 +105,11 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
   const purpose = purposeOf(choice).id;
   const purposeLabel = purposeOf(choice).label;
   const video = choice.service === "video";
+  const chatbot = choice.service === "chatbot";
   const shortsOnly = SHORT_FIRST_PURPOSES.has(purpose);
 
   const [quality, setQuality] = useState<QualityKey>(choice.quality ?? "pro");
+  const [channels, setChannels] = useState<"website" | "whatsapp" | "both">(choice.channels ?? "website");
   const [length, setLength] = useState<LengthKey>(choice.length ?? "medium");
   const [longs, setLongs] = useState(shortsOnly ? 0 : 2);
   const [shorts, setShorts] = useState(shortsOnly ? 10 : 4);
@@ -119,7 +122,9 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
 
   const store = purpose === "store";
   const est = video ? videoEstimate(purpose, { longs, shorts, quality, length }, plan) : null;
-  const price = est ? est.total : webQuote(purpose, { pages, products, quality, extras });
+  // Chatbot prices are internal only and never displayed, so there is no
+  // estimate to show. `null` means "On request" in the price box below.
+  const price: number | null = est ? est.total : chatbot ? null : webQuote(purpose, { pages, products, quality, extras });
   const planInfo = PLAN_OPTIONS.find((p) => p.id === plan)!;
 
   const qualityLabel = QUALITY_OPTIONS[choice.service].find((q) => q.id === quality)?.label ?? "";
@@ -133,6 +138,11 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
     if (shorts) lines.push(`${shorts} ${shorts === 1 ? (shortsOnly ? "short video" : "Short or Reel") : shortsOnly ? "short videos" : shortWord}`);
     lines.push(`${qualityLabel} editing`);
     lines.push(plan === "once" ? "One-time" : plan === "monthly" ? "Monthly" : `${planInfo.months}-month plan`);
+  } else if (chatbot) {
+    lines.push(`AI chatbot for ${purposeLabel}`);
+    lines.push(`Lives on ${channels === "website" ? "your website" : channels === "whatsapp" ? "WhatsApp" : "your website and WhatsApp"}`);
+    lines.push(`${qualityLabel} replies`);
+    lines.push(plan === "once" ? "One-time" : plan === "monthly" ? "Monthly" : `${planInfo.months}-month plan`);
   } else {
     lines.push(store ? `Online store with up to ${products} products` : `${pages} page${pages === 1 ? "" : "s"}`);
     if (store && pages > 5) lines.push(`${pages} extra pages`);
@@ -141,13 +151,13 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
   }
   const empty = video && longs === 0 && shorts === 0;
   const per = video && monthly ? " / month" : "";
-  const priceText = `${usd(price)}${per}`;
+  const priceText = price === null ? CHATBOT_PRICE_LABEL : `${usd(price)}${per}`;
   const offerNum = Math.round(Number(offer));
   const offerText = offer.trim() && offerNum > 0 ? `${usd(offerNum)}${per}` : "";
 
   // A friendly, honest reaction to the price the visitor writes.
   let offerNote: { tone: "good" | "mid" | "low"; text: string } | null = null;
-  if (offerText && price > 0) {
+  if (offerText && price !== null && price > 0) {
     const ratio = offerNum / price;
     if (ratio >= 0.9) offerNote = { tone: "good", text: "That is close to our estimate, there is a good chance we can accept it" };
     else if (ratio >= 0.7) offerNote = { tone: "mid", text: "We may be able to meet you somewhere in the middle" };
@@ -164,9 +174,11 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
           ? `That is a bit low for this setup. For that price we could do about ${parts.join(" and ")}`
           : "That is a bit low for this setup, try fewer videos or a simpler editing style",
       };
+    } else if (chatbot) {
+      offerNote = { tone: "low", text: "That is a bit low for this setup, try website only or a simpler reply style" };
     } else offerNote = { tone: "low", text: "That is a bit low for this setup, try fewer pages or a simpler design level" };
   }
-  const message = `Hi DevelopNearly! I built my own ${video ? "video editing" : "website"} package for ${purposeLabel}:\n${lines
+  const message = `Hi DevelopNearly! I built my own ${video ? "video editing" : chatbot ? "AI chatbot" : "website"} package for ${purposeLabel}:\n${lines
     .map((l) => `• ${l}`)
     .join("\n")}\nEstimated price: ${priceText}${offerText ? `\nMy offer: ${offerText}` : ""}. Can we talk about it?`;
   const discount = `Hi DevelopNearly! I built my own package for ${purposeLabel} (${lines.join(", ")}), estimated at ${priceText}.${offerText ? ` My offer is ${offerText}.` : ""} Is there any discount you can offer?`;
@@ -185,7 +197,7 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
       <div className="mt-6 grid grid-cols-2 gap-3">
         <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3">
           <p className="text-[11px] font-semibold tracking-wider text-mist">ESTIMATED</p>
-          <p className="mt-1 font-display text-3xl font-bold tracking-tight text-white">{empty ? "$0" : usd(price)}</p>
+          <p className="mt-1 font-display text-3xl font-bold tracking-tight text-white">{empty ? "$0" : price === null ? CHATBOT_PRICE_LABEL : usd(price)}</p>
           {per ? <p className="text-xs text-mist">per month</p> : null}
           {est && est.count > 1 ? <p className="text-xs text-mist">≈ {usd(Math.round(est.perVideo * 10) / 10)} per video</p> : null}
         </div>
@@ -199,7 +211,7 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
               min={1}
               value={offer}
               onChange={(e) => setOffer(e.target.value)}
-              placeholder={empty ? "0" : String(price)}
+              placeholder={empty ? "0" : price === null ? "Your price" : String(price)}
               aria-label="Your price in US dollars"
               className="w-full min-w-0 bg-transparent outline-none focus-visible:!outline-none font-display text-3xl font-bold tracking-tight text-white placeholder:text-white/25 focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
             />
@@ -262,6 +274,31 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
             <Pills
               label="Editing style"
               options={QUALITY_OPTIONS.video.map((q) => ({ id: q.id, label: q.label }))}
+              value={quality}
+              onChange={setQuality}
+            />
+            <Pills
+              label="Plan"
+              options={PLAN_OPTIONS.map((p) => ({ id: p.id, label: p.save ? `${p.label} · save ${p.save}%` : p.label }))}
+              value={plan}
+              onChange={setPlan}
+            />
+          </>
+        ) : chatbot ? (
+          <>
+            <Pills
+              label="Where should it live?"
+              options={[
+                { id: "website", label: "Your website" },
+                { id: "whatsapp", label: "WhatsApp" },
+                { id: "both", label: "Website and WhatsApp" },
+              ]}
+              value={channels}
+              onChange={setChannels}
+            />
+            <Pills
+              label="Reply style"
+              options={QUALITY_OPTIONS.chatbot.map((q) => ({ id: q.id, label: q.label }))}
               value={quality}
               onChange={setQuality}
             />

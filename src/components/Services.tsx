@@ -139,6 +139,50 @@ function FilmTimelineVisual() {
   );
 }
 
+/* ---------- 03 · AI CHATBOTS ---------- */
+
+const CHATBOT_BENEFITS = [
+  "Takes every order with full details and the customer number, so no order is ever missed",
+  "Built only for your business, with your menu, prices and services inside",
+  "Works day and night while you focus on your work, and sends every order straight to your WhatsApp",
+];
+
+function ChatVisual() {
+  const floatClass = usePerformanceMode() === "low" ? "" : "animate-float-soft";
+  return (
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white/10 bg-panel p-5 sm:p-6" role="img" aria-label="Chat conversation with an AI assistant answering a customer">
+      <div aria-hidden="true" className="absolute -top-16 -right-16 h-56 w-56 rounded-full bg-primary/25 blur-[80px]" />
+      <div className="relative flex items-center justify-between rounded-2xl border border-white/10 bg-ink/90 px-4 py-3">
+        <span className="flex items-center gap-2.5 text-sm font-semibold text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2563eb] font-display text-xs font-bold text-white">AI</span>
+          Your Business Assistant
+        </span>
+        <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          Online
+        </span>
+      </div>
+      <div className="relative mt-4 space-y-3">
+        <div className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-sm bg-[#2563eb] px-4 py-2.5 text-sm text-white">
+          What time do you close?
+        </div>
+        <div className="w-fit max-w-[80%] rounded-2xl rounded-bl-sm bg-white/10 px-4 py-2.5 text-sm text-white/90">
+          We are open until 11 PM, and you can order right here
+        </div>
+        <div className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-sm bg-[#2563eb] px-4 py-2.5 text-sm text-white">
+          Great, one margherita please
+        </div>
+        <div className="w-fit max-w-[80%] rounded-2xl rounded-bl-sm bg-white/10 px-4 py-2.5 text-sm text-white/90">
+          Done, your order is confirmed
+        </div>
+      </div>
+      <div className={`glass absolute bottom-4 right-4 flex items-center gap-2 rounded-2xl px-4 py-3 shadow-xl ${floatClass}`}>
+        <span className="text-xs font-semibold tracking-wider text-white">Answers in seconds</span>
+      </div>
+    </div>
+  );
+}
+
 /* ---------- SERVICE OVERVIEW (one service per page) ---------- */
 
 const DETAILS: Record<ServiceKey, { title: string; description: string; benefits: string[]; visual: React.ReactNode }> = {
@@ -153,6 +197,12 @@ const DETAILS: Record<ServiceKey, { title: string; description: string; benefits
     description: "We edit videos built to hold attention, from the first hook to the last second, in the style your audience expects",
     benefits: VIDEO_BENEFITS,
     visual: <FilmTimelineVisual />,
+  },
+  chatbot: {
+    title: "A Chatbot That Never Sleeps",
+    description: "An advanced assistant made for your business that takes orders, details and customer numbers, so your work gets easier",
+    benefits: CHATBOT_BENEFITS,
+    visual: <ChatVisual />,
   },
 };
 

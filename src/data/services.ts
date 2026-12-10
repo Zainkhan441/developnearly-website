@@ -4,7 +4,7 @@
  * any component. Prices are in USD.
  */
 
-export type ServiceKey = "video" | "web";
+export type ServiceKey = "video" | "web" | "chatbot";
 
 export interface Package {
   name: string;
@@ -67,6 +67,21 @@ export const REVISIONS = 3;
 /** Free sample edit offered to video clients before they pay. */
 export const FREE_SAMPLE = "Free 30 sec – 1 min sample edit";
 
+/** Free demo chatbot offered to businesses before they pay. */
+export const FREE_DEMO_CHATBOT = "Free demo chatbot";
+
+/**
+ * Chatbot prices, set by Zain (2026-12-10). INTERNAL ONLY — never print
+ * these on the site: the quiz uses budget ranges and packages show the
+ * label below. Basic answers questions day and night; Advanced also takes
+ * and confirms orders, books appointments and connects to WhatsApp.
+ */
+export const CHATBOT_BASIC_PRICE = 299;
+export const CHATBOT_ADVANCED_PRICE = 499;
+
+/** Shown wherever a chatbot price would go on the site. */
+export const CHATBOT_PRICE_LABEL = "On request";
+
 /** Payment promise shown across the site. */
 export const PAY_AFTER = "Pay after delivery";
 const PAY_FAQ = {
@@ -92,6 +107,12 @@ export const NON_PAYMENT_RULES: Record<ServiceKey, string[]> = {
     "If an unpaid site is published, we will have to ask the hosting company to take it offline",
     ...NON_PAYMENT_COMMON,
   ],
+  chatbot: [
+    "The chatbot stays ours, including the replies, until it is paid",
+    "Please do not copy or publish it before paying, as that would count as copyright infringement",
+    "If an unpaid chatbot is published, we will have to ask the hosting company to take it offline",
+    ...NON_PAYMENT_COMMON,
+  ],
 };
 
 /** How "pay after the work" stays fair for both sides, shown with the packages. */
@@ -111,6 +132,14 @@ export const PAYMENT_RULES: Record<ServiceKey, string[]> = {
     "As soon as payment arrives, we move the site to your domain and hand over every login",
     "Until it is paid, the website stays on our link and belongs to DevelopNearly",
     "Domain and hosting fees are paid directly by you, so you own them from day one",
+  ],
+  chatbot: [
+    "We build your chatbot on our own preview link so you can try it first",
+    "Ask for changes, 3 revisions are free",
+    "When you approve it, pay within 3 days",
+    "As soon as payment arrives, we connect the chatbot to your website and WhatsApp",
+    "Until it is paid, the chatbot stays on our link and belongs to DevelopNearly",
+    "Once it is paid, the chatbot is yours, including every reply we wrote for it",
   ],
 };
 
@@ -369,9 +398,108 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       },
     ],
   },
+  chatbot: {
+    key: "chatbot",
+    href: "/chatbots",
+    formValue: "AI Chatbot",
+    name: "AI Chatbots",
+    eyebrow: "AI CHATBOTS",
+    headline: ["A CHATBOT THAT ANSWERS", "YOUR"],
+    highlight: "CUSTOMERS",
+    subhead:
+      "An advanced assistant made for your business that takes orders, details and customer numbers for you, so your work gets easier",
+    audience: ["Restaurants & cafes", "Shops & online stores", "Clinics & service businesses"],
+    services: [
+      "Advanced chatbot, made for your business",
+      "Answers questions 24/7",
+      "Takes orders, details and customer numbers",
+      "Books appointments",
+      "Sends orders to WhatsApp",
+      "Works on your website and WhatsApp",
+      "Trained on your prices and services",
+      "Free demo chatbot first",
+    ],
+    startingFrom: CHATBOT_PRICE_LABEL,
+    packagesNote:
+      "Need it in another language or on more channels? Tell us what you need and we will send a clear, fixed quote",
+    purposeQuestion: "What should your chatbot do for you?",
+    purposes: [
+      {
+        id: "answers",
+        label: "Answer customer questions",
+        hint: "Prices, hours and services, answered day and night",
+        headline: ["ANSWERS FOR YOUR", "CUSTOMERS"],
+        highlight: "DAY AND NIGHT",
+        subhead: "A chatbot that answers your most common questions from your website, even when you are away",
+        faq: { q: "Does the chatbot need my website?", a: "It works best with a website, since it learns from your pages, prices and services. No website yet? We can build one first, or train it from a menu or price list you send us" },
+      },
+      {
+        id: "orders",
+        label: "Take and confirm orders",
+        hint: "Takes the full order, details and customer number",
+        headline: ["ORDERS TAKEN", "AND"],
+        highlight: "CONFIRMED",
+        subhead: "Customers place orders in the chat, the chatbot takes every detail and the customer number, confirms it all and sends the order to your WhatsApp",
+        faq: { q: "How do I get the orders?", a: "Every confirmed order is sent straight to your WhatsApp, with the items, quantities and the customer's name, number and address" },
+      },
+      {
+        id: "bookings",
+        label: "Book appointments",
+        hint: "Books the time and takes the customer number",
+        headline: ["BOOKINGS THAT", "FILL YOUR"],
+        highlight: "CALENDAR",
+        subhead: "Customers book a time in the chat, the chatbot takes the details and the customer number, and you get the booking on WhatsApp",
+        faq: { q: "Can customers change a booking?", a: "Yes, they can ask the chatbot to move or cancel a booking, and you get the update on WhatsApp right away" },
+      },
+      {
+        id: "other",
+        label: "Something else",
+        hint: "Tell us later in the form",
+        headline: ["A CHATBOT THAT ANSWERS", "YOUR"],
+        highlight: "CUSTOMERS",
+        subhead: "A smart chatbot built from your own website that answers customers day and night, takes orders and books appointments",
+      },
+    ],
+    budgetOptions: [
+      { label: "Under $150", target: 140 },
+      { label: "$150 – $300", target: 250 },
+      { label: "$300 – $600", target: 500 },
+      { label: "$600 – $1,000", target: 850 },
+      { label: "$1,000+", target: 1500 },
+    ],
+    steps: [
+      { title: "Tell us about your business", text: "Your website, menu or price list, and what the chatbot should do" },
+      { title: "We build it", text: "Your chatbot is trained on your business and tested on a preview link" },
+      { title: "You try it", text: `Ask it anything and ask for changes, ${REVISIONS} revisions are free` },
+      { title: "Go live", text: "We connect it to your website and WhatsApp, and show you how it works" },
+    ],
+    faqs: [
+      PAY_FAQ,
+      {
+        q: "Can I try the chatbot first?",
+        a: "Yes. We build a free demo chatbot from your website, so you can try it before paying anything",
+      },
+      {
+        q: "Does the chatbot need a website?",
+        a: "It works best with one, since it learns from your pages. No website yet? We can build one for you, or train the chatbot from a menu or price list",
+      },
+      {
+        q: "Can it take orders and bookings?",
+        a: "Yes, it takes orders, confirms every detail and sends them to your WhatsApp, and it can book appointments too",
+      },
+      {
+        q: "How many revisions do I get?",
+        a: `Every chatbot includes ${REVISIONS} free revisions, so its replies sound exactly the way you want`,
+      },
+      {
+        q: "Where are your clients based?",
+        a: "We work with businesses in the US, UK, Canada and Europe, fully remote, in English",
+      },
+    ],
+  },
 };
 
-export const SERVICE_LIST: ServiceInfo[] = [SERVICES.video, SERVICES.web];
+export const SERVICE_LIST: ServiceInfo[] = [SERVICES.video, SERVICES.web, SERVICES.chatbot];
 
 const CUSTOM_ID = "custom";
 
@@ -390,6 +518,10 @@ export interface Choice {
   quality?: QualityKey;
   /** Typical length of a long video (video only, long-form purposes). */
   length?: LengthKey;
+  /** Where the chatbot works (chatbot branch only). */
+  channels?: ChannelKey;
+  /** When the chatbot should go live (chatbot branch only). */
+  timing?: string;
 }
 
 export type QualityKey = "standard" | "pro" | "premium";
@@ -413,7 +545,32 @@ export const QUALITY_OPTIONS: Record<ServiceKey, QualityOption[]> = {
     { id: "pro", label: "Professional", hint: "A custom design built around your brand" },
     { id: "premium", label: "Premium", hint: "Fully custom, with animations and advanced features" },
   ],
+  chatbot: [
+    { id: "standard", label: "Essential", hint: "Simple, clear answers to common questions" },
+    { id: "pro", label: "Professional", hint: "Smarter replies, trained on your prices and services" },
+    { id: "premium", label: "Premium", hint: "Fully custom replies and flows, in your brand voice" },
+  ],
 };
+
+export type ChannelKey = "website" | "whatsapp" | "both";
+
+/** Where the chatbot works (chatbot branch, step 3). */
+export const CHANNEL_OPTIONS: Array<{ id: ChannelKey; label: string; hint: string }> = [
+  { id: "website", label: "Your website", hint: "Customers chat with it on your site" },
+  { id: "whatsapp", label: "WhatsApp", hint: "Customers chat with it on WhatsApp" },
+  { id: "both", label: "Both", hint: "Your website and WhatsApp, together" },
+];
+
+/**
+ * When the chatbot should go live (chatbot branch, step 4). No timing
+ * options exist in the website branch, so these are the standard ones.
+ */
+export const TIMING_OPTIONS: Array<{ id: string; label: string }> = [
+  { id: "asap", label: "As soon as possible" },
+  { id: "2weeks", label: "Within 2 weeks" },
+  { id: "month", label: "Within a month" },
+  { id: "norush", label: "No rush, take your time" },
+];
 
 export const LENGTH_OPTIONS: Array<{ id: LengthKey; label: string }> = [
   { id: "short", label: "Under 10 minutes" },
@@ -570,6 +727,36 @@ function webPackage(target: number, purpose: string, name: string, tagline: stri
 }
 
 /**
+ * One chatbot package. Chatbots have two fixed prices set by Zain
+ * (Basic $299, Advanced $499, internal only — never displayed), so
+ * `target` is the internal price itself, not a budget-derived estimate
+ * like the video and website packages. The card shows the "On request"
+ * label instead of a number. Basic answers questions day and night;
+ * Advanced also takes and confirms orders, books appointments and
+ * connects to WhatsApp. `monthly` is unused: chatbots are one-time,
+ * like websites.
+ */
+function chatbotPackage(target: number, purpose: string, name: string, tagline: string, monthly: boolean, opts: Opts): Package {
+  void monthly;
+  void purpose;
+  const features: string[] = [];
+  features.push("Custom chatbot for your website");
+  features.push("Answers your most common questions");
+  features.push("Replies day and night, even when you are away");
+  if (opts.quality === "standard") features.push("Clean, simple replies in your tone");
+  else if (opts.quality === "pro") features.push("Smart replies, trained on your prices and services");
+  else features.push("Fully custom replies and flows, in your brand voice");
+  if (name === "Advanced") {
+    features.push("Takes and confirms orders");
+    features.push("Books appointments for you");
+    features.push("Connected to WhatsApp");
+    features.push("Order and booking notifications on WhatsApp");
+  }
+  features.push(`${REVISIONS} free revisions`);
+  return { name, price: CHATBOT_PRICE_LABEL, value: target, tagline, features };
+}
+
+/**
  * Three packages built around the visitor's budget: a smaller option, the
  * recommended one right at their budget, and a bigger option. Prices and
  * what each package includes grow with the budget.
@@ -578,6 +765,14 @@ export function buildPackages(choice: Choice): { packages: Package[]; recommende
   const b = Math.max(30, choice.budgetValue);
   const purpose = choice.purpose === CUSTOM ? (choice.service === "video" ? "other" : "notsure") : choice.purpose;
   const opts: Opts = { quality: choice.quality ?? "pro", length: choice.length ?? "medium" };
+  // Chatbots have two fixed prices (Basic $299, Advanced $499), so they do
+  // not use the budget-derived tiers below.
+  if (choice.service === "chatbot") {
+    const basic = chatbotPackage(CHATBOT_BASIC_PRICE, purpose, "Basic", "A great place to start", false, opts);
+    const advanced = chatbotPackage(CHATBOT_ADVANCED_PRICE, purpose, "Advanced", "The best value for most clients", false, opts);
+    advanced.featured = true;
+    return { packages: [basic, advanced], recommended: advanced };
+  }
   const build = choice.service === "video" ? videoPackage : webPackage;
   const make = (t: number, p: string, n: string, tag: string, m: boolean) => build(t, p, n, tag, m, opts);
   // One billing style per row: either all three are monthly plans or all one-time.

@@ -50,6 +50,24 @@ const COPY = {
     done: "Got it! We will send your free mockup to",
     wa: "Hi DevelopNearly! I'd like a free homepage mockup for: ",
   },
+  chatbot: {
+    eyebrow: "FREE DEMO CHATBOT",
+    title: "Try your own chatbot before you pay",
+    sub: "Tell us about your business and your website. We build a free demo chatbot from it, so you can try it before you decide",
+    steps: [
+      { icon: Link2, title: "Share your website", text: "Your website, menu or price list, anything works" },
+      { icon: Clock, title: "We build it", text: "Trained on your business and customized for you, ready to try on a preview link" },
+      { icon: Check, title: "You decide", text: "Like it? We connect it. If not, it costs you nothing" },
+    ],
+    linkLabel: "Your website",
+    linkPlaceholder: "yourbusiness.com",
+    notesLabel: "What should it answer? (optional)",
+    notesPlaceholder: "Your menu, prices, opening hours…",
+    button: "Get my free demo chatbot",
+    service: "Free demo chatbot",
+    done: "Got it! We will send your free demo chatbot to",
+    wa: "Hi DevelopNearly! I'd like a free demo chatbot for my website: ",
+  },
 } as const;
 
 /** Lead magnet right under the hero: a free sample edit or a free homepage mockup. */
@@ -191,7 +209,7 @@ export default function FreeOffer({ choice }: { choice: Choice }) {
                       </div>
                       <div>
                         <label htmlFor="fo-email" className="mb-1.5 block text-sm font-medium text-white">
-                          Email for your {choice.service === "video" ? "sample" : "mockup"}
+                          Email for your {choice.service === "video" ? "sample" : choice.service === "chatbot" ? "demo chatbot" : "mockup"}
                         </label>
                         <input
                           id="fo-email"

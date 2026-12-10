@@ -4,13 +4,17 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
+  Bot,
   BriefcaseBusiness,
+  CalendarCheck,
   Clapperboard,
   Globe,
   HelpCircle,
   Camera,
   LayoutTemplate,
+  MessagesSquare,
   Mic,
+  MessageCircleQuestion,
   MonitorSmartphone,
   Music2,
   RefreshCw,
@@ -27,19 +31,24 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { Choice, LengthKey, QualityKey, ServiceKey } from "../data/services";
-import { CUSTOM, LENGTH_OPTIONS, LONG_FORM_PURPOSES, QUALITY_OPTIONS, SERVICES } from "../data/services";
+import type { ChannelKey, Choice, LengthKey, QualityKey, ServiceKey } from "../data/services";
+import { CHANNEL_OPTIONS, CUSTOM, LENGTH_OPTIONS, LONG_FORM_PURPOSES, QUALITY_OPTIONS, SERVICES, TIMING_OPTIONS } from "../data/services";
 import DLogo from "./DLogo";
 import PayAfterBadge from "./PayAfterBadge";
 
 /**
  * Full-screen welcome questions shown before anything else on the site:
  * video or website, what it is for, how polished, video length (long videos
- * only) and budget. The site itself is not rendered until all are answered, so the visitor only ever sees the
- * version of the site that matches their answers.
+ * only) and budget — and for chatbots, where it should work and when it
+ * should go live, then budget. The site itself is not rendered until all
+ * are answered, so the visitor only ever sees the version of the site that
+ * matches their answers.
  */
 
 const PURPOSE_ICONS: Record<string, LucideIcon> = {
+  answers: MessageCircleQuestion,
+  orders: ShoppingBag,
+  bookings: CalendarCheck,
   youtube: MonitorPlay,
   shorts: Smartphone,
   reels: Camera,
@@ -185,13 +194,38 @@ export default function Welcome({
   const [purposeNote, setPurposeNote] = useState<string | undefined>(undefined);
   const [quality, setQuality] = useState<QualityKey | null>(null);
   const [length, setLength] = useState<LengthKey | null>(null);
-  const finish = (choice: Choice) => onDone({ ...choice, quality: quality ?? "pro", ...(length ? { length } : {}) });
+  const [channels, setChannels] = useState<ChannelKey | null>(null);
+  const [timing, setTiming] = useState<string | null>(null);
+  const isChatbot = service === "chatbot";
+  const finish = (choice: Choice) =>
+    onDone({
+      ...choice,
+      quality: quality ?? "pro",
+      ...(length ? { length } : {}),
+      ...(isChatbot ? { channels: channels ?? "website", timing: timing ?? "asap" } : {}),
+    });
   const needsLength = service === "video" && (purpose === null || LONG_FORM_PURPOSES.has(purpose));
+  // Chatbot branch: service, purpose, where it works, when it goes live, budget (5 steps).
+  // Video/website keep their existing steps: service, purpose, quality, length (video only), budget.
   const step =
-    service === null ? 0 : purpose === null ? 1 : quality === null ? 2 : needsLength && length === null ? 3 : 4;
+    service === null
+      ? 0
+      : purpose === null
+        ? 1
+        : isChatbot
+          ? channels === null
+            ? 2
+            : timing === null
+              ? 3
+              : 4
+          : quality === null
+            ? 2
+            : needsLength && length === null
+              ? 3
+              : 4;
   const firstStep = initialService ? 1 : 0;
-  const totalSteps = 4 + (needsLength ? 1 : 0) - firstStep;
-  const stepNumber = step - firstStep + 1 - (step === 4 && !needsLength ? 1 : 0);
+  const totalSteps = (isChatbot ? 5 : 4 + (needsLength ? 1 : 0)) - firstStep;
+  const stepNumber = step - firstStep + 1 - (step === 4 && !isChatbot && !needsLength ? 1 : 0);
 
   // Lock page scroll while the questions are open.
   useEffect(() => {
@@ -203,10 +237,13 @@ export default function Welcome({
 
   const back = () => {
     if (step === 4) {
-      if (needsLength) setLength(null);
+      if (isChatbot) setTiming(null);
+      else if (needsLength) setLength(null);
       else setQuality(null);
-    } else if (step === 3) setQuality(null);
-    else if (step === 2) {
+    } else if (step === 3) {
+      if (isChatbot) setChannels(null);
+      else setQuality(null);
+    } else if (step === 2) {
       setPurpose(null);
       setPurposeNote(undefined);
     } else if (step === 1 && !initialService) setService(null);
@@ -218,10 +255,13 @@ export default function Welcome({
     { title: "What do you need?", sub: "Answer a few quick questions and we will show you the right packages" },
     { title: info?.purposeQuestion ?? "", sub: "Pick the one that fits best" },
     {
-      title: service === "web" ? "What level of design do you want?" : "How polished should your videos be?",
-      sub: "Every level is done with care, this just sets the style",
+      title: service === "chatbot" ? "Where should it work?" : service === "web" ? "What level of design do you want?" : "How polished should your videos be?",
+      sub: service === "chatbot" ? "Pick where your customers will talk to it" : "Every level is done with care, this just sets the style",
     },
-    { title: "How long are your videos usually?", sub: "A rough idea is enough, it helps us plan the work" },
+    {
+      title: service === "chatbot" ? "When do you need it live?" : "How long are your videos usually?",
+      sub: "A rough idea is enough, it helps us plan the work",
+    },
     { title: "What is your budget?", sub: "We will show you the packages that fit it, no surprises" },
   ];
 
@@ -301,6 +341,13 @@ export default function Welcome({
                       hint="Business site, landing page, online store"
                       onClick={() => setService("web")}
                     />
+                    <Option
+                      big
+                      icon={Bot}
+                      label="I want a chatbot"
+                      hint="An advanced assistant for your business that answers customers day and night and takes their orders for you"
+                      onClick={() => setService("chatbot")}
+                    />
                   </div>
                 )}
 
@@ -318,7 +365,13 @@ export default function Welcome({
                     ))}
                     <CustomField
                         label="Something else? Write it"
-                        placeholder={service === "video" ? "e.g. wedding video, course videos" : "e.g. school website, booking site"}
+                        placeholder={
+                          service === "video"
+                            ? "e.g. wedding video, course videos"
+                            : service === "chatbot"
+                              ? "e.g. restaurant orders, clinic bookings"
+                              : "e.g. school website, booking site"
+                        }
                         type="text"
                         onSubmit={(v) => {
                           setPurposeNote(v);
@@ -328,7 +381,22 @@ export default function Welcome({
                   </div>
                 )}
 
-                {step === 2 && service && (
+                {step === 2 && service === "chatbot" && (
+                  <div className="grid gap-3">
+                    {CHANNEL_OPTIONS.map((c, i) => (
+                      <Option
+                        key={c.id}
+                        autoFocus={i === 0}
+                        icon={c.id === "website" ? Globe : c.id === "whatsapp" ? Smartphone : MessagesSquare}
+                        label={c.label}
+                        hint={c.hint}
+                        onClick={() => setChannels(c.id)}
+                      />
+                    ))}
+                  </div>
+                )}
+
+                {step === 2 && service && service !== "chatbot" && (
                   <div className="grid gap-3">
                     {QUALITY_OPTIONS[service].map((q, i) => (
                       <Option
@@ -343,7 +411,15 @@ export default function Welcome({
                   </div>
                 )}
 
-                {step === 3 && (
+                {step === 3 && service === "chatbot" && (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {TIMING_OPTIONS.map((t, i) => (
+                      <Option key={t.id} autoFocus={i === 0} icon={Clock} label={t.label} onClick={() => setTiming(t.id)} />
+                    ))}
+                  </div>
+                )}
+
+                {step === 3 && service !== "chatbot" && (
                   <div className="grid gap-3 sm:grid-cols-2">
                     {LENGTH_OPTIONS.map((l, i) => (
                       <Option key={l.id} autoFocus={i === 0} icon={Clock} label={l.label} onClick={() => setLength(l.id)} />

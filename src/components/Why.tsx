@@ -1,4 +1,4 @@
-import { Cpu, MessagesSquare, ScanSearch, Sparkles, Target, TrendingUp, type LucideIcon } from "lucide-react";
+import { Clock, Cpu, MessagesSquare, ScanSearch, ShoppingBag, Sparkles, Target, TrendingUp, type LucideIcon } from "lucide-react";
 import type { ServiceKey } from "../data/services";
 import Reveal from "./Reveal";
 
@@ -23,6 +23,14 @@ const PRINCIPLES: Record<ServiceKey, Array<{ icon: LucideIcon; title: string; te
     { icon: ScanSearch, title: "Attention to Detail", text: "Every button, form and page is tested before your site goes live" },
     { icon: MessagesSquare, title: "Easy to Work With", text: "Clear updates on WhatsApp and honest timelines from start to launch" },
     { icon: TrendingUp, title: "Ready for Google", text: "Set up so your business can be found on Google and Google Maps" },
+  ],
+  chatbot: [
+    { icon: MessagesSquare, title: "Answers Day and Night", text: "Customers get a reply in seconds, even late at night or on weekends" },
+    { icon: Target, title: "Trained on Your Business", text: "It learns from your website, menu and prices, so every answer fits your business" },
+    { icon: ShoppingBag, title: "Takes Orders for You", text: "Orders come in through the chat with every detail and the customer number, and land on your WhatsApp, confirmed" },
+    { icon: Clock, title: "Fast Replies", text: "No waiting on hold and no missed messages while you are busy" },
+    { icon: Cpu, title: "Easy to Run", text: "We set it up and show you how it works, no technical skills needed" },
+    { icon: TrendingUp, title: "More Sales While You Work", text: "Every question answered is a customer who stays instead of leaving" },
   ],
 };
 
