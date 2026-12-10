@@ -4,6 +4,7 @@ import { BadgePercent, Minus, Plus, SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
 import type { Choice, LengthKey, PlanKey, QualityKey } from "../data/services";
 import {
+  CHATBOT_PRICE_LABEL,
   LENGTH_OPTIONS,
   PLAN_OPTIONS,
   QUALITY_OPTIONS,
@@ -11,7 +12,6 @@ import {
   SHORT_FIRST_PURPOSES,
   WEB_EXTRAS,
   purposeOf,
-  chatbotQuote,
   videoEstimate,
   webQuote,
 } from "../data/services";
@@ -109,7 +109,7 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
   const shortsOnly = SHORT_FIRST_PURPOSES.has(purpose);
 
   const [quality, setQuality] = useState<QualityKey>(choice.quality ?? "pro");
-  const [channels, setChannels] = useState<"website" | "whatsapp" | "both">("website");
+  const [channels, setChannels] = useState<"website" | "whatsapp" | "both">(choice.channels ?? "website");
   const [length, setLength] = useState<LengthKey>(choice.length ?? "medium");
   const [longs, setLongs] = useState(shortsOnly ? 0 : 2);
   const [shorts, setShorts] = useState(shortsOnly ? 10 : 4);
@@ -122,11 +122,9 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
 
   const store = purpose === "store";
   const est = video ? videoEstimate(purpose, { longs, shorts, quality, length }, plan) : null;
-  const price = est
-    ? est.total
-    : chatbot
-      ? chatbotQuote({ purpose, channels: channels === "both" ? 2 : 1 })
-      : webQuote(purpose, { pages, products, quality, extras });
+  // Chatbot prices are internal only and never displayed, so there is no
+  // estimate to show. `null` means "On request" in the price box below.
+  const price: number | null = est ? est.total : chatbot ? null : webQuote(purpose, { pages, products, quality, extras });
   const planInfo = PLAN_OPTIONS.find((p) => p.id === plan)!;
 
   const qualityLabel = QUALITY_OPTIONS[choice.service].find((q) => q.id === quality)?.label ?? "";
@@ -153,13 +151,13 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
   }
   const empty = video && longs === 0 && shorts === 0;
   const per = video && monthly ? " / month" : "";
-  const priceText = `${usd(price)}${per}`;
+  const priceText = price === null ? CHATBOT_PRICE_LABEL : `${usd(price)}${per}`;
   const offerNum = Math.round(Number(offer));
   const offerText = offer.trim() && offerNum > 0 ? `${usd(offerNum)}${per}` : "";
 
   // A friendly, honest reaction to the price the visitor writes.
   let offerNote: { tone: "good" | "mid" | "low"; text: string } | null = null;
-  if (offerText && price > 0) {
+  if (offerText && price !== null && price > 0) {
     const ratio = offerNum / price;
     if (ratio >= 0.9) offerNote = { tone: "good", text: "That is close to our estimate, there is a good chance we can accept it" };
     else if (ratio >= 0.7) offerNote = { tone: "mid", text: "We may be able to meet you somewhere in the middle" };
@@ -199,7 +197,7 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
       <div className="mt-6 grid grid-cols-2 gap-3">
         <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3">
           <p className="text-[11px] font-semibold tracking-wider text-mist">ESTIMATED</p>
-          <p className="mt-1 font-display text-3xl font-bold tracking-tight text-white">{empty ? "$0" : usd(price)}</p>
+          <p className="mt-1 font-display text-3xl font-bold tracking-tight text-white">{empty ? "$0" : price === null ? CHATBOT_PRICE_LABEL : usd(price)}</p>
           {per ? <p className="text-xs text-mist">per month</p> : null}
           {est && est.count > 1 ? <p className="text-xs text-mist">≈ {usd(Math.round(est.perVideo * 10) / 10)} per video</p> : null}
         </div>
@@ -213,7 +211,7 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
               min={1}
               value={offer}
               onChange={(e) => setOffer(e.target.value)}
-              placeholder={empty ? "0" : String(price)}
+              placeholder={empty ? "0" : price === null ? "Your price" : String(price)}
               aria-label="Your price in US dollars"
               className="w-full min-w-0 bg-transparent outline-none focus-visible:!outline-none font-display text-3xl font-bold tracking-tight text-white placeholder:text-white/25 focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
             />

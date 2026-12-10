@@ -142,9 +142,9 @@ function FilmTimelineVisual() {
 /* ---------- 03 · AI CHATBOTS ---------- */
 
 const CHATBOT_BENEFITS = [
-  "Answers customers even when you are away",
-  "Takes orders with every detail and the customer number",
-  "Your prices, hours and services always up to date",
+  "Takes every order with full details and the customer number, so no order is ever missed",
+  "Built only for your business, with your menu, prices and services inside",
+  "Works day and night while you focus on your work, and sends every order straight to your WhatsApp",
 ];
 
 function ChatVisual() {

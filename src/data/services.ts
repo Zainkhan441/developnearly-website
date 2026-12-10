@@ -71,12 +71,16 @@ export const FREE_SAMPLE = "Free 30 sec – 1 min sample edit";
 export const FREE_DEMO_CHATBOT = "Free demo chatbot";
 
 /**
- * Chatbot prices, set by Zain (2026-12-10). Basic answers questions day and
- * night; Advanced also takes and confirms orders, books appointments and
- * connects to WhatsApp. No other chatbot price exists — use these two.
+ * Chatbot prices, set by Zain (2026-12-10). INTERNAL ONLY — never print
+ * these on the site: the quiz uses budget ranges and packages show the
+ * label below. Basic answers questions day and night; Advanced also takes
+ * and confirms orders, books appointments and connects to WhatsApp.
  */
 export const CHATBOT_BASIC_PRICE = 299;
 export const CHATBOT_ADVANCED_PRICE = 499;
+
+/** Shown wherever a chatbot price would go on the site. */
+export const CHATBOT_PRICE_LABEL = "On request";
 
 /** Payment promise shown across the site. */
 export const PAY_AFTER = "Pay after delivery";
@@ -415,10 +419,10 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       "Trained on your prices and services",
       "Free demo chatbot first",
     ],
-    startingFrom: "$299",
+    startingFrom: CHATBOT_PRICE_LABEL,
     packagesNote:
       "Need it in another language or on more channels? Tell us what you need and we will send a clear, fixed quote",
-    purposeQuestion: "What should your chatbot do?",
+    purposeQuestion: "What should your chatbot do for you?",
     purposes: [
       {
         id: "answers",
@@ -514,6 +518,10 @@ export interface Choice {
   quality?: QualityKey;
   /** Typical length of a long video (video only, long-form purposes). */
   length?: LengthKey;
+  /** Where the chatbot works (chatbot branch only). */
+  channels?: ChannelKey;
+  /** When the chatbot should go live (chatbot branch only). */
+  timing?: string;
 }
 
 export type QualityKey = "standard" | "pro" | "premium";
@@ -543,6 +551,26 @@ export const QUALITY_OPTIONS: Record<ServiceKey, QualityOption[]> = {
     { id: "premium", label: "Premium", hint: "Fully custom replies and flows, in your brand voice" },
   ],
 };
+
+export type ChannelKey = "website" | "whatsapp" | "both";
+
+/** Where the chatbot works (chatbot branch, step 3). */
+export const CHANNEL_OPTIONS: Array<{ id: ChannelKey; label: string; hint: string }> = [
+  { id: "website", label: "Your website", hint: "Customers chat with it on your site" },
+  { id: "whatsapp", label: "WhatsApp", hint: "Customers chat with it on WhatsApp" },
+  { id: "both", label: "Both", hint: "Your website and WhatsApp, together" },
+];
+
+/**
+ * When the chatbot should go live (chatbot branch, step 4). No timing
+ * options exist in the website branch, so these are the standard ones.
+ */
+export const TIMING_OPTIONS: Array<{ id: string; label: string }> = [
+  { id: "asap", label: "As soon as possible" },
+  { id: "2weeks", label: "Within 2 weeks" },
+  { id: "month", label: "Within a month" },
+  { id: "norush", label: "No rush, take your time" },
+];
 
 export const LENGTH_OPTIONS: Array<{ id: LengthKey; label: string }> = [
   { id: "short", label: "Under 10 minutes" },
@@ -700,11 +728,13 @@ function webPackage(target: number, purpose: string, name: string, tagline: stri
 
 /**
  * One chatbot package. Chatbots have two fixed prices set by Zain
- * (Basic $299, Advanced $499), so `target` is the price itself — not a
- * budget-derived estimate like the video and website packages. Basic
- * answers questions day and night; Advanced also takes and confirms
- * orders, books appointments and connects to WhatsApp. `monthly` is
- * unused: chatbots are one-time, like websites.
+ * (Basic $299, Advanced $499, internal only — never displayed), so
+ * `target` is the internal price itself, not a budget-derived estimate
+ * like the video and website packages. The card shows the "On request"
+ * label instead of a number. Basic answers questions day and night;
+ * Advanced also takes and confirms orders, books appointments and
+ * connects to WhatsApp. `monthly` is unused: chatbots are one-time,
+ * like websites.
  */
 function chatbotPackage(target: number, purpose: string, name: string, tagline: string, monthly: boolean, opts: Opts): Package {
   void monthly;
@@ -723,7 +753,7 @@ function chatbotPackage(target: number, purpose: string, name: string, tagline: 
     features.push("Order and booking notifications on WhatsApp");
   }
   features.push(`${REVISIONS} free revisions`);
-  return { name, price: usd(target), value: target, tagline, features };
+  return { name, price: CHATBOT_PRICE_LABEL, value: target, tagline, features };
 }
 
 /**
@@ -768,22 +798,6 @@ export function buildPackages(choice: Choice): { packages: Package[]; recommende
   const recommended = packages[1];
   recommended.featured = true;
   return { packages, recommended };
-}
-
-export interface ChatbotCustom {
-  purpose: string;
-  /** 1 = website only, 2 = website and WhatsApp. */
-  channels: number;
-}
-
-/**
- * Estimated price for a chatbot the visitor puts together: Basic $299,
- * Advanced $499 (Zain, 2026-12-10). Advanced when it takes orders, books
- * appointments, or lives on WhatsApp too.
- */
-export function chatbotQuote(c: ChatbotCustom): number {
-  const advanced = c.purpose === "orders" || c.purpose === "bookings" || c.channels > 1;
-  return advanced ? CHATBOT_ADVANCED_PRICE : CHATBOT_BASIC_PRICE;
 }
 
 /* ---------- "Build your own package" estimates ---------- */
