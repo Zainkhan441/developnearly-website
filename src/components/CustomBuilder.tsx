@@ -11,6 +11,7 @@ import {
   SHORT_FIRST_PURPOSES,
   WEB_EXTRAS,
   purposeOf,
+  chatbotQuote,
   videoEstimate,
   webQuote,
 } from "../data/services";
@@ -104,9 +105,11 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
   const purpose = purposeOf(choice).id;
   const purposeLabel = purposeOf(choice).label;
   const video = choice.service === "video";
+  const chatbot = choice.service === "chatbot";
   const shortsOnly = SHORT_FIRST_PURPOSES.has(purpose);
 
   const [quality, setQuality] = useState<QualityKey>(choice.quality ?? "pro");
+  const [channels, setChannels] = useState<"website" | "whatsapp" | "both">("website");
   const [length, setLength] = useState<LengthKey>(choice.length ?? "medium");
   const [longs, setLongs] = useState(shortsOnly ? 0 : 2);
   const [shorts, setShorts] = useState(shortsOnly ? 10 : 4);
@@ -119,7 +122,11 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
 
   const store = purpose === "store";
   const est = video ? videoEstimate(purpose, { longs, shorts, quality, length }, plan) : null;
-  const price = est ? est.total : webQuote(purpose, { pages, products, quality, extras });
+  const price = est
+    ? est.total
+    : chatbot
+      ? chatbotQuote({ purpose, channels: channels === "both" ? 2 : 1 })
+      : webQuote(purpose, { pages, products, quality, extras });
   const planInfo = PLAN_OPTIONS.find((p) => p.id === plan)!;
 
   const qualityLabel = QUALITY_OPTIONS[choice.service].find((q) => q.id === quality)?.label ?? "";
@@ -132,6 +139,11 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
     if (longs) lines.push(`${longs} ${longs === 1 ? longOne : longWord.toLowerCase()} (${LENGTH_OPTIONS.find((l) => l.id === length)?.label.toLowerCase()})`);
     if (shorts) lines.push(`${shorts} ${shorts === 1 ? (shortsOnly ? "short video" : "Short or Reel") : shortsOnly ? "short videos" : shortWord}`);
     lines.push(`${qualityLabel} editing`);
+    lines.push(plan === "once" ? "One-time" : plan === "monthly" ? "Monthly" : `${planInfo.months}-month plan`);
+  } else if (chatbot) {
+    lines.push(`AI chatbot for ${purposeLabel}`);
+    lines.push(`Lives on ${channels === "website" ? "your website" : channels === "whatsapp" ? "WhatsApp" : "your website and WhatsApp"}`);
+    lines.push(`${qualityLabel} replies`);
     lines.push(plan === "once" ? "One-time" : plan === "monthly" ? "Monthly" : `${planInfo.months}-month plan`);
   } else {
     lines.push(store ? `Online store with up to ${products} products` : `${pages} page${pages === 1 ? "" : "s"}`);
@@ -164,9 +176,11 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
           ? `That is a bit low for this setup. For that price we could do about ${parts.join(" and ")}`
           : "That is a bit low for this setup, try fewer videos or a simpler editing style",
       };
+    } else if (chatbot) {
+      offerNote = { tone: "low", text: "That is a bit low for this setup, try website only or a simpler reply style" };
     } else offerNote = { tone: "low", text: "That is a bit low for this setup, try fewer pages or a simpler design level" };
   }
-  const message = `Hi DevelopNearly! I built my own ${video ? "video editing" : "website"} package for ${purposeLabel}:\n${lines
+  const message = `Hi DevelopNearly! I built my own ${video ? "video editing" : chatbot ? "AI chatbot" : "website"} package for ${purposeLabel}:\n${lines
     .map((l) => `• ${l}`)
     .join("\n")}\nEstimated price: ${priceText}${offerText ? `\nMy offer: ${offerText}` : ""}. Can we talk about it?`;
   const discount = `Hi DevelopNearly! I built my own package for ${purposeLabel} (${lines.join(", ")}), estimated at ${priceText}.${offerText ? ` My offer is ${offerText}.` : ""} Is there any discount you can offer?`;
@@ -262,6 +276,31 @@ export default function CustomBuilder({ choice }: { choice: Choice }) {
             <Pills
               label="Editing style"
               options={QUALITY_OPTIONS.video.map((q) => ({ id: q.id, label: q.label }))}
+              value={quality}
+              onChange={setQuality}
+            />
+            <Pills
+              label="Plan"
+              options={PLAN_OPTIONS.map((p) => ({ id: p.id, label: p.save ? `${p.label} · save ${p.save}%` : p.label }))}
+              value={plan}
+              onChange={setPlan}
+            />
+          </>
+        ) : chatbot ? (
+          <>
+            <Pills
+              label="Where should it live?"
+              options={[
+                { id: "website", label: "Your website" },
+                { id: "whatsapp", label: "WhatsApp" },
+                { id: "both", label: "Website and WhatsApp" },
+              ]}
+              value={channels}
+              onChange={setChannels}
+            />
+            <Pills
+              label="Reply style"
+              options={QUALITY_OPTIONS.chatbot.map((q) => ({ id: q.id, label: q.label }))}
               value={quality}
               onChange={setQuality}
             />

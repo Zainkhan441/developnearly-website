@@ -159,7 +159,11 @@ export default function Packages({ choice }: { choice: Choice }) {
             </ol>
 
             <p className="mt-5 text-sm text-mist">
-              The full-quality file is unlocked once the video is paid. Full details in our{" "}
+              {choice.service === "video"
+                ? "The full-quality file is unlocked once the video is paid. Full details in our "
+                : choice.service === "chatbot"
+                  ? "The chatbot is connected to your website and WhatsApp once it is paid. Full details in our "
+                  : "Your website moves to your domain once it is paid. Full details in our "}
               <a href="/terms" className="font-semibold text-bright underline-offset-4 hover:underline">
                 Terms of Service
               </a>
