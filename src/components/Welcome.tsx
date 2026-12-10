@@ -344,7 +344,7 @@ export default function Welcome({
                     <Option
                       big
                       icon={Bot}
-                      label="I want a chatbot"
+                      label="I want an AI assistant for my business"
                       hint="An advanced assistant for your business that answers customers day and night and takes their orders for you"
                       onClick={() => setService("chatbot")}
                     />
