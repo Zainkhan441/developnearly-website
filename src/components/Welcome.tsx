@@ -18,12 +18,17 @@ import {
   Smartphone,
   UserRound,
   PenLine,
-  Wallet,
+  Layers,
   Sparkles,
   Gem,
   Clock,
   MonitorPlay,
   Users,
+  Bot,
+  Stethoscope,
+  Home,
+  Scale,
+  Wrench,
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -56,6 +61,7 @@ const PURPOSE_ICONS: Record<string, LucideIcon> = {
 };
 
 const WEB_PURPOSE_ICONS: Record<string, LucideIcon> = { business: Globe };
+const BOT_PURPOSE_ICONS: Record<string, LucideIcon> = { clinic: Stethoscope, realestate: Home, legal: Scale, home: Wrench, store: ShoppingBag, notsure: Bot };
 
 function Option({
   icon: Icon,
@@ -215,14 +221,14 @@ export default function Welcome({
   const info = service ? SERVICES[service] : null;
 
   const titles = [
-    { title: "What do you need?", sub: "Answer a few quick questions and we will show you the right packages" },
+    { title: "What do you need?", sub: "Answer a few quick questions and we will show you the right plan" },
     { title: info?.purposeQuestion ?? "", sub: "Pick the one that fits best" },
     {
-      title: service === "web" ? "What level of design do you want?" : "How polished should your videos be?",
+      title: service === "web" ? "What level of design do you want?" : service === "bot" ? "What should your AI assistant do?" : "How polished should your videos be?",
       sub: "Every level is done with care, this just sets the style",
     },
     { title: "How long are your videos usually?", sub: "A rough idea is enough, it helps us plan the work" },
-    { title: "What is your budget?", sub: "We will show you the packages that fit it, no surprises" },
+    { title: "How much work do you need?", sub: "This helps us suggest the right plan for you" },
   ];
 
   return (
@@ -301,6 +307,13 @@ export default function Welcome({
                       hint="Business site, landing page, online store"
                       onClick={() => setService("web")}
                     />
+                    <Option
+                      big
+                      icon={Bot}
+                      label="I want an AI chatbot for my business"
+                      hint="A 24/7 assistant on your website that answers and books customers · free demo"
+                      onClick={() => setService("bot")}
+                    />
                   </div>
                 )}
 
@@ -310,7 +323,7 @@ export default function Welcome({
                       <Option
                         key={p.id}
                         autoFocus={i === 0}
-                        icon={(service === "web" ? WEB_PURPOSE_ICONS[p.id] : undefined) ?? PURPOSE_ICONS[p.id] ?? HelpCircle}
+                        icon={(service === "web" ? WEB_PURPOSE_ICONS[p.id] : service === "bot" ? BOT_PURPOSE_ICONS[p.id] : undefined) ?? PURPOSE_ICONS[p.id] ?? HelpCircle}
                         label={p.label}
                         hint={p.hint}
                         onClick={() => setPurpose(p.id)}
@@ -318,7 +331,7 @@ export default function Welcome({
                     ))}
                     <CustomField
                         label="Something else? Write it"
-                        placeholder={service === "video" ? "e.g. wedding video, course videos" : "e.g. school website, booking site"}
+                        placeholder={service === "video" ? "e.g. wedding video, course videos" : service === "bot" ? "e.g. gym, school, travel agency" : "e.g. school website, booking site"}
                         type="text"
                         onSubmit={(v) => {
                           setPurposeNote(v);
@@ -357,23 +370,15 @@ export default function Welcome({
                       <Option
                         key={b.label}
                         autoFocus={i === 0}
-                        icon={Wallet}
+                        icon={Layers}
                         label={b.label}
+                        hint={b.hint}
                         onClick={() =>
                           finish({ service, purpose, purposeNote, budgetLabel: b.label, budgetValue: b.target })
                         }
                       />
                     ))}
-                    <CustomField
-                      label="Enter your own budget (USD)"
-                      placeholder="e.g. 400"
-                      type="number"
-                      prefix="$"
-                      onSubmit={(v) => {
-                        const n = Math.round(Number(v));
-                        finish({ service, purpose, purposeNote, budgetLabel: `$${n.toLocaleString("en-US")}`, budgetValue: n });
-                      }}
-                    />
+
                   </div>
                 )}
               </div>

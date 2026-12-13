@@ -4,7 +4,7 @@
  * any component. Prices are in USD.
  */
 
-export type ServiceKey = "video" | "web";
+export type ServiceKey = "video" | "web" | "bot";
 
 export interface Package {
   name: string;
@@ -36,6 +36,7 @@ export interface Purpose {
 
 export interface Budget {
   label: string;
+  hint?: string;
   /** Typical spend inside this range in USD; packages are built around it. */
   target: number;
 }
@@ -92,6 +93,12 @@ export const NON_PAYMENT_RULES: Record<ServiceKey, string[]> = {
     "If an unpaid site is published, we will have to ask the hosting company to take it offline",
     ...NON_PAYMENT_COMMON,
   ],
+  bot: [
+    "The chatbot stays ours until the setup is paid",
+    "An unpaid chatbot runs only on our preview link and is switched off after 7 days",
+    "If a monthly plan is not paid, the chatbot pauses until it is",
+    ...NON_PAYMENT_COMMON,
+  ],
 };
 
 /** How "pay after the work" stays fair for both sides, shown with the packages. */
@@ -111,6 +118,14 @@ export const PAYMENT_RULES: Record<ServiceKey, string[]> = {
     "As soon as payment arrives, we move the site to your domain and hand over every login",
     "Until it is paid, the website stays on our link and belongs to DevelopNearly",
     "Domain and hosting fees are paid directly by you, so you own them from day one",
+  ],
+  bot: [
+    "We train your chatbot on your website and send you a private test link",
+    "Chat with it, ask it hard questions, and ask for changes, 3 revisions are free",
+    "When you approve it, pay the setup within 3 days",
+    "As soon as payment arrives, we add it to your website with one line of code",
+    "The monthly plan covers AI usage, hosting, updates and support, cancel any time",
+    "You only start paying monthly after the chatbot is live on your site",
   ],
 };
 
@@ -214,11 +229,11 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       },
     ],
     budgetOptions: [
-      { label: "Under $150", target: 140 },
-      { label: "$150 – $300", target: 250 },
-      { label: "$300 – $600", target: 500 },
-      { label: "$600 – $1,000", target: 850 },
-      { label: "$1,000+", target: 1500 },
+      { label: "Just trying us out", hint: "1 or 2 videos to start", target: 140 },
+      { label: "A few videos a month", hint: "Steady, relaxed uploads", target: 250 },
+      { label: "Regular uploads", hint: "Every week, long videos and Shorts", target: 500 },
+      { label: "A busy channel", hint: "Lots of videos every month", target: 850 },
+      { label: "Full channel editing", hint: "We handle all your videos", target: 1500 },
     ],
     steps: [
       { title: "Send your files", text: "Share your script, voiceover or raw footage through Google Drive" },
@@ -273,7 +288,7 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
     ],
     startingFrom: "$199",
     packagesNote:
-      "Want us to keep your site updated? Add our Care Plan for $49 / month: updates, small changes and backups",
+      "Want us to keep your site updated? Ask about our Care Plan: updates, small changes and backups",
     purposeQuestion: "What kind of website do you need?",
     purposes: [
       {
@@ -333,11 +348,11 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       },
     ],
     budgetOptions: [
-      { label: "Under $250", target: 220 },
-      { label: "$250 – $500", target: 450 },
-      { label: "$500 – $1,000", target: 850 },
-      { label: "$1,000 – $2,000", target: 1700 },
-      { label: "$2,000+", target: 3000 },
+      { label: "A simple one-page site", hint: "Quick and clean, to get you online", target: 220 },
+      { label: "A small business site", hint: "A few pages about you and your services", target: 450 },
+      { label: "A full business site", hint: "More pages, extras and a polished look", target: 850 },
+      { label: "A big site or online store", hint: "Many pages or products", target: 1700 },
+      { label: "A large custom project", hint: "Custom features, done for you", target: 3000 },
     ],
     steps: [
       { title: "Tell us about your business", text: "What you sell, who your customers are and what the site should do" },
@@ -369,9 +384,126 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       },
     ],
   },
+  bot: {
+    key: "bot",
+    href: "/chatbots",
+    formValue: "AI Chatbot",
+    name: "AI Chatbot",
+    eyebrow: "AI CHATBOTS FOR BUSINESSES",
+    headline: ["AN AI ASSISTANT THAT", "NEVER MISSES A"],
+    highlight: "CUSTOMER",
+    subhead:
+      "A custom AI chatbot trained on your business that answers visitors 24/7, books appointments and collects leads, even while you sleep",
+    audience: ["Clinics, dentists & med spas", "Law firms & real estate", "Home services & online stores"],
+    services: [
+      "Trained on your website & FAQs",
+      "Answers 24/7, instantly",
+      "Collects names, emails & phone numbers",
+      "Books appointments & calls",
+      "Replies in your visitor's language",
+      "Matches your brand colours",
+      "Hands chats over to you on WhatsApp",
+      "Works on any website",
+    ],
+    startingFrom: "$199",
+    packagesNote:
+      "Every plan includes hosting, AI usage, updates and support. Your monthly plan starts only after the chatbot is live",
+    purposeQuestion: "What kind of business is it for?",
+    purposes: [
+      {
+        id: "clinic",
+        label: "Clinic, dentist or med spa",
+        hint: "Answer patients and fill your calendar",
+        headline: ["YOUR FRONT DESK,", "OPEN"],
+        highlight: "24/7",
+        subhead: "An AI assistant that answers patients' questions about treatments, prices and timings, and books appointments day and night",
+        faq: { q: "Can it book appointments?", a: "Yes, it can share your booking link or collect the patient's details and preferred time and send them to you right away" },
+      },
+      {
+        id: "realestate",
+        label: "Real estate",
+        hint: "Qualify buyers and renters",
+        headline: ["AN AI AGENT THAT", "QUALIFIES YOUR"],
+        highlight: "LEADS",
+        subhead: "Your chatbot answers questions about listings, asks buyers about budget and area, and sends you ready-to-call leads",
+      },
+      {
+        id: "legal",
+        label: "Law firm",
+        hint: "Capture cases after hours",
+        headline: ["NEVER LOSE A CASE", "TO A"],
+        highlight: "CLOSED OFFICE",
+        subhead: "An AI assistant that answers common questions, collects case details and books consultations, even at midnight",
+        faq: { q: "Will it give legal advice?", a: "No. It answers general questions about your firm and services, collects the visitor's details and books a consultation with you" },
+      },
+      {
+        id: "home",
+        label: "Home services",
+        hint: "HVAC, plumbing, roofing, cleaning",
+        headline: ["TURN WEBSITE VISITORS", "INTO BOOKED"],
+        highlight: "JOBS",
+        subhead: "Your chatbot answers questions about services, areas and prices, and collects job requests while you are out on site",
+      },
+      {
+        id: "store",
+        label: "Online store",
+        hint: "Answer buyers and sell more",
+        headline: ["AN AI ASSISTANT THAT", "HELPS PEOPLE"],
+        highlight: "BUY",
+        subhead: "Answers questions about products, sizes, shipping and returns instantly, so fewer buyers leave without ordering",
+      },
+      {
+        id: "notsure",
+        label: "Another business",
+        hint: "Any business with a website",
+        headline: ["AN AI ASSISTANT THAT", "NEVER MISSES A"],
+        highlight: "CUSTOMER",
+        subhead: "A custom AI chatbot trained on your business that answers visitors 24/7 and collects leads, even while you sleep",
+      },
+    ],
+    budgetOptions: [
+      { label: "Answer common questions", hint: "Your FAQs, 24/7", target: 249 },
+      { label: "Answer and collect leads", hint: "Names, emails and phone numbers sent to you", target: 499 },
+      { label: "Bookings, leads and reports", hint: "Books calls and sends a monthly report", target: 899 },
+      { label: "A fully custom AI agent", hint: "Connected to your tools", target: 1500 },
+    ],
+    steps: [
+      { title: "Share your website", text: "Send your website link and anything the chatbot should know" },
+      { title: "We train it", text: "We teach it your services, prices, FAQs and your tone of voice" },
+      { title: "You test it", text: `Chat with it on a private link, with ${REVISIONS} free revisions` },
+      { title: "Go live", text: "We add it to your site with one line of code and keep it running" },
+    ],
+    faqs: [
+      PAY_FAQ,
+      {
+        q: "Will the chatbot make things up?",
+        a: "It is trained only on your own information and told to say \"let me connect you with the team\" when it is not sure, instead of guessing",
+      },
+      {
+        q: "Does it work with my website?",
+        a: "Yes. It works on any website, including WordPress, Wix, Shopify, Squarespace and custom sites, with one line of code that we add for you",
+      },
+      {
+        q: "How do I get the leads?",
+        a: "Every lead (name, email, phone and what they asked) is sent straight to your email, and can also go to WhatsApp or a Google Sheet",
+      },
+      {
+        q: "Can it speak other languages?",
+        a: "Yes, it replies in the language your visitor writes in, such as English, Spanish, French or Arabic",
+      },
+      {
+        q: "What is the monthly fee for?",
+        a: "It covers the AI usage, hosting, updates when your business changes and support. You can cancel any time",
+      },
+      {
+        q: "Can I try it before paying?",
+        a: "Yes. We build a free demo chatbot trained on your website so you can test it yourself first",
+      },
+    ],
+  },
 };
 
-export const SERVICE_LIST: ServiceInfo[] = [SERVICES.video, SERVICES.web];
+export const SERVICE_LIST: ServiceInfo[] = [SERVICES.video, SERVICES.web, SERVICES.bot];
 
 const CUSTOM_ID = "custom";
 
@@ -412,6 +544,11 @@ export const QUALITY_OPTIONS: Record<ServiceKey, QualityOption[]> = {
     { id: "standard", label: "Essential", hint: "A clean, modern website that does the job well" },
     { id: "pro", label: "Professional", hint: "A custom design built around your brand" },
     { id: "premium", label: "Premium", hint: "Fully custom, with animations and advanced features" },
+  ],
+  bot: [
+    { id: "standard", label: "Smart FAQ Assistant", hint: "Answers your customers' questions instantly, 24/7" },
+    { id: "pro", label: "Lead-Capture Assistant", hint: "Answers, collects contact details and books calls" },
+    { id: "premium", label: "Custom AI Agent", hint: "Fully custom, connected to your tools and workflows" },
   ],
 };
 
@@ -569,6 +706,28 @@ function webPackage(target: number, purpose: string, name: string, tagline: stri
   return { name, price: usd(actual), value: actual, per: store || actual >= 1200 ? "starting" : undefined, tagline, features };
 }
 
+const BOT_MONTHLY: Record<QualityKey, number> = { standard: 29, pro: 49, premium: 99 };
+
+function botPackage(target: number, purpose: string, name: string, tagline: string, _monthly: boolean, opts: Opts): Package {
+  const setup = nicePrice(Math.max(199, target));
+  const tier = setup < 400 ? 0 : setup < 800 ? 1 : 2;
+  const monthly = Math.max(BOT_MONTHLY[opts.quality], [29, 49, 99][tier]);
+  const features: string[] = [];
+  features.push("AI chatbot trained on your website & FAQs");
+  features.push("Answers visitors 24/7 in their language");
+  features.push(tier === 0 ? "Up to 1,000 chats a month" : tier === 1 ? "Up to 5,000 chats a month" : "Unlimited chats");
+  features.push("Designed in your brand colours");
+  if (tier >= 1 || opts.quality !== "standard") features.push("Collects names, emails & phone numbers");
+  if (tier >= 1) features.push(purpose === "store" ? "Product suggestions & order questions" : "Appointment & call booking");
+  if (tier >= 1) features.push("Leads sent to your email & WhatsApp");
+  if (tier >= 2) features.push("Connects to your CRM, Google Sheets or calendar");
+  if (tier >= 2) features.push("Monthly report of what customers ask");
+  if (tier >= 2 || opts.quality === "premium") features.push("Custom actions & workflows");
+  features.push("Hosting, AI usage & updates in a small monthly plan");void monthly;
+  features.push(`${REVISIONS} free revisions`);
+  return { name, price: usd(setup), value: setup, per: "setup", tagline, features };
+}
+
 /**
  * Three packages built around the visitor's budget: a smaller option, the
  * recommended one right at their budget, and a bigger option. Prices and
@@ -578,7 +737,7 @@ export function buildPackages(choice: Choice): { packages: Package[]; recommende
   const b = Math.max(30, choice.budgetValue);
   const purpose = choice.purpose === CUSTOM ? (choice.service === "video" ? "other" : "notsure") : choice.purpose;
   const opts: Opts = { quality: choice.quality ?? "pro", length: choice.length ?? "medium" };
-  const build = choice.service === "video" ? videoPackage : webPackage;
+  const build = choice.service === "video" ? videoPackage : choice.service === "bot" ? botPackage : webPackage;
   const make = (t: number, p: string, n: string, tag: string, m: boolean) => build(t, p, n, tag, m, opts);
   // One billing style per row: either all three are monthly plans or all one-time.
   const monthly = b >= 250;

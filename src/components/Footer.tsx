@@ -4,20 +4,21 @@ import { Mail } from "lucide-react";
 import DLogo from "./DLogo";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { InstagramIcon, TikTokIcon } from "./SocialIcons";
-import type { Choice } from "../data/services";
+import type { Choice, ServiceKey } from "../data/services";
 import { introMessage, waLink } from "../data/whatsapp";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Our Work", href: "#work" },
-  { label: "Packages", href: "#packages" },
+  { label: "Your Plan", href: "#packages" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
 
-const SERVICE_ITEMS: Record<string, string[]> = {
+const SERVICE_ITEMS: Record<ServiceKey, string[]> = {
   video: ["YouTube videos", "Shorts & Reels", "TikTok videos", "Podcast editing"],
   web: ["Business websites", "Landing pages", "Online stores", "Website redesigns"],
+  bot: ["Clinic & dental chatbots", "Real estate assistants", "Lead capture bots", "Booking assistants"],
 };
 
 const SOCIALS = [
@@ -36,6 +37,8 @@ export default function Footer({ year, servicePage = false, choice }: { year: nu
             <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
               {choice?.service === "web" ? (
                 <>Ready for your <span className="text-gradient-blue">new website</span>?</>
+              ) : choice?.service === "bot" ? (
+                <>Ready for your <span className="text-gradient-blue">AI assistant</span>?</>
               ) : choice?.service === "video" ? (
                 <>Ready for your <span className="text-gradient-blue">next video</span>?</>
               ) : (

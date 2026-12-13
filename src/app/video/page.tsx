@@ -3,7 +3,7 @@ import SiteApp from "../../components/SiteApp";
 import { getCurrentYear } from "../year";
 
 const description =
-  "Video editing for faceless YouTube channels, creators and brands: long-form videos, Shorts and Reels, from $59 with 3 free revisions";
+  "Video editing for faceless YouTube channels, creators and brands: long-form videos, Shorts and Reels, with 3 free revisions";
 
 export const metadata: Metadata = {
   title: "Video Editing for YouTube Channels | DevelopNearly",

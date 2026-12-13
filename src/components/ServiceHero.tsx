@@ -50,7 +50,7 @@ export default function ServiceHero({ choice }: { choice: Choice }) {
         </p>
 
         <ul style={d(0.24)} className="mt-7 flex animate-hero-fade-up flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/85">
-          {[...(service === "video" ? [FREE_SAMPLE] : []), `${REVISIONS} free revisions`, "No upfront payment"].map((t) => (
+          {[...(service === "video" ? [FREE_SAMPLE] : service === "bot" ? ["Free demo chatbot"] : []), `${REVISIONS} free revisions`, "No upfront payment"].map((t) => (
             <li key={t} className="flex items-center gap-2">
               <Check className="h-4 w-4 text-bright" strokeWidth={3} />
               {t}
@@ -63,7 +63,7 @@ export default function ServiceHero({ choice }: { choice: Choice }) {
             href="#packages"
             className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#2563eb] px-7 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1d4ed8] hover:shadow-[0_12px_40px_rgba(37,99,235,0.5)] sm:w-auto"
           >
-            See Your Packages
+            See Your Plan
             <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
           </a>
           <a
@@ -71,7 +71,7 @@ export default function ServiceHero({ choice }: { choice: Choice }) {
             className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-bright/60 hover:bg-white/10 sm:w-auto"
           >
             <Play className="h-4 w-4 text-bright" />
-            {service === "video" ? "Watch Our Edits" : "See Our Websites"}
+            {service === "video" ? "Watch Our Edits" : service === "bot" ? "Try a Live Demo" : "See Our Websites"}
           </a>
         </div>
       </div>

@@ -50,6 +50,24 @@ const COPY = {
     done: "Got it! We will send your free mockup to",
     wa: "Hi DevelopNearly! I'd like a free homepage mockup for: ",
   },
+  bot: {
+    eyebrow: "FREE DEMO CHATBOT",
+    title: "Chat with your own AI assistant, before you pay",
+    sub: "Send us your website. We train a free demo chatbot on it, so you can ask it anything your customers would and see how well it answers.",
+    steps: [
+      { icon: Link2, title: "Share your website", text: "Just the link, we read the rest ourselves" },
+      { icon: Clock, title: "We train your demo", text: "On your services, prices, timings and FAQs" },
+      { icon: Check, title: "You test it", text: "Love it? We put it live. If not, it costs you nothing" },
+    ],
+    linkLabel: "Your website",
+    linkPlaceholder: "yourbusiness.com",
+    notesLabel: "What should it help with? (optional)",
+    notesPlaceholder: "Book appointments, answer price questions, collect leads…",
+    button: "Get my free demo",
+    service: "Free demo chatbot",
+    done: "Got it! We will send your demo chatbot link to",
+    wa: "Hi DevelopNearly! I'd like a free demo AI chatbot for my website: ",
+  },
 } as const;
 
 /** Lead magnet right under the hero: a free sample edit or a free homepage mockup. */
@@ -67,7 +85,7 @@ export default function FreeOffer({ choice }: { choice: Choice }) {
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (status === "sending") return;
-    if (link.trim().length < 3) return setError(choice.service === "video" ? "Please add a link to your script, voiceover or footage" : "Please add your website or business name");
+    if (link.trim().length < 3) return setError(choice.service === "video" ? "Please add a link to your script, voiceover or footage" : choice.service === "bot" ? "Please add your website link" : "Please add your website or business name");
     if (name.trim().length < 2) return setError("Please enter your name");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError("Please enter a valid email address");
     setError("");
@@ -191,7 +209,7 @@ export default function FreeOffer({ choice }: { choice: Choice }) {
                       </div>
                       <div>
                         <label htmlFor="fo-email" className="mb-1.5 block text-sm font-medium text-white">
-                          Email for your {choice.service === "video" ? "sample" : "mockup"}
+                          Email for your {choice.service === "video" ? "sample" : choice.service === "bot" ? "demo" : "mockup"}
                         </label>
                         <input
                           id="fo-email"

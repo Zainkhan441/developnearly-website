@@ -3,6 +3,7 @@
 import type { Choice } from "../data/services";
 import { purposeOf } from "../data/services";
 import BeforeAfter from "./BeforeAfter";
+import BotDemo from "./BotDemo";
 import ClientStrip from "./ClientStrip";
 import Contact from "./Contact";
 import Faq from "./Faq";
@@ -34,7 +35,11 @@ export default function ServicePage({
         {service === "video" ? <BeforeAfter /> : null}
         <FreeOffer choice={choice} />
         {service === "web" ? <ClientStrip /> : null}
-        <Work kind={service === "video" ? "video" : "website"} showFirst={purposeOf(choice).showFirst} />
+        {service === "bot" ? (
+          <BotDemo />
+        ) : (
+          <Work kind={service === "video" ? "video" : "website"} showFirst={purposeOf(choice).showFirst} />
+        )}
         <Services service={service} />
         <Packages choice={choice} />
         <Process service={service} />

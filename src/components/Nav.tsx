@@ -11,7 +11,7 @@ import DLogo from "./DLogo";
 
 const PAGE_LINKS = [
   { label: "Our Work", href: "#work" },
-  { label: "Packages", href: "#packages" },
+  { label: "Your Plan", href: "#packages" },
   { label: "FAQ", href: "#faq" },
 ];
 
@@ -23,7 +23,11 @@ const SITE_LINKS = [
 
 export default function Nav({ choice }: { choice?: Choice }) {
   const service = choice?.service;
-  const LINKS = service ? PAGE_LINKS : SITE_LINKS;
+  const LINKS = service
+    ? service === "bot"
+      ? PAGE_LINKS.map((l) => (l.href === "#work" ? { ...l, label: "Live Demo" } : l))
+      : PAGE_LINKS
+    : SITE_LINKS;
   const ctaHref = waLink(introMessage(choice));
   const ctaLabel = "WhatsApp Us";
   const [scrolled, setScrolled] = useState(false);

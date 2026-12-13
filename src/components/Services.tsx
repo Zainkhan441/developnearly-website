@@ -5,6 +5,7 @@ import type { ServiceKey } from "../data/services";
 import { SERVICES } from "../data/services";
 import Reveal from "./Reveal";
 import { usePerformanceMode } from "./usePerformanceMode";
+import ChatVisual from "./ChatVisual";
 
 function ServiceList({ items }: { items: string[] }) {
   return (
@@ -153,6 +154,16 @@ const DETAILS: Record<ServiceKey, { title: string; description: string; benefits
     description: "We edit videos built to hold attention, from the first hook to the last second, in the style your audience expects",
     benefits: VIDEO_BENEFITS,
     visual: <FilmTimelineVisual />,
+  },
+  bot: {
+    title: "Your Best Salesperson, Working Every Hour",
+    description: "We build AI assistants that know your business inside out, answer every visitor in seconds and turn conversations into customers",
+    benefits: [
+      "No more missed questions at night or on weekends",
+      "More bookings and leads from the same website traffic",
+      "Your team saves hours on repeat questions",
+    ],
+    visual: <ChatVisual />,
   },
 };
 

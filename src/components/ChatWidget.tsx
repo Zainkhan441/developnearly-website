@@ -81,6 +81,12 @@ export default function ChatWidget() {
   }, [messages, busy]);
 
   useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener("dn-open-chat", show);
+    return () => window.removeEventListener("dn-open-chat", show);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     inputRef.current?.focus();
     // Wake the backend so the first answer is quick.

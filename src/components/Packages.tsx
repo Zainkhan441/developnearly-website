@@ -1,117 +1,119 @@
 "use client";
 
-import { BadgePercent, Check, Gift, ShieldCheck, Sparkles } from "lucide-react";
+import { Check, FileText, Gift, Handshake, ShieldCheck, Sparkles } from "lucide-react";
 import type { Choice } from "../data/services";
-import { FREE_SAMPLE, PAYMENT_RULES, REVISIONS, SERVICES, buildPackages } from "../data/services";
-import { discountMessage, packageMessage, waLink } from "../data/whatsapp";
-import CustomBuilder from "./CustomBuilder";
+import { FREE_SAMPLE, PAYMENT_RULES, SERVICES, buildPackages } from "../data/services";
+import { packageMessage, waLink } from "../data/whatsapp";
 import Reveal from "./Reveal";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 /** Event the Contact form listens for, so "Choose" prefills the form. */
 export const CHOOSE_PACKAGE_EVENT = "dn:choose-package";
 
+const PROMISES = [
+  { icon: FileText, title: "A quote made for you", text: "Every project is different, so you get one clear, fixed quote for your work only" },
+  { icon: Gift, title: "Try before you decide", text: "See a free sample or preview first, then choose" },
+  { icon: Handshake, title: "Pay after delivery", text: "You pay only when the work is done and you are happy with it" },
+];
+
 export default function Packages({ choice }: { choice: Choice }) {
   const info = SERVICES[choice.service];
   const { packages: shown, recommended } = buildPackages(choice);
 
-  const choose = (name: string, price: string) => {
-    window.dispatchEvent(new CustomEvent(CHOOSE_PACKAGE_EVENT, { detail: `${name} package (${price})` }));
+  const choose = (name: string) => {
+    window.dispatchEvent(new CustomEvent(CHOOSE_PACKAGE_EVENT, { detail: `${name} plan` }));
   };
 
   return (
-    <section id="packages" aria-label="Packages and prices" className="scroll-mt-24 border-t border-white/5 bg-panel/40">
+    <section id="packages" aria-label="Your plan" className="scroll-mt-24 border-t border-white/5 bg-panel/40">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
             <p className="mb-4 flex items-center justify-center gap-2.5 text-xs font-semibold tracking-[0.22em] text-bright">
               <span aria-hidden="true" className="h-px w-8 bg-primary" />
-              PACKAGES
+              YOUR PLAN
               <span aria-hidden="true" className="h-px w-8 bg-primary" />
             </p>
             <h2 className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              Packages & <span className="text-gradient-blue">Pricing</span>
+              Made for <span className="text-gradient-blue">your</span> project
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-mist sm:text-lg">
-              {REVISIONS} free revisions on every package, and you pay only after delivery
+              Built from your answers. Pick the one that feels right and we will send you a clear quote, made only for your work
             </p>
           </div>
         </Reveal>
 
-        <div
-          className={`mx-auto mt-12 grid grid-cols-1 items-stretch gap-6 sm:mt-16 ${
-            shown.length >= 3 ? "max-w-7xl md:grid-cols-2 xl:grid-cols-4" : shown.length === 2 ? "max-w-6xl md:grid-cols-3" : "max-w-4xl md:grid-cols-2"
-          }`}
-        >
+        <Reveal delay={0.05}>
+          <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-3">
+            {PROMISES.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#2563eb]/15 text-bright">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <span>
+                  <span className="block font-display text-base font-bold text-white">{title}</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-mist">{text}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 items-stretch gap-6 sm:mt-14 md:grid-cols-3">
           {shown.map((pkg, i) => {
             const featured = pkg === recommended;
             return (
-            <Reveal key={pkg.name} delay={i * 0.08} className="h-full">
-              <div
-                className={`relative flex h-full flex-col rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 sm:p-8 ${
-                  featured
-                    ? "border border-[#2563eb]/60 bg-gradient-to-b from-[#2563eb]/25 via-[#2563eb]/10 to-panel shadow-[0_24px_60px_rgba(37,99,235,0.25)]"
-                    : "border border-white/10 bg-ink hover:border-bright/50"
-                }`}
-              >
-                {featured ? (
-                  <span className="absolute -top-3.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#2563eb] px-3.5 py-1.5 text-[11px] font-semibold tracking-wider text-white shadow-lg">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    MOST POPULAR
-                  </span>
-                ) : null}
-                <h3 className="font-display text-2xl font-bold text-white">{pkg.name}</h3>
-                <p className="mt-1.5 text-sm text-mist">{pkg.tagline}</p>
-                <p className="mt-6 flex items-baseline gap-2">
-                  <span className="font-display text-5xl font-bold tracking-tight text-white">{pkg.price}</span>
-                  {pkg.per && <span className="text-sm text-mist">{pkg.per}</span>}
-                </p>
-                <ul className="mt-7 flex-1 space-y-3">
-                  {pkg.features.map((f) => (
-                    <li key={f} className="flex items-start gap-3 text-[15px] leading-relaxed text-white/90">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/20 text-bright">
-                        <Check className="h-3 w-3" strokeWidth={3} />
-                      </span>
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={waLink(packageMessage(choice, pkg.name, pkg.price, pkg.per))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 ${
+              <Reveal key={pkg.name} delay={i * 0.08} className="h-full">
+                <div
+                  className={`relative flex h-full flex-col rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 sm:p-8 ${
                     featured
-                      ? "bg-[#2563eb] text-white hover:bg-[#1d4ed8] hover:shadow-[0_12px_40px_rgba(37,99,235,0.5)]"
-                      : "border border-white/15 bg-white/5 text-white hover:border-bright/60 hover:bg-white/10"
+                      ? "border border-[#2563eb]/60 bg-gradient-to-b from-[#2563eb]/25 via-[#2563eb]/10 to-panel shadow-[0_24px_60px_rgba(37,99,235,0.25)]"
+                      : "border border-white/10 bg-ink hover:border-bright/50"
                   }`}
                 >
-                  <WhatsAppIcon className="h-5 w-5" />
-                  Choose {pkg.name}
-                </a>
-                <a
-                  href={waLink(discountMessage(choice, pkg.name, pkg.price, pkg.per))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-4 text-[15px] font-semibold text-emerald-300 transition-colors hover:border-emerald-300 hover:bg-emerald-500/20 hover:text-emerald-200"
-                >
-                  <BadgePercent className="h-5 w-5 shrink-0" />
-                  Ask for a discount
-                </a>
-                <a
-                  href="#contact"
-                  onClick={() => choose(pkg.name, `${pkg.price}${pkg.per ? ` ${pkg.per}` : ""}`)}
-                  className="mt-2 inline-flex min-h-10 items-center justify-center text-sm font-medium text-mist underline-offset-4 transition-colors hover:text-white hover:underline"
-                >
-                  Prefer email?
-                </a>
-              </div>
-            </Reveal>
+                  {featured ? (
+                    <span className="absolute -top-3.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#2563eb] px-3.5 py-1.5 text-[11px] font-semibold tracking-wider text-white shadow-lg">
+                      <Sparkles className="h-3.5 w-3.5" />
+                      BEST MATCH FOR YOU
+                    </span>
+                  ) : null}
+                  <p className="text-xs font-semibold tracking-[0.2em] text-bright">{["LIGHTER", "RECOMMENDED", "BIGGER"][i] ?? "PLAN"}</p>
+                  <h3 className="mt-2 font-display text-2xl font-bold text-white">{pkg.name}</h3>
+                  <p className="mt-1.5 text-sm text-mist">{pkg.tagline}</p>
+                  <ul className="mt-7 flex-1 space-y-3">
+                    {pkg.features.map((f) => (
+                      <li key={f} className="flex items-start gap-3 text-[15px] leading-relaxed text-white/90">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/20 text-bright">
+                          <Check className="h-3 w-3" strokeWidth={3} />
+                        </span>
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={waLink(packageMessage(choice, pkg.name))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`group mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 ${
+                      featured
+                        ? "bg-[#2563eb] text-white hover:bg-[#1d4ed8] hover:shadow-[0_12px_40px_rgba(37,99,235,0.5)]"
+                        : "border border-white/15 bg-white/5 text-white hover:border-bright/60 hover:bg-white/10"
+                    }`}
+                  >
+                    <WhatsAppIcon className="h-5 w-5" />
+                    Get my free quote
+                  </a>
+                  <a
+                    href="#contact"
+                    onClick={() => choose(pkg.name)}
+                    className="mt-3 inline-flex min-h-10 items-center justify-center text-sm font-medium text-mist underline-offset-4 transition-colors hover:text-white hover:underline"
+                  >
+                    Prefer email?
+                  </a>
+                </div>
+              </Reveal>
             );
           })}
-          <Reveal delay={shown.length * 0.08} className="h-full">
-            <CustomBuilder choice={choice} />
-          </Reveal>
         </div>
 
         {choice.service === "video" ? (

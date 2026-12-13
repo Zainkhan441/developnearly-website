@@ -6,7 +6,7 @@ import { SERVICES } from "../data/services";
 import ServicePage from "./ServicePage";
 import Welcome from "./Welcome";
 
-const STORAGE_KEY = "dn-choice";
+const STORAGE_KEY = "dn-choice-v2";
 
 function readStored(): Choice | null {
   try {
@@ -34,7 +34,10 @@ export default function SiteApp({ year, initialService }: { year: number; initia
     // Read after mount (sessionStorage is browser-only), async so the
     // state change never runs synchronously inside the effect.
     const id = window.setTimeout(() => {
-      setChoice(readStored());
+      // A service link (/video, /websites, /chatbots) opens that service,
+      // even if the visitor picked another one on an earlier visit.
+      const stored = readStored();
+      setChoice(stored && (!initialService || stored.service === initialService) ? stored : null);
       setReady(true);
     }, 0);
     return () => window.clearTimeout(id);

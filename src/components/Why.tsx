@@ -24,6 +24,14 @@ const PRINCIPLES: Record<ServiceKey, Array<{ icon: LucideIcon; title: string; te
     { icon: MessagesSquare, title: "Easy to Work With", text: "Clear updates on WhatsApp and honest timelines from start to launch" },
     { icon: TrendingUp, title: "Ready for Google", text: "Set up so your business can be found on Google and Google Maps" },
   ],
+  bot: [
+    { icon: Sparkles, title: "Trained on Your Business", text: "It knows your services, prices and policies, not generic internet answers" },
+    { icon: Target, title: "Built to Capture Leads", text: "Every chat is a chance to get a name, a number or a booking" },
+    { icon: Cpu, title: "Honest Answers Only", text: "When it is not sure, it hands over to your team instead of guessing" },
+    { icon: ScanSearch, title: "Tested Before Launch", text: "We ask it hundreds of real customer questions before it goes live" },
+    { icon: MessagesSquare, title: "Speaks Their Language", text: "Visitors get answers in English, Spanish, Arabic or whatever they write in" },
+    { icon: TrendingUp, title: "Gets Smarter Over Time", text: "We update it whenever your services, prices or timings change" },
+  ],
 };
 
 export default function Why({ service }: { service: ServiceKey }) {
