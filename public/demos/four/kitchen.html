@@ -56,7 +56,7 @@ tr:nth-child(even) td{background:#fafafa}
   <div class="tabs"><button class="on" id="tb1" onclick="tab(1)">Live orders</button><button id="tb2" onclick="tab(2)">Orders sheet</button></div>
   <div style="flex:1"></div>
   <select class="sel" id="br" onchange="draw()"><option value="">All branches</option><option>DHA Phase 6 Raya</option><option>New branch</option></select>
-  <button class="snd" id="snd" onclick="enableSound()">🔔 Turn on ring</button>
+  <button class="snd" id="snd" onclick="enableSound()">🔕 Ring off, tap to turn on</button>
 </div>
 <div class="board" id="board"></div>
 <div class="sheet" id="sheet">
@@ -70,8 +70,9 @@ const $=id=>document.getElementById(id),fmt=n=>"Rs "+Number(n).toLocaleString("e
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let orders=[],seen=null,fresh=new Set(),ac=null;
 function rpc(fn,a){return fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(a)}).then(r=>r.json())}
-function enableSound(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ring();$("snd").classList.add("on");$("snd").textContent="🔔 Ring is on"}
-function ring(){if(!ac)return;const t=ac.currentTime;[0,.18,.36,.9,1.08,1.26].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=i%3==1?1320:1046;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.35,t+d+.01);g.gain.exponentialRampToValueAtTime(.001,t+d+.16);o.connect(g).connect(ac.destination);o.start(t+d);o.stop(t+d+.18)})}
+let soundOn=false;
+function enableSound(){soundOn=!soundOn;if(soundOn){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();ring()}$("snd").classList.toggle("on",soundOn);$("snd").textContent=soundOn?"🔔 Ring on, tap to turn off":"🔕 Ring off, tap to turn on"}
+function ring(){if(!ac||!soundOn)return;const t=ac.currentTime;[0,.18,.36,.9,1.08,1.26].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=i%3==1?1320:1046;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.35,t+d+.01);g.gain.exponentialRampToValueAtTime(.001,t+d+.16);o.connect(g).connect(ac.destination);o.start(t+d);o.stop(t+d+.18)})}
 async function load(){try{const r=await rpc("demo_list_orders",{p_demo:DEMO});if(!Array.isArray(r))return;
  const ids=new Set(r.map(o=>o.id));if(seen){const nw=r.filter(o=>!seen.has(o.id));if(nw.length){nw.forEach(o=>fresh.add(o.id));ring();document.title="🔔 New order | FOUR Kitchen";setTimeout(()=>document.title="FOUR Kitchen Screen",4000)}}
  seen=ids;orders=r;draw()}catch(e){}}
