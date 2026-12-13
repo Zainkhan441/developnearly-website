@@ -65,7 +65,7 @@ export interface ServiceInfo {
 export const REVISIONS = 3;
 
 /** Free sample edit offered to video clients before they pay. */
-export const FREE_SAMPLE = "Free 30 sec – 1 min sample edit";
+export const FREE_SAMPLE = "Free 30 sec to 1 min sample edit";
 
 /** Free demo chatbot offered to businesses before they pay. */
 export const FREE_DEMO_CHATBOT = "Free demo chatbot";
@@ -86,7 +86,7 @@ export const CHATBOT_PRICE_LABEL = "On request";
 export const PAY_AFTER = "Pay after delivery";
 const PAY_FAQ = {
   q: "When do I pay?",
-  a: "Only after you have seen the finished work and you are happy with it. You check a preview first, pay within 3 days of approving it, and then get the final files",
+  a: "Only after you have seen the finished work and you are happy with it, you check a preview first, pay within 3 days of approving it, and then get the final files",
 };
 
 /** What happens when approved work is not paid for, shown with the packages and in the terms. */
@@ -164,6 +164,8 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       "Sound design & music",
       "Motion graphics",
       "Podcast clips",
+      "Ad videos for businesses",
+      "Social media content",
     ],
     startingFrom: "$59",
     packagesNote:
@@ -177,7 +179,7 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
         headline: ["EDITS THAT KEEP", "VIEWERS"],
         highlight: "WATCHING",
         subhead: "Long-form YouTube edits for faceless channels and creators, built for retention so people watch to the end",
-        faq: { q: "Do you edit faceless YouTube videos?", a: "Yes, that is what we do most. You send the script and voiceover, we send back a finished video with stock footage, B-roll, maps, text animation and sound design" },
+        faq: { q: "Do you edit faceless YouTube videos?", a: "Yes, that is what we do most, you send the script and voiceover, we send back a finished video with stock footage, B-roll, maps, text animation and sound design" },
       },
       {
         id: "shorts",
@@ -259,11 +261,11 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       PAY_FAQ,
       {
         q: "Can I get a free sample first?",
-        a: "Yes. Send us your script, voiceover or footage and we will edit a free 30 second to 1 minute sample, so you can judge our work before paying anything. The sample comes with a watermark",
+        a: "Yes, send us your script, voiceover or footage and we will edit a free 30 second to 1 minute sample, so you can judge our work before paying anything, the sample comes with a watermark",
       },
       {
         q: "What do I need to send you?",
-        a: "For faceless videos, your script and voiceover, plus a few videos you like. For anything else, your raw footage. Everything can go through Google Drive",
+        a: "For faceless videos, your script and voiceover, plus a few videos you like, for anything else, your raw footage, everything can go through Google Drive",
       },
       {
         q: "How many revisions do I get?",
@@ -271,7 +273,7 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       },
       {
         q: "Can I try one video first?",
-        a: "Yes. Start with the free sample or the Essential package, and move to a monthly plan once you like the results",
+        a: "Yes, start with the free sample, then send more videos once you like the results",
       },
       {
         q: "Where are your clients based?",
@@ -302,7 +304,7 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
     ],
     startingFrom: "$199",
     packagesNote:
-      "Want us to keep your site updated? Add our Care Plan for $49 / month: updates, small changes and backups",
+      "Want us to keep your site updated? Ask about our Care Plan: updates, small changes and backups",
     purposeQuestion: "What kind of website do you need?",
     purposes: [
       {
@@ -333,7 +335,7 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
         highlight: "SELLS",
         subhead: "A beautiful online store with product pages, cart and checkout, easy for you to manage",
         faq: { q: "Can I add and edit products myself?", a: "Yes, you get an easy dashboard to add products, change prices and manage orders, and we show you how it works" },
-        showFirst: ["zelnivo","aysh-collection"],
+        showFirst: ["aysh-collection"],
       },
       {
         id: "portfolio",
@@ -382,15 +384,15 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       },
       {
         q: "How many revisions do I get?",
-        a: `Every package includes ${REVISIONS} free revisions, so the site looks exactly the way you want`,
+        a: `Every website includes ${REVISIONS} free revisions, so the site looks exactly the way you want`,
       },
       {
         q: "What do I need to give you?",
-        a: "Your logo, photos and a little text about your business. Don't have everything yet? We will help you with the rest",
+        a: "Your logo, photos and a little text about your business, don't have everything yet? We will help you with the rest",
       },
       {
         q: "Do you also handle domain and hosting?",
-        a: "Yes. We help you pick a domain and set up hosting. You pay those fees directly, so everything stays in your name",
+        a: "Yes, we help you pick a domain and set up hosting, you pay those fees directly, so everything stays in your name",
       },
       {
         q: "Where are your clients based?",
@@ -431,7 +433,7 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
         headline: ["ANSWERS FOR YOUR", "CUSTOMERS"],
         highlight: "DAY AND NIGHT",
         subhead: "A chatbot that answers your most common questions from your website, even when you are away",
-        faq: { q: "Does the chatbot need my website?", a: "It works best with a website, since it learns from your pages, prices and services. No website yet? We can build one first, or train it from a menu or price list you send us" },
+        faq: { q: "Does the chatbot need my website?", a: "It works best with a website, since it learns from your pages, prices and services, no website yet? We can build one first, or train it from a menu or price list you send us" },
       },
       {
         id: "orders",
@@ -477,11 +479,11 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       PAY_FAQ,
       {
         q: "Can I try the chatbot first?",
-        a: "Yes. We build a free demo chatbot from your website, so you can try it before paying anything",
+        a: "Yes, we build a free demo chatbot from your website, so you can try it before paying anything",
       },
       {
         q: "Does the chatbot need a website?",
-        a: "It works best with one, since it learns from your pages. No website yet? We can build one for you, or train the chatbot from a menu or price list",
+        a: "It works best with one, since it learns from your pages, no website yet? We can build one for you, or train the chatbot from a menu or price list",
       },
       {
         q: "Can it take orders and bookings?",
@@ -574,8 +576,8 @@ export const TIMING_OPTIONS: Array<{ id: string; label: string }> = [
 
 export const LENGTH_OPTIONS: Array<{ id: LengthKey; label: string }> = [
   { id: "short", label: "Under 10 minutes" },
-  { id: "medium", label: "10 – 20 minutes" },
-  { id: "long", label: "20 – 40 minutes" },
+  { id: "medium", label: "10 to 20 minutes" },
+  { id: "long", label: "20 to 40 minutes" },
   { id: "xlong", label: "40 minutes or more" },
 ];
 

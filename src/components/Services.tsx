@@ -26,7 +26,7 @@ function BenefitList({ items }: { items: string[] }) {
     <ul className="mt-7 space-y-3">
       {items.map((benefit) => (
         <li key={benefit} className="flex items-start gap-3 text-base font-medium text-white sm:text-lg">
-          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2563eb] text-white">
+          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2563eb] text-[#fff]">
             <Check className="h-3.5 w-3.5" strokeWidth={3} />
           </span>
           {benefit}
@@ -67,7 +67,7 @@ function BrowserVisual() {
             <div className="h-20 rounded-xl bg-gradient-to-br from-bright/30 to-transparent" />
           </div>
           <div className="flex gap-3 pt-1">
-            <span className="inline-flex h-9 items-center rounded-full bg-[#2563eb] px-4 text-xs font-semibold text-white">Get Started</span>
+            <span className="inline-flex h-9 items-center rounded-full bg-[#2563eb] px-4 text-xs font-semibold text-[#fff]">Get Started</span>
             <span className="inline-flex h-9 items-center rounded-full border border-white/15 px-4 text-xs font-semibold text-white/80">Learn More</span>
           </div>
         </div>
@@ -113,7 +113,7 @@ function FilmTimelineVisual() {
       </div>
       <div className={`relative ml-auto w-2/3 rounded-2xl border border-white/10 bg-ink/90 p-3 shadow-2xl ${floatClass}`} style={{ animationDelay: "1.4s" }}>
         <div className="flex h-16 items-center justify-center rounded-xl bg-gradient-to-br from-[#7f1d1d] via-[#10131c] to-[#1e1b4b] sm:h-20">
-          <span className="font-display text-sm font-bold tracking-widest text-white/90">SHORTS · REELS</span>
+          <span className="font-display text-sm font-bold tracking-widest text-white/90">SHORTS & REELS</span>
         </div>
         <div className="flex items-center gap-1.5 pt-2.5" aria-hidden="true">
           <span className="h-1.5 flex-1 rounded-full bg-primary" />
@@ -154,22 +154,22 @@ function ChatVisual() {
       <div aria-hidden="true" className="absolute -top-16 -right-16 h-56 w-56 rounded-full bg-primary/25 blur-[80px]" />
       <div className="relative flex items-center justify-between rounded-2xl border border-white/10 bg-ink/90 px-4 py-3">
         <span className="flex items-center gap-2.5 text-sm font-semibold text-white">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2563eb] font-display text-xs font-bold text-white">AI</span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2563eb] font-display text-xs font-bold text-[#fff]">AI</span>
           Your Business Assistant
         </span>
-        <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">
+        <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-600">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
           Online
         </span>
       </div>
       <div className="relative mt-4 space-y-3">
-        <div className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-sm bg-[#2563eb] px-4 py-2.5 text-sm text-white">
+        <div className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-sm bg-[#2563eb] px-4 py-2.5 text-sm text-[#fff]">
           What time do you close?
         </div>
         <div className="w-fit max-w-[80%] rounded-2xl rounded-bl-sm bg-white/10 px-4 py-2.5 text-sm text-white/90">
           We are open until 11 PM, and you can order right here
         </div>
-        <div className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-sm bg-[#2563eb] px-4 py-2.5 text-sm text-white">
+        <div className="ml-auto w-fit max-w-[80%] rounded-2xl rounded-br-sm bg-[#2563eb] px-4 py-2.5 text-sm text-[#fff]">
           Great, one margherita please
         </div>
         <div className="w-fit max-w-[80%] rounded-2xl rounded-bl-sm bg-white/10 px-4 py-2.5 text-sm text-white/90">
@@ -224,10 +224,10 @@ export default function Services({ service }: { service: ServiceKey }) {
           <BenefitList items={d.benefits} />
           <ServiceList items={info.services} />
           <a
-            href="#packages"
+            href="#process"
             className="group mt-9 inline-flex min-h-12 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-bright/60 hover:bg-white/10"
           >
-            See packages & prices
+            See how it works
             <ArrowRight className="h-4 w-4 text-bright transition-transform duration-300 group-hover:translate-x-1" />
           </a>
         </Reveal>

@@ -30,7 +30,7 @@ export default function ServiceHero({ choice }: { choice: Choice }) {
         </div>
         <p
           style={d(0)}
-          className="mb-6 inline-flex animate-hero-fade-up items-center gap-2.5 rounded-full border border-[#2563eb]/30 bg-[#2563eb]/15 px-4 py-2 text-[11px] font-semibold tracking-[0.22em] text-[#93c5fd]"
+          className="mb-6 inline-flex animate-hero-fade-up items-center gap-2.5 rounded-full border border-[#2563eb]/30 bg-[#2563eb]/15 px-4 py-2 text-[11px] font-semibold tracking-[0.22em] text-[#2563eb]"
         >
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
           {info.eyebrow}
@@ -60,10 +60,10 @@ export default function ServiceHero({ choice }: { choice: Choice }) {
 
         <div style={d(0.32)} className="mt-9 flex animate-hero-fade-up flex-col items-center justify-center gap-3 sm:flex-row">
           <a
-            href="#packages"
-            className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#2563eb] px-7 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1d4ed8] hover:shadow-[0_12px_40px_rgba(37,99,235,0.5)] sm:w-auto"
+            href="#free-sample"
+            className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#2563eb] px-7 py-3.5 text-base font-semibold text-[#fff] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1d4ed8] hover:shadow-[0_12px_40px_rgba(37,99,235,0.5)] sm:w-auto"
           >
-            See Your Packages
+            {service === "chatbot" ? "Get a Free Demo" : service === "web" ? "Get a Free Mockup" : "Get a Free Sample"}
             <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
           </a>
           <a

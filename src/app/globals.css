@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #08090d;
-  --color-panel: #10131c;
-  --color-panel-2: #151926;
+  --color-ink: #ffffff;
+  --color-white: #0b1220;
+  --color-panel: #f3f6ff;
+  --color-panel-2: #e8eeff;
   --color-primary: #3b82f6;
-  --color-bright: #60a5fa;
-  --color-mist: #a1a1aa;
-  --color-line: rgba(255, 255, 255, 0.08);
+  --color-bright: #2563eb;
+  --color-mist: #4b5565;
+  --color-line: rgba(11, 18, 32, 0.08);
 
   --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
@@ -76,8 +77,8 @@ html {
 }
 
 body {
-  background-color: #08090d;
-  color: #ffffff;
+  background-color: #ffffff;
+  color: #0b1220;
   font-family: var(--font-inter), "Inter", system-ui, sans-serif;
   overflow-x: hidden;
 }
@@ -91,10 +92,10 @@ body {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #08090d;
+  background: #f1f3f8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #cbd5e1;
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -108,17 +109,17 @@ body {
 }
 
 .text-gradient-blue {
-  background: linear-gradient(92deg, #60a5fa 0%, #3b82f6 55%, #2563eb 100%);
+  background: linear-gradient(92deg, #2563eb 0%, #4f46e5 60%, #7c3aed 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .glass {
-  background: rgba(16, 19, 28, 0.72);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(11, 18, 32, 0.08);
 }
 
 @media (prefers-reduced-motion: reduce) {

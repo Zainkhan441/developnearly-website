@@ -39,7 +39,7 @@ export default function WhatsAppFloat({ choice }: { choice?: Choice }) {
       rel="noopener noreferrer"
       aria-label="Chat with DevelopNearly on WhatsApp"
       title="Chat on WhatsApp"
-      className={`fixed bottom-4 left-4 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#25d366] text-white shadow-[0_8px_30px_rgba(37,211,102,0.45)] transition-all duration-300 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:bottom-5 sm:left-auto sm:right-5 sm:h-14 sm:w-14 ${
+      className={`fixed bottom-4 left-4 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#25d366] text-[#fff] shadow-[0_8px_30px_rgba(37,211,102,0.45)] transition-all duration-300 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:bottom-5 sm:left-auto sm:right-5 sm:h-14 sm:w-14 ${
         hidden ? "pointer-events-none translate-y-20 opacity-0" : "translate-y-0 opacity-100"
       }`}
     >

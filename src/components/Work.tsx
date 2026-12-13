@@ -72,7 +72,7 @@ function RealThumb({
               previewPlaying ? "opacity-0" : "opacity-100"
             }`}
           >
-            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-black/40 text-white backdrop-blur-sm transition-transform duration-500 group-hover:scale-110">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-black/40 text-[#fff] backdrop-blur-sm transition-transform duration-500 group-hover:scale-110">
               <Film className="h-5 w-5" />
             </span>
           </span>
@@ -140,7 +140,7 @@ function MockupThumb({ project }: { project: Project }) {
             <span className="h-1.5 w-1/2 rounded-full bg-white/20" />
           </span>
         </div>
-        <span className="absolute bottom-2.5 left-2.5 z-10 rounded-md bg-black/55 px-2 py-1 font-display text-[10px] font-bold tracking-[0.14em] text-white/90 backdrop-blur-sm sm:text-xs">
+        <span className="absolute bottom-2.5 left-2.5 z-10 rounded-md bg-black/55 px-2 py-1 font-display text-[10px] font-bold tracking-[0.14em] text-[#fff]/90 backdrop-blur-sm sm:text-xs">
           {project.mockupLabel}
         </span>
       </div>
@@ -225,7 +225,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <h3 className="mt-2 font-display text-xl font-bold text-white">{project.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-mist">{project.description}</p>
           </div>
-          <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-300 group-hover:border-primary group-hover:bg-primary">
+          <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-[#fff] transition-all duration-300 group-hover:border-primary group-hover:bg-primary">
             <ArrowUpRight className="h-4 w-4" />
           </span>
         </div>

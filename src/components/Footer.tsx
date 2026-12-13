@@ -10,7 +10,7 @@ import { introMessage, waLink } from "../data/whatsapp";
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Our Work", href: "#work" },
-  { label: "Packages", href: "#packages" },
+  { label: "How It Works", href: "#process" },
   { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
@@ -18,6 +18,7 @@ const NAV_LINKS = [
 const SERVICE_ITEMS: Record<string, string[]> = {
   video: ["YouTube videos", "Shorts & Reels", "TikTok videos", "Podcast editing"],
   web: ["Business websites", "Landing pages", "Online stores", "Website redesigns"],
+  chatbot: ["AI assistant for your website", "Answers customers 24/7", "Collects orders & leads", "Free demo first"],
 };
 
 const SOCIALS = [
@@ -70,9 +71,9 @@ export default function Footer({ year, servicePage = false, choice }: { year: nu
               <div>
                 <h3 className="text-xs font-semibold tracking-[0.2em] text-mist">WHAT WE DO</h3>
                 <ul className="mt-4 space-y-3">
-                  {SERVICE_ITEMS[choice.service].map((item) => (
+                  {(SERVICE_ITEMS[choice.service] ?? []).map((item) => (
                     <li key={item}>
-                      <a href="#packages" className="text-sm text-white/85 transition-colors hover:text-bright">
+                      <a href="#process" className="text-sm text-white/85 transition-colors hover:text-bright">
                         {item}
                       </a>
                     </li>

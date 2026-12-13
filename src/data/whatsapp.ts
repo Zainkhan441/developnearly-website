@@ -1,5 +1,5 @@
 import type { Choice } from "./services";
-import { LENGTH_OPTIONS, QUALITY_OPTIONS, SERVICES, TIMING_OPTIONS, purposeOf } from "./services";
+import { LENGTH_OPTIONS, QUALITY_OPTIONS, TIMING_OPTIONS, purposeOf } from "./services";
 
 /** DevelopNearly's WhatsApp number, digits only, with country code. */
 export const WHATSAPP_DIGITS = "923131134962";
@@ -39,18 +39,11 @@ const what = (choice: Choice) =>
 /** General "I want to talk" message, with the visitor's answers. */
 export function introMessage(choice?: Choice): string {
   if (!choice) return "Hi DevelopNearly! I want to discuss a project.";
-  return `Hi DevelopNearly! I'm interested in ${what(choice)}. My budget is ${choice.budgetLabel}.`;
+  return `Hi DevelopNearly! I'm interested in ${what(choice)}.`;
 }
 
-export function packageMessage(choice: Choice, name: string, price: string, per?: string): string {
-  const service = SERVICES[choice.service].name.toLowerCase();
-  return `Hi DevelopNearly! I'd like the ${name} ${service} package (${price}${per ? ` ${per}` : ""}) for ${purposeOf(choice).label}${details(choice)}. Can we start?`;
-}
 
 export function sampleMessage(choice: Choice): string {
-  return `Hi DevelopNearly! I'd like a free 30 sec – 1 min sample edit for ${purposeOf(choice).label}. What should I send you?`;
+  return `Hi DevelopNearly! I'd like a free 30 sec to 1 min sample edit for ${purposeOf(choice).label}. What should I send you?`;
 }
 
-export function discountMessage(choice: Choice, name: string, price: string, per?: string): string {
-  return `Hi DevelopNearly! I like the ${name} package (${price}${per ? ` ${per}` : ""}) for ${purposeOf(choice).label}${details(choice)}. Is there any discount you can offer?`;
-}
