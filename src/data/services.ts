@@ -335,7 +335,7 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
         highlight: "SELLS",
         subhead: "A beautiful online store with product pages, cart and checkout, easy for you to manage",
         faq: { q: "Can I add and edit products myself?", a: "Yes, you get an easy dashboard to add products, change prices and manage orders, and we show you how it works" },
-        showFirst: ["zelnivo","aysh-collection"],
+        showFirst: ["aysh-collection"],
       },
       {
         id: "portfolio",

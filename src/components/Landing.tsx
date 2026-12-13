@@ -16,6 +16,10 @@ import {
   Play,
   ShieldCheck,
   Sparkles,
+  Zap,
+  BellRing,
+  Sheet,
+  ShoppingCart,
 } from "lucide-react";
 import { useState } from "react";
 import { projects } from "../data/projects";
@@ -51,6 +55,57 @@ function Marquee({ items, reverse = false }: { items: typeof thumbs; reverse?: b
   );
 }
 
+
+function MiniChat() {
+  return (
+    <div className="absolute inset-0 flex flex-col justify-end gap-2 bg-[radial-gradient(circle_at_30%_20%,rgba(124,58,237,0.35),transparent_60%)] p-5">
+      <span className="ml-auto max-w-[75%] rounded-2xl rounded-br-md bg-[#2563eb] px-3.5 py-2 text-[13px] text-white">Ye suit M size mein hai?</span>
+      <span className="max-w-[80%] rounded-2xl rounded-bl-md bg-white/10 px-3.5 py-2 text-[13px] text-white">Ji haan! M aur L dono available hain. Order kar doon?</span>
+      <span className="flex w-16 gap-1.5 rounded-2xl bg-white/10 px-3.5 py-3">
+        {[0, 1, 2].map((i) => (
+          <span key={i} className="h-2 w-2 animate-bounce rounded-full bg-white/70" style={{ animationDelay: `${i * 0.15}s` }} />
+        ))}
+      </span>
+    </div>
+  );
+}
+
+const CHOICES = [
+  { href: "/video", icon: Clapperboard, title: "Video Editing", text: "YouTube, Shorts, Reels & ads", tone: "from-[#2563eb] to-[#1e40af]", image: "/work/a380.webp" },
+  { href: "/websites", icon: Globe, title: "Website", text: "Business sites & online stores", tone: "from-[#0ea5e9] to-[#0369a1]", image: "/work/alaska-restaurant.webp" },
+  { href: "/chatbots", icon: Bot, title: "AI Assistant", text: "Replies to customers 24/7", tone: "from-[#7c3aed] to-[#4c1d95]", image: "" },
+  { href: "#automation", icon: Zap, title: "Automation", text: "Orders & alerts on autopilot", tone: "from-[#10b981] to-[#047857]", image: "" },
+];
+
+function Chooser() {
+  return (
+    <div style={{ animationDelay: "0.2s" }} className="mx-auto mt-9 max-w-4xl animate-hero-fade-up rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-3 backdrop-blur-md sm:p-4">
+      <p className="px-2 pb-3 pt-1 text-left text-sm font-semibold text-white/80 sm:text-base">What do you need?</p>
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+        {CHOICES.map((c) => (
+          <Link
+            key={c.title}
+            href={c.href}
+            className="group relative flex min-h-32 flex-col justify-end overflow-hidden rounded-2xl border border-white/10 p-4 text-left transition-all duration-300 hover:-translate-y-1 hover:border-white/40 sm:min-h-40"
+          >
+            {c.image ? (
+              <Image src={c.image} alt="" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover opacity-40 transition-all duration-500 group-hover:scale-110 group-hover:opacity-60" />
+            ) : null}
+            <span className={`absolute inset-0 bg-gradient-to-br ${c.tone} opacity-70 mix-blend-multiply transition-opacity group-hover:opacity-50`} />
+            <span className={`absolute inset-0 bg-gradient-to-t ${c.tone} opacity-40`} />
+            <span className="absolute right-2.5 top-2.5 flex h-9 w-9 sm:right-3 sm:top-3 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
+              <c.icon className="h-5 w-5 text-white" />
+            </span>
+            <span className="relative pr-9 font-display text-lg font-bold leading-tight text-white sm:pr-0 sm:text-xl">{c.title}</span>
+            <span className="relative mt-1 text-xs text-white/80 sm:text-sm">{c.text}</span>
+            <ArrowRight className="relative mt-2 h-4 w-4 text-white transition-transform group-hover:translate-x-1" />
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const SERVICE_CARDS = [
   {
     href: "/video",
@@ -79,7 +134,7 @@ const SERVICE_CARDS = [
     title: "An assistant that replies 24/7",
     text: "A smart AI assistant trained on your business, answering your customers day and night",
     points: ["Answers in your customers' language", "Shows your products & details", "Sends you new orders and leads"],
-    image: "/work/zelnivo.webp",
+    image: "",
     color: "from-[#7c3aed]/40",
   },
 ];
@@ -166,7 +221,8 @@ export default function Landing({ year }: { year: number }) {
             <p style={{ animationDelay: "0.16s" }} className="mx-auto mt-6 max-w-2xl animate-hero-fade-up text-base leading-relaxed text-white/75 sm:text-xl">
               DevelopNearly edits videos, builds websites and sets up AI assistants for creators and businesses that want to grow online
             </p>
-            <div style={{ animationDelay: "0.24s" }} className="mt-9 flex animate-hero-fade-up flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            <Chooser />
+            <div style={{ animationDelay: "0.24s" }} className="mt-8 flex animate-hero-fade-up flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <a
                 href={waLink(START_MSG)}
                 target="_blank"
@@ -184,14 +240,7 @@ export default function Landing({ year }: { year: number }) {
                 See our work
               </a>
             </div>
-            <ul style={{ animationDelay: "0.32s" }} className="mt-9 flex animate-hero-fade-up flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/80">
-              {["Video editing", "Websites", "AI assistants"].map((t) => (
-                <li key={t} className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-bright" strokeWidth={3} />
-                  {t}
-                </li>
-              ))}
-            </ul>
+
           </div>
         </section>
 
@@ -209,7 +258,11 @@ export default function Landing({ year }: { year: number }) {
                   className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-panel transition-all duration-300 hover:-translate-y-1.5 hover:border-bright/50 hover:shadow-[0_24px_60px_rgba(37,99,235,0.2)]"
                 >
                   <div className="relative h-52 overflow-hidden">
-                    <Image src={s.image} alt="" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    {s.image ? (
+                      <Image src={s.image} alt="" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    ) : (
+                      <MiniChat />
+                    )}
                     <div className={`absolute inset-0 bg-gradient-to-t ${s.color} via-panel/40 to-transparent`} />
                     <div className="absolute inset-0 bg-gradient-to-t from-panel to-transparent" />
                     <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-black/50 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-white backdrop-blur">
@@ -242,6 +295,58 @@ export default function Landing({ year }: { year: number }) {
         <Work kind="video" />
         <BeforeAfter />
         <ClientStrip />
+
+        {/* AUTOMATION */}
+        <section id="automation" aria-label="Business automation" className="scroll-mt-24 border-t border-white/5">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2">
+            <Reveal>
+              <p className="text-xs font-semibold tracking-[0.22em] text-emerald-300">BUSINESS AUTOMATION</p>
+              <h2 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Stop doing the same work every day</h2>
+              <p className="mt-5 text-base leading-relaxed text-mist sm:text-lg">
+                New order? You get a WhatsApp alert, it is saved in your sheet, and your customer gets a thank-you message. All by itself, while you focus on your business
+              </p>
+              <ul className="mt-6 space-y-3">
+                {["Instant WhatsApp alert for every new order or lead", "Orders saved to Google Sheets automatically", "Automatic follow-up messages to customers"].map((t) => (
+                  <li key={t} className="flex items-start gap-3 text-[15px] text-white/90">
+                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" strokeWidth={3} />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={waLink("Hi DevelopNearly! I'd like to automate my business work (orders, alerts, follow-ups).")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-emerald-500 px-7 text-sm font-semibold text-ink transition-colors hover:bg-emerald-400"
+              >
+                <WhatsAppIcon className="h-5 w-5" />
+                Tell us what to automate
+              </a>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <div className="relative rounded-3xl border border-white/10 bg-panel p-6 sm:p-8">
+                {[
+                  { icon: ShoppingCart, title: "New order", text: "Lawn 3pc · from your website", c: "bg-[#2563eb]" },
+                  { icon: Sheet, title: "Saved to Google Sheets", text: "Row added automatically", c: "bg-emerald-500" },
+                  { icon: BellRing, title: "WhatsApp alert sent", text: "To you, in one second", c: "bg-[#25D366]" },
+                  { icon: MessageSquareText, title: "Customer thanked", text: "Follow-up message sent", c: "bg-[#7c3aed]" },
+                ].map((r, i, arr) => (
+                  <div key={r.title} className="relative flex items-center gap-4 py-3">
+                    {i < arr.length - 1 ? <span aria-hidden="true" className="absolute left-6 top-14 h-[calc(100%-2.5rem)] w-px bg-gradient-to-b from-white/30 to-transparent" /> : null}
+                    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${r.c} text-white shadow-lg`}>
+                      <r.icon className="h-6 w-6" />
+                    </span>
+                    <span className="flex-1 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
+                      <span className="block font-semibold">{r.title}</span>
+                      <span className="block text-sm text-mist">{r.text}</span>
+                    </span>
+                    <Check className="h-5 w-5 text-emerald-300" strokeWidth={3} />
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
 
         {/* PROMISES */}
         <section aria-label="Our promise" className="border-t border-white/5">
