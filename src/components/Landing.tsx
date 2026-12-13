@@ -202,8 +202,10 @@ export default function Landing({ year }: { year: number }) {
             <Marquee items={rowB} reverse />
             <Marquee items={rowA.slice(3).concat(rowA.slice(0, 3))} />
           </div>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.86)_0%,rgba(255,255,255,0.78)_45%,rgba(255,255,255,0.95)_80%)]" />
-          <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full bg-primary/25 blur-[140px]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.88)_0%,rgba(255,255,255,0.8)_50%,rgba(255,255,255,0.6)_100%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-10 h-[34rem] w-[34rem] rounded-full bg-[#60a5fa]/35 blur-[120px]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-40 h-[30rem] w-[30rem] rounded-full bg-[#a78bfa]/35 blur-[120px]" />
+          <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/3 h-[22rem] w-[40rem] rounded-full bg-[#f9a8d4]/30 blur-[120px]" />
 
           <div className="relative z-10 mx-auto w-full max-w-5xl px-5 text-center sm:px-8">
             <p className="mx-auto inline-flex animate-hero-fade-up items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-600 sm:text-sm">
@@ -227,7 +229,7 @@ export default function Landing({ year }: { year: number }) {
                 href={waLink(START_MSG)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-[#2563eb] px-8 text-base font-semibold text-[#fff] shadow-[0_16px_50px_rgba(37,99,235,0.45)] transition-all hover:-translate-y-0.5 hover:bg-[#1d4ed8]"
+                className="group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#2563eb] to-[#7c3aed] px-8 text-base font-semibold text-[#fff] shadow-[0_16px_50px_rgba(79,70,229,0.4)] transition-all hover:-translate-y-0.5"
               >
                 <WhatsAppIcon className="h-5 w-5" />
                 Get a free sample
