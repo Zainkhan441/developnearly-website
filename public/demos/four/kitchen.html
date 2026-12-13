@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FOUR Kitchen Screen</title><meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#0b0b0c}
+.kh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b0b0c;z-index:5}
+.kh h1{font-size:34px}.kh h1 span{color:var(--red)}
+.live{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);font-weight:700}.live i{width:9px;height:9px;border-radius:50%;background:#22c55e;animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.25}}
+.tabs{display:flex;gap:6px;background:var(--ink2);border:1px solid var(--line);padding:4px;border-radius:999px}
+.tabs button{padding:8px 16px;border-radius:999px;font-weight:800;font-size:13px;color:var(--mute)}.tabs button.on{background:#fff;color:#111}
+.sel{background:var(--ink3);border:1px solid var(--line);color:#fff;border-radius:999px;padding:8px 12px;font-weight:700;font-size:13px}
+.snd{padding:8px 14px;border-radius:999px;font-weight:800;font-size:13px;background:var(--red)}
+.snd.on{background:#16a34a}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px 20px}
+.col h2{font-size:26px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.col h2 b{font-family:Inter;font-size:13px;background:var(--ink3);border-radius:999px;padding:4px 10px}
+.col.new h2{color:#f87171}.col.cooking h2{color:#fbbf24}.col.ready h2{color:#4ade80}.col.delivered h2{color:#a1a1aa}
+.ord{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.ord.fresh{animation:flash 1s 4;border-color:var(--red)}
+@keyframes flash{50%{box-shadow:0 0 0 6px rgba(227,38,44,.35)}}
+.ord .t{display:flex;justify-content:space-between;align-items:center}
+.ord .t b{font-size:20px}.ord .t span{font-size:12px;color:var(--mute);font-weight:700}
+.ord .who{font-size:13px;color:#d4d4d8;margin:6px 0 10px;line-height:1.5}
+.ord ul{list-style:none;border-top:1px dashed var(--line);padding-top:8px;font-size:14px}
+.ord li{display:flex;justify-content:space-between;padding:3px 0}
+.ord li b{color:var(--red);margin-right:8px}
+.ord .note{background:rgba(251,191,36,.12);color:#fbbf24;border-radius:10px;padding:7px 10px;font-size:12px;margin-top:8px;font-weight:700}
+.ord .act{display:flex;gap:8px;margin-top:12px}
+.ord .act button{flex:1;padding:10px;border-radius:12px;font-weight:900;font-size:13px;background:#fff;color:#111}
+.ord .act button.go{background:var(--red);color:#fff}
+.badge{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--ink3)}
+.sheet{padding:18px 20px;display:none}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.sum div{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:16px}.sum b{display:block;font-size:30px;font-family:"Bebas Neue"}.sum span{color:var(--mute);font-size:12px;font-weight:700}
+.tbl{overflow:auto;border:1px solid var(--line);border-radius:16px;background:#fff;color:#111}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:880px}
+th{background:#f3f4f6;text-align:left;padding:10px;font-weight:800;border-bottom:1px solid #e5e7eb;position:sticky;top:0}
+td{padding:9px 10px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+tr:nth-child(even) td{background:#fafafa}
+.gs{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.gs .lbl{display:flex;gap:8px;align-items:center;font-weight:800}.gs .lbl i{width:22px;height:22px;border-radius:5px;background:#16a34a;display:grid;place-items:center;font-style:normal;font-size:12px}
+.emptyk{color:var(--mute);font-size:13px;text-align:center;padding:24px 8px;border:1px dashed var(--line);border-radius:16px}
+@media(max-width:900px){.board{grid-template-columns:1fr 1fr}.sum{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.board{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Kitchen screen demo for FOUR by DevelopNearly &nbsp; <a href="index.html" target="_blank">Place a test order</a> &nbsp; <a href="system.html">See the full system</a></div>
+<div class="kh">
+  <h1 class="display"><span>FOUR</span> Kitchen</h1>
+  <span class="live"><i></i> Live</span>
+  <div class="tabs"><button class="on" id="tb1" onclick="tab(1)">Live orders</button><button id="tb2" onclick="tab(2)">Orders sheet</button></div>
+  <div style="flex:1"></div>
+  <select class="sel" id="br" onchange="draw()"><option value="">All branches</option><option>DHA Phase 6 Raya</option><option>New branch</option></select>
+  <button class="snd" id="snd" onclick="enableSound()">🔔 Turn on ring</button>
+</div>
+<div class="board" id="board"></div>
+<div class="sheet" id="sheet">
+  <div class="sum" id="sum"></div>
+  <div class="gs"><span class="lbl"><i>▦</i> Every order is saved here automatically, the real version writes into your own Google Sheet</span><div style="flex:1"></div><button class="btn red" style="padding:10px 18px" onclick="csv()">Download Excel file</button></div>
+  <div class="tbl"><table><thead><tr><th>#</th><th>Time</th><th>Branch</th><th>Type</th><th>Name</th><th>Phone</th><th>Address</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<script>
+const SB="https://nuhzlzvnoqbjbydslklq.supabase.co",KEY="sb_publishable_FMYmoSDOcd2W7cgIWnsMeQ_b1XSZHvK",DEMO="four";
+const $=id=>document.getElementById(id),fmt=n=>"Rs "+Number(n).toLocaleString("en-PK");
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let orders=[],seen=null,fresh=new Set(),ac=null;
+function rpc(fn,a){return fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(a)}).then(r=>r.json())}
+function enableSound(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ring();$("snd").classList.add("on");$("snd").textContent="🔔 Ring is on"}
+function ring(){if(!ac)return;const t=ac.currentTime;[0,.18,.36,.9,1.08,1.26].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=i%3==1?1320:1046;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.35,t+d+.01);g.gain.exponentialRampToValueAtTime(.001,t+d+.16);o.connect(g).connect(ac.destination);o.start(t+d);o.stop(t+d+.18)})}
+async function load(){try{const r=await rpc("demo_list_orders",{p_demo:DEMO});if(!Array.isArray(r))return;
+ const ids=new Set(r.map(o=>o.id));if(seen){const nw=r.filter(o=>!seen.has(o.id));if(nw.length){nw.forEach(o=>fresh.add(o.id));ring();document.title="🔔 New order | FOUR Kitchen";setTimeout(()=>document.title="FOUR Kitchen Screen",4000)}}
+ seen=ids;orders=r;draw()}catch(e){}}
+const COLS=[["new","New"],["cooking","Cooking"],["ready","Ready"],["delivered","Delivered"]];
+const NEXT={new:["cooking","Start cooking"],cooking:["ready","Mark ready"],ready:["delivered","Delivered"]};
+function ago(d){const m=Math.round((Date.now()-new Date(d))/60000);return m<1?"just now":m<60?m+" min ago":Math.round(m/60)+" hr ago"}
+function list(){const b=$("br").value;return orders.filter(o=>!b||o.branch===b)}
+function draw(){const L=list();
+ $("board").innerHTML=COLS.map(([k,l])=>{const os=L.filter(o=>o.status===k).slice(0,k=="delivered"?8:50);
+  return `<div class="col ${k}"><h2 class="display">${l}<b>${os.length}</b></h2>${os.map(o=>`<div class="ord ${fresh.has(o.id)?"fresh":""}"><div class="t"><b>#${o.id}</b><span>${ago(o.created_at)}</span></div>
+  <div class="who"><span class="badge">${esc(o.kind||"Delivery")}</span> <span class="badge">${esc(o.branch||"")}</span><br><b>${esc(o.name)}</b> ${esc(o.phone)}<br>${esc(o.address)}</div>
+  <ul>${(o.items||[]).map(i=>`<li><span><b>${i.q}×</b>${esc(i.n)}</span><span>${fmt(i.p*i.q)}</span></li>`).join("")}</ul>
+  <div class="row t" style="margin-top:8px;font-size:15px"><span>Total</span><span>${fmt(o.total)}</span></div>
+  ${o.note?`<div class="note">📝 ${esc(o.note)}</div>`:""}
+  ${NEXT[k]?`<div class="act"><button class="go" onclick="st(${o.id},'${NEXT[k][0]}')">${NEXT[k][1]}</button></div>`:""}</div>`).join("")||`<div class="emptyk">No orders here</div>`}</div>`}).join("");
+ const today=L.filter(o=>new Date(o.created_at).toDateString()===new Date().toDateString());
+ const sales=today.reduce((s,o)=>s+o.total,0),items=today.reduce((s,o)=>s+(o.items||[]).reduce((a,i)=>a+i.q,0),0);
+ const cnt={};L.forEach(o=>(o.items||[]).forEach(i=>cnt[i.n]=(cnt[i.n]||0)+i.q));const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+ $("sum").innerHTML=`<div><b>${today.length}</b><span>Orders today</span></div><div><b>${fmt(sales)}</b><span>Sales today</span></div><div><b>${items}</b><span>Items sold today</span></div><div><b style="font-size:20px;line-height:1.4">${top?esc(top[0]):"None yet"}</b><span>Best seller</span></div>`;
+ $("rows").innerHTML=L.map(o=>`<tr><td>${o.id}</td><td>${new Date(o.created_at).toLocaleString("en-PK",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</td><td>${esc(o.branch)}</td><td>${esc(o.kind)}</td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td><td>${esc(o.address)}</td><td>${(o.items||[]).map(i=>i.q+"× "+esc(i.n)).join("<br>")}</td><td><b>${fmt(o.total)}</b></td><td>${o.status}</td></tr>`).join("")||`<tr><td colspan="10" style="text-align:center;padding:30px;color:#888">No orders yet, place a test order from the website</td></tr>`}
+async function st(id,s){const o=orders.find(x=>x.id===id);if(o)o.status=s;fresh.delete(id);draw();await rpc("demo_set_status",{p_demo:DEMO,p_id:id,p_status:s})}
+function tab(n){$("tb1").classList.toggle("on",n==1);$("tb2").classList.toggle("on",n==2);$("board").style.display=n==1?"grid":"none";$("sheet").style.display=n==2?"block":"none"}
+function csv(){const h=["Order","Time","Branch","Type","Name","Phone","Address","Items","Total","Status"];const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const rows=list().map(o=>[o.id,new Date(o.created_at).toLocaleString("en-PK"),o.branch,o.kind,o.name,o.phone,o.address,(o.items||[]).map(i=>i.q+"x "+i.n).join(", "),o.total,o.status].map(q).join(","));
+ const b=new Blob(["﻿"+[h.join(","),...rows].join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="FOUR-orders.csv";a.click()}
+load();setInterval(load,4000);setInterval(draw,30000);
+</script>
+</body>
+</html>

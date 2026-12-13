@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FOUR Ordering System | Demo by DevelopNearly</title><meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.sh{padding:80px 0 50px;text-align:center;background:radial-gradient(ellipse at top,rgba(227,38,44,.25),transparent 60%)}
+.sh h1{font-size:clamp(54px,9vw,110px);margin:16px 0}.sh h1 span{color:var(--red)}
+.sh p{color:#d4d4d8;font-size:18px;max-width:620px;margin:0 auto;line-height:1.6}
+.sh .cta{justify-content:center}
+.blk{padding:60px 0;border-top:1px solid var(--line)}
+.blk h2{font-size:clamp(42px,6vw,64px);margin-bottom:10px}.blk h2 span{color:var(--red)}
+.blk>.wrap>p.lead{color:var(--mute);font-size:16px;max-width:640px;line-height:1.6}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px;align-items:stretch}
+.fl{background:var(--ink2);border:1px solid var(--line);border-radius:20px;padding:20px;position:relative}
+.fl .e{font-size:34px}.fl h4{margin:10px 0 6px;font-size:16px}.fl p{color:var(--mute);font-size:13px;line-height:1.5}
+.fl:not(:last-child):after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--red);font-weight:900;font-size:20px;z-index:2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:26px}
+.ck li{list-style:none;padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--line);color:#e4e4e7;line-height:1.5;font-size:15px}
+.ck li:before{content:"✓";position:absolute;left:0;top:11px;width:22px;height:22px;border-radius:50%;background:rgba(227,38,44,.18);color:var(--red);display:grid;place-items:center;font-weight:900;font-size:12px}
+.chatm{background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.bub{max-width:82%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.5}
+.bub.u{align-self:flex-end;background:var(--red);border-bottom-right-radius:4px}
+.bub.b{background:var(--ink3);border-bottom-left-radius:4px}
+.cust{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:28px}
+.cu{background:var(--ink2);border:1px solid var(--line);border-radius:20px;padding:20px;transition:.2s}
+.cu:hover{border-color:var(--red);transform:translateY(-3px)}
+.cu .e{font-size:30px}.cu h4{margin:10px 0 6px}.cu p{color:var(--mute);font-size:13px;line-height:1.5}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.vs div{border-radius:22px;padding:24px;border:1px solid var(--line)}
+.vs .bad{background:var(--ink2)}.vs .good{background:linear-gradient(140deg,rgba(227,38,44,.22),rgba(227,38,44,.05));border-color:rgba(227,38,44,.5)}
+.vs h3{font-size:34px;margin-bottom:10px}
+.vs li{list-style:none;padding:8px 0;color:#e4e4e7;font-size:14px}
+.final{text-align:center;padding:80px 0 120px}
+.final h2{font-size:clamp(48px,8vw,92px)}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}.fl:after{display:none}.two,.vs{grid-template-columns:1fr}}
+@media(max-width:480px){.flow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Prepared for the FOUR team by DevelopNearly</div>
+<header class="nav"><div class="wrap"><a href="index.html" class="logo">FOUR</a><span style="color:var(--mute);font-weight:700;font-size:14px;margin-left:6px">Ordering System</span><div class="sp"></div><a href="index.html" class="cart-btn">Open demo</a></div></header>
+
+<section class="sh"><div class="wrap">
+  <span class="pill"><i></i> Built on your real menu</span>
+  <h1 class="display">Your own <span>ordering</span><br>system for FOUR</h1>
+  <p>A website where customers order straight from you, an AI assistant that answers them day and night, and a kitchen screen that rings for every new order, all made for FOUR and both branches</p>
+  <div class="cta"><a class="btn red" href="index.html" target="_blank">Try the website</a><a class="btn ghost" href="kitchen.html" target="_blank">Open kitchen screen</a></div>
+  <p style="font-size:14px;margin-top:22px;color:var(--mute)">Tip, open the kitchen screen on one phone, place an order on another and watch it ring</p>
+</div></section>
+
+<section class="blk"><div class="wrap">
+  <h2 class="display reveal">What happens on <span>every order</span></h2>
+  <p class="lead reveal">No calls to note down, no missed messages, everything moves on its own</p>
+  <div class="flow">
+    <div class="fl reveal"><div class="e">📱</div><h4>Customer orders</h4><p>Picks food on the FOUR website and places the order in under a minute</p></div>
+    <div class="fl reveal"><div class="e">🔔</div><h4>Kitchen rings</h4><p>The order appears on the kitchen screen of the right branch with a ring</p></div>
+    <div class="fl reveal"><div class="e">📊</div><h4>Saved in the sheet</h4><p>Name, number, address, items and total go into your Google Sheet by themselves</p></div>
+    <div class="fl reveal"><div class="e">👨‍🍳</div><h4>Staff updates status</h4><p>One tap for cooking, ready and delivered so everyone knows where each order is</p></div>
+    <div class="fl reveal"><div class="e">💬</div><h4>Customer gets updates</h4><p>Order confirmed and out for delivery messages can go to the customer on WhatsApp</p></div>
+  </div>
+</div></section>
+
+<section class="blk"><div class="wrap two">
+  <div class="reveal">
+    <h2 class="display">An <span>AI assistant</span> that knows FOUR</h2>
+    <ul class="ck">
+      <li>Knows every item and price on your menu and answers in Urdu, Roman Urdu and English</li>
+      <li>Suggests food when people are unsure, like spicy picks, budget picks or something for four friends</li>
+      <li>Answers questions about location, timings and delivery so your staff does not have to</li>
+      <li>Your team can see every chat in an owner panel and jump in to reply themselves anytime</li>
+      <li>The same assistant can later answer your Instagram DMs and WhatsApp messages too</li>
+    </ul>
+    <p style="margin-top:20px"><a class="btn red" href="index.html" target="_blank">Chat with it on the demo</a></p>
+  </div>
+  <div class="chatm reveal">
+    <div class="bub u">kuch spicy batao aur price bhi</div>
+    <div class="bub b">Spicy pasand hai to ye try karein 🔥<br>Texas Flamin Hot Burger Rs 999<br>Peri Peri Fajita Pizza from Rs 799<br>Masala Wings Rs 499</div>
+    <div class="bub u">sab se sasta pizza?</div>
+    <div class="bub b">Chipotle Chicken Pizza, from Rs 699 😋</div>
+  </div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+  <h2 class="display reveal">Direct orders vs <span>delivery apps</span></h2>
+  <div class="vs">
+    <div class="bad reveal"><h3 class="display">Only on apps</h3><ul><li>✕ A cut of every order goes to the app</li><li>✕ The customer belongs to the app, not to FOUR</li><li>✕ No customer numbers for your own offers later</li><li>✕ Your brand sits next to every competitor</li></ul></div>
+    <div class="good reveal"><h3 class="display">Your own website</h3><ul><li>✓ Every rupee of the order stays with FOUR</li><li>✓ Every customer number is saved for you</li><li>✓ Send your own deals and drops to your own fans</li><li>✓ Only FOUR on the screen, your look, your menu</li></ul></div>
+  </div>
+  <p class="lead reveal" style="margin-top:16px">Keep the apps too if you like, this simply gives your huge following a direct way to order from you</p>
+</div></section>
+
+<section class="blk"><div class="wrap">
+  <h2 class="display reveal">Everything can be <span>made your way</span></h2>
+  <p class="lead reveal">This demo is the starting point, here is what we can add for FOUR</p>
+  <div class="cust">
+    <div class="cu reveal"><div class="e">🎟️</div><h4>Deals and promo codes</h4><p>Combo deals, weekend offers and codes you can share in your videos and stories</p></div>
+    <div class="cu reveal"><div class="e">🔥</div><h4>Limited drops</h4><p>Launch items like Miami Catch with a countdown and a sold out tag when stock ends</p></div>
+    <div class="cu reveal"><div class="e">🏬</div><h4>Branch wise everything</h4><p>Separate menu, timings, delivery areas and kitchen screen for each branch</p></div>
+    <div class="cu reveal"><div class="e">💳</div><h4>Online payment</h4><p>JazzCash, Easypaisa and card payments next to cash on delivery</p></div>
+    <div class="cu reveal"><div class="e">⭐</div><h4>Loyalty points</h4><p>Regular customers earn points and come back for free fries or a shake</p></div>
+    <div class="cu reveal"><div class="e">🪑</div><h4>Table QR ordering</h4><p>Dine in guests scan a QR on the table and order without waiting for a waiter</p></div>
+    <div class="cu reveal"><div class="e">🛵</div><h4>Rider and status messages</h4><p>Assign riders and send automatic confirmed and on the way messages</p></div>
+    <div class="cu reveal"><div class="e">📈</div><h4>Sales reports</h4><p>Daily sales, best sellers and busy hours for each branch in one place</p></div>
+    <div class="cu reveal"><div class="e">🌐</div><h4>Your own web address</h4><p>Runs on a FOUR domain with your logo, photos and colours</p></div>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2 class="display reveal">Want this <span style="color:var(--red)">live</span> for FOUR</h2>
+  <p class="lead reveal" style="margin:12px auto 26px;color:var(--mute);max-width:520px">Tell us what you like and what you want changed, we will set it up with your real photos and both branches</p>
+  <a class="btn red reveal" href="https://developnearly.online" target="_blank">Talk to DevelopNearly</a>
+</div></section>
+<footer><div class="wrap"><span>Demo for FOUR Lahore</span><span>Made by <a href="https://developnearly.online" target="_blank">DevelopNearly</a></span></div></footer>
+<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll(".reveal").forEach(el=>io.observe(el));</script>
+</body>
+</html>

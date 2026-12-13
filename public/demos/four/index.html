@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FOUR | Order Online | Lahore</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f0f10">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>@media(max-width:600px){.float-cart{left:14px;transform:translateY(140%);width:calc(100vw - 104px)}.float-cart.show{transform:none}}</style>
+</head>
+<body>
+<div class="demo-bar">Demo website made by DevelopNearly for FOUR &nbsp; <a href="system.html">See the full system</a> &nbsp; <a href="kitchen.html" target="_blank">Open kitchen screen</a></div>
+
+<header class="nav"><div class="wrap">
+  <a href="#" class="logo">FOUR</a>
+  <nav class="links"><a href="#menu">Menu</a><a href="#how">How it works</a><a href="#visit">Visit us</a></nav>
+  <div class="sp"></div>
+  <select class="branch" id="branchTop" aria-label="Branch"></select>
+  <button class="cart-btn" onclick="openCart()">Cart <span class="n" id="cartN">0</span></button>
+</div></header>
+
+<section class="hero">
+  <img class="bg" src="img/hero.webp" alt="">
+  <div class="wrap">
+    <span class="pill"><i></i> Now taking orders online</span>
+    <h1 class="display">Smash burgers<br>and <span>loaded</span> pizza</h1>
+    <p>Order straight from FOUR in a few taps, no app needed, and we start cooking the moment it lands in our kitchen</p>
+    <div class="cta"><a href="#menu" class="btn red">Order now</a><button class="btn ghost" onclick="askBot()">Ask our assistant</button></div>
+    <div class="stats"><div><b>4.5 ★</b><span>Customer rating</span></div><div><b>47</b><span>Items on the menu</span></div><div><b>2</b><span>Branches in Lahore</span></div></div>
+  </div>
+</section>
+
+<div class="chips" id="menu"><div class="wrap" id="chips"></div></div>
+
+<main class="wrap">
+  <div class="search"><span>🔍</span><input id="q" placeholder="Search the menu, try lotus or spicy" oninput="render()"></div>
+  <div id="menuList"></div>
+</main>
+
+<div class="band" id="how"><div class="wrap">
+  <div class="step reveal"><b>1</b><h4>Pick your food</h4><p>Browse the full menu with real prices and add anything to your cart</p></div>
+  <div class="step reveal"><b>2</b><h4>Place the order</h4><p>Name, number and address, that is it, cash on delivery or pickup</p></div>
+  <div class="step reveal"><b>3</b><h4>Kitchen gets it instantly</h4><p>Your order pops up on our kitchen screen with a ring so cooking starts right away</p></div>
+  <div class="step reveal"><b>4</b><h4>Hot at your door</h4><p>We pack it fresh and send it out, or have it ready for pickup</p></div>
+</div></div>
+
+<div class="wrap visit" id="visit">
+  <div class="box reveal">
+    <h2 class="display">Visit FOUR</h2>
+    <ul>
+      <li><span>Main branch</span><b>Raya Commercial, Fairways, DHA Phase 6, Lahore</b></li>
+      <li><span>New branch</span><b>Now open</b></li>
+      <li><span>Dine in, takeaway and delivery</span><b>Yes</b></li>
+      <li><span>Questions</span><b><button onclick="askBot()" style="color:var(--red);font-weight:800">Chat with us</button></b></li>
+    </ul>
+  </div>
+  <img class="reveal" src="img/beef2.webp" alt="FOUR burger">
+</div>
+
+<footer><div class="wrap"><span>© FOUR Lahore</span><span>Demo built by <a href="https://developnearly.online" target="_blank">DevelopNearly</a></span></div></footer>
+
+<button class="float-cart" id="floatCart" onclick="openCart()"><span id="fcN">0 items</span><span id="fcT">Rs 0</span><span>View cart →</span></button>
+
+<div class="overlay" id="ov" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="hd"><h3 class="display" id="dTitle">Your order</h3><button class="x" onclick="closeCart()">✕</button></div>
+  <div class="body" id="dBody"></div>
+  <div class="fo" id="dFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="menu.js"></script>
+<script src="app.js"></script>
+<script src="https://own-ai-regulasprojects.vercel.app/widget.js" data-bot="four-lwct" data-color="#E3262C" async></script>
+</body>
+</html>
