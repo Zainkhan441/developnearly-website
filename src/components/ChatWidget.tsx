@@ -41,7 +41,7 @@ function RichText({ text }: { text: string }) {
               rel="noopener noreferrer"
               className={
                 wa
-                  ? "mx-0.5 inline-block rounded-full bg-[#25d366] px-3 py-1 text-xs font-semibold text-white no-underline hover:brightness-110"
+                  ? "mx-0.5 inline-block rounded-full bg-[#25d366] px-3 py-1 text-xs font-semibold text-[#fff] no-underline hover:brightness-110"
                   : "font-medium text-bright underline underline-offset-2 hover:text-white"
               }
             >
@@ -58,7 +58,7 @@ function RichText({ text }: { text: string }) {
 const GREETING: Msg = {
   role: "assistant",
   content:
-    "Hi! I'm the DevelopNearly assistant. Ask me about our video editing, websites, AI assistants or the free sample.",
+    "Hi! I'm the DevelopNearly assistant, ask me about our video editing, websites, AI assistants or the free sample",
 };
 
 const SUGGESTIONS = ["What do you offer?", "How much does it cost?", "How do I get a free sample?"];
@@ -94,7 +94,7 @@ export default function ChatWidget() {
     setMessages(next);
     setInput("");
     setBusy(true);
-    const fail = "Sorry, I can't answer right now. Please message us on WhatsApp at +92 313 1134962.";
+    const fail = "Sorry, I can't answer right now, please message us on WhatsApp at +92 313 1134962";
     // A short, human-feeling pause before the reply appears.
     const minDelay = new Promise((r) => setTimeout(r, 2000));
     try {
@@ -165,7 +165,7 @@ export default function ChatWidget() {
               <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
                 <p
                   className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
-                    m.role === "user" ? "rounded-br-md bg-primary text-white" : "rounded-bl-md bg-white/[0.06] text-white/90"
+                    m.role === "user" ? "rounded-br-md bg-primary text-[#fff]" : "rounded-bl-md bg-white/[0.06] text-[#fff]/90"
                   }`}
                 >
                   {m.role === "assistant" ? <RichText text={m.content} /> : m.content}
@@ -217,7 +217,7 @@ export default function ChatWidget() {
               type="submit"
               disabled={busy || !input.trim()}
               aria-label="Send"
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white transition hover:bg-bright disabled:opacity-40"
+              className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-[#fff] transition hover:bg-bright disabled:opacity-40"
             >
               <Send className="h-4 w-4" />
             </button>
@@ -230,7 +230,7 @@ export default function ChatWidget() {
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? "Close chat" : "Ask the DevelopNearly assistant"}
         title="Ask us anything"
-        className="fixed bottom-4 right-4 z-[60] flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white shadow-[0_8px_30px_rgba(59,130,246,0.45)] transition-transform duration-300 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:bottom-24 sm:right-5 sm:h-14 sm:w-14"
+        className="fixed bottom-4 right-4 z-[60] flex h-12 w-12 items-center justify-center rounded-full bg-primary text-[#fff] shadow-[0_8px_30px_rgba(59,130,246,0.45)] transition-transform duration-300 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:bottom-24 sm:right-5 sm:h-14 sm:w-14"
       >
         {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6 sm:h-7 sm:w-7" />}
       </button>

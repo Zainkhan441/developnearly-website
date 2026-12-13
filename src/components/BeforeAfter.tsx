@@ -93,7 +93,7 @@ export default function BeforeAfter() {
                 onClick={() => onPick(s.id)}
                 className={`min-h-10 rounded-full border px-4 text-sm font-semibold transition-colors ${
                   style === s.id
-                    ? "border-bright bg-[#2563eb]/25 text-white"
+                    ? "border-bright bg-[#2563eb]/25 text-[#1d4ed8]"
                     : "border-white/10 bg-white/5 text-white/70 hover:border-white/30 hover:text-white"
                 }`}
               >
@@ -133,10 +133,10 @@ export default function BeforeAfter() {
               aria-label={`The same clip edited in the ${current.label} style`}
             />
 
-            <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white sm:left-4 sm:top-4">
+            <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-[#fff] sm:left-4 sm:top-4">
               Raw footage
             </span>
-            <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-bright/80 px-3 py-1 text-xs font-semibold text-white sm:right-4 sm:top-4">
+            <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-bright/80 px-3 py-1 text-xs font-semibold text-[#fff] sm:right-4 sm:top-4">
               Edited by us
             </span>
 

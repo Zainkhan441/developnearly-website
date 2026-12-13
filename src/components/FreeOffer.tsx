@@ -17,11 +17,11 @@ const COPY = {
   video: {
     eyebrow: "FREE SAMPLE EDIT",
     title: "See your video edited, before you pay a cent",
-    sub: "Send us a script, voiceover or raw footage. We edit a 30 second to 1 minute sample for free, and you decide if you like it.",
+    sub: "Send us a script, voiceover or raw footage, we edit a 30 second to 1 minute sample for free, and you decide if you like it",
     steps: [
       { icon: Link2, title: "Share a link", text: "Google Drive, Dropbox or YouTube, anything works" },
       { icon: Clock, title: "We edit it", text: "In the style you pick, with music and captions" },
-      { icon: Check, title: "You decide", text: "Love it? Let's work. Not for you? No hard feelings" },
+      { icon: Check, title: "You decide", text: "Love it? Let's work, not for you? No hard feelings" },
     ],
     linkLabel: "Link to your script, voiceover or footage",
     linkPlaceholder: "https://drive.google.com/…",
@@ -30,16 +30,16 @@ const COPY = {
     button: "Get my free sample",
     service: "Free sample edit",
     done: "Got it! We will send your free sample to",
-    wa: "Hi DevelopNearly! I'd like a free sample edit. Here is my link: ",
+    wa: "Hi DevelopNearly! I'd like a free sample edit, here is my link: ",
   },
   web: {
     eyebrow: "FREE HOMEPAGE MOCKUP",
     title: "See your new website before you decide",
-    sub: "Tell us about your business. We design a free homepage mockup, so you can see exactly what you would get.",
+    sub: "Tell us about your business, we design a free homepage mockup, so you can see exactly what you would get",
     steps: [
       { icon: Link2, title: "Share your business", text: "Your current website, or just your business name" },
       { icon: Clock, title: "We design it", text: "A real homepage design, made for your business" },
-      { icon: Check, title: "You decide", text: "Like it? We build it. If not, it costs you nothing" },
+      { icon: Check, title: "You decide", text: "Like it? We build it, if not, it costs you nothing" },
     ],
     linkLabel: "Your current website, or your business name",
     linkPlaceholder: "yourbusiness.com or \"Sunny Hair Salon, London\"",
@@ -53,11 +53,11 @@ const COPY = {
   chatbot: {
     eyebrow: "FREE DEMO CHATBOT",
     title: "Try your own chatbot before you pay",
-    sub: "Tell us about your business and your website. We build a free demo chatbot from it, so you can try it before you decide",
+    sub: "Tell us about your business and your website, we build a free demo chatbot from it, so you can try it before you decide",
     steps: [
       { icon: Link2, title: "Share your website", text: "Your website, menu or price list, anything works" },
       { icon: Clock, title: "We build it", text: "Trained on your business and customized for you, ready to try on a preview link" },
-      { icon: Check, title: "You decide", text: "Like it? We connect it. If not, it costs you nothing" },
+      { icon: Check, title: "You decide", text: "Like it? We connect it, if not, it costs you nothing" },
     ],
     linkLabel: "Your website",
     linkPlaceholder: "yourbusiness.com",
@@ -130,7 +130,7 @@ export default function FreeOffer({ choice }: { choice: Choice }) {
             />
             <div className="relative grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 text-[11px] font-semibold tracking-wider text-emerald-300">
+                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 text-[11px] font-semibold tracking-wider text-emerald-600">
                   <Gift className="h-3.5 w-3.5" />
                   {c.eyebrow}
                 </span>
@@ -140,7 +140,7 @@ export default function FreeOffer({ choice }: { choice: Choice }) {
                 <ol className="mt-8 space-y-5">
                   {c.steps.map((s, i) => (
                     <li key={s.title} className="flex gap-4">
-                      <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/10 text-emerald-300">
+                      <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/10 text-emerald-600">
                         <s.icon className="h-5 w-5" />
                         <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-[11px] font-bold text-ink">
                           {i + 1}
@@ -154,7 +154,7 @@ export default function FreeOffer({ choice }: { choice: Choice }) {
                   ))}
                 </ol>
 
-                <p className="mt-8 flex items-center gap-2 text-sm text-emerald-300/90">
+                <p className="mt-8 flex items-center gap-2 text-sm text-emerald-600/90">
                   <Sparkles className="h-4 w-4" />
                   No card, no contract, no catch
                 </p>
@@ -163,7 +163,7 @@ export default function FreeOffer({ choice }: { choice: Choice }) {
               <div className="rounded-3xl border border-white/10 bg-ink/80 p-6 shadow-2xl shadow-black/40 backdrop-blur sm:p-7">
                 {status === "sent" ? (
                   <div className="flex h-full flex-col items-center justify-center py-8 text-center" role="status">
-                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-600">
                       <Check className="h-8 w-8" />
                     </span>
                     <p className="mt-5 font-display text-2xl font-bold text-white">Request received</p>
@@ -174,7 +174,7 @@ export default function FreeOffer({ choice }: { choice: Choice }) {
                       href={waLink(`${c.wa}${link.trim()}`)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-emerald-400/40 px-5 text-sm font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/10"
+                      className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-emerald-400/40 px-5 text-sm font-semibold text-emerald-600 transition-colors hover:bg-emerald-500/10"
                     >
                       <WhatsAppIcon className="h-5 w-5" />
                       Want it faster? Message us
@@ -252,7 +252,7 @@ export default function FreeOffer({ choice }: { choice: Choice }) {
                     ) : null}
                     {status === "error" ? (
                       <p className="text-sm text-rose-300" role="alert">
-                        Something went wrong. Please try again, or message us on WhatsApp.
+                        Something went wrong, please try again or message us on WhatsApp
                       </p>
                     ) : null}
 

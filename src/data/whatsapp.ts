@@ -44,6 +44,6 @@ export function introMessage(choice?: Choice): string {
 
 
 export function sampleMessage(choice: Choice): string {
-  return `Hi DevelopNearly! I'd like a free 30 sec – 1 min sample edit for ${purposeOf(choice).label}. What should I send you?`;
+  return `Hi DevelopNearly! I'd like a free 30 sec to 1 min sample edit for ${purposeOf(choice).label}. What should I send you?`;
 }
 

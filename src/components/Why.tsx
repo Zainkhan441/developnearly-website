@@ -58,7 +58,7 @@ export default function Why({ service }: { service: ServiceKey }) {
         {list.map((p, i) => (
           <Reveal key={p.title} delay={(i % 3) * 0.08}>
             <div className="group h-full rounded-3xl border border-white/10 bg-panel p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-bright/50 hover:shadow-[0_20px_50px_rgba(59,130,246,0.15)] sm:p-7">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2563eb]/15 text-bright transition-colors duration-300 group-hover:bg-[#2563eb] group-hover:text-white">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2563eb]/15 text-bright transition-colors duration-300 group-hover:bg-[#2563eb] group-hover:text-[#fff]">
                 <p.icon className="h-6 w-6" />
               </span>
               <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
