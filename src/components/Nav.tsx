@@ -11,14 +11,15 @@ import DLogo from "./DLogo";
 
 const PAGE_LINKS = [
   { label: "Our Work", href: "#work" },
-  { label: "Packages", href: "#packages" },
+  { label: "How It Works", href: "#process" },
   { label: "FAQ", href: "#faq" },
 ];
 
 const SITE_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
+  { label: "Video Editing", href: "/video" },
+  { label: "Websites", href: "/websites" },
+  { label: "AI Assistants", href: "/chatbots" },
+  { label: "Our Work", href: "#work" },
 ];
 
 export default function Nav({ choice }: { choice?: Choice }) {

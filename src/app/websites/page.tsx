@@ -3,7 +3,7 @@ import SiteApp from "../../components/SiteApp";
 import { getCurrentYear } from "../year";
 
 const description =
-  "Websites, landing pages and online stores for businesses, from $199 with 3 free revisions, mobile-friendly and built to bring you customers";
+  "Websites, landing pages and online stores for businesses, with 3 free revisions, mobile-friendly and built to bring you customers";
 
 export const metadata: Metadata = {
   title: "Website Development for Businesses | DevelopNearly",

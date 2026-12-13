@@ -60,10 +60,10 @@ export default function ServiceHero({ choice }: { choice: Choice }) {
 
         <div style={d(0.32)} className="mt-9 flex animate-hero-fade-up flex-col items-center justify-center gap-3 sm:flex-row">
           <a
-            href="#packages"
+            href="#free-sample"
             className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#2563eb] px-7 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1d4ed8] hover:shadow-[0_12px_40px_rgba(37,99,235,0.5)] sm:w-auto"
           >
-            See Your Packages
+            Get a Free Sample
             <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
           </a>
           <a

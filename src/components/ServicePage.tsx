@@ -9,7 +9,6 @@ import Faq from "./Faq";
 import FreeOffer from "./FreeOffer";
 import Footer from "./Footer";
 import Nav from "./Nav";
-import Packages from "./Packages";
 import Process from "./Process";
 import ServiceHero from "./ServiceHero";
 import Services from "./Services";
@@ -17,7 +16,7 @@ import WhatsAppFloat from "./WhatsAppFloat";
 import Why from "./Why";
 import Work from "./Work";
 
-/** One page per service: only the work, packages and FAQs for that service. */
+/** One page per service: only the work, process and FAQs for that service. */
 export default function ServicePage({
   choice,
   year,
@@ -36,7 +35,6 @@ export default function ServicePage({
         {service === "web" ? <ClientStrip /> : null}
         <Work kind={service === "video" ? "video" : "website"} showFirst={purposeOf(choice).showFirst} />
         <Services service={service} />
-        <Packages choice={choice} />
         <Process service={service} />
         <Why service={service} />
         <Faq choice={choice} />

@@ -58,7 +58,7 @@ function RichText({ text }: { text: string }) {
 const GREETING: Msg = {
   role: "assistant",
   content:
-    "Hi! I'm the DevelopNearly assistant. Ask me about our video editing, websites, prices or the free sample.",
+    "Hi! I'm the DevelopNearly assistant. Ask me about our video editing, websites, AI assistants or the free sample.",
 };
 
 const SUGGESTIONS = ["What do you offer?", "How much does it cost?", "How do I get a free sample?"];

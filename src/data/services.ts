@@ -164,6 +164,8 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       "Sound design & music",
       "Motion graphics",
       "Podcast clips",
+      "Ad videos for businesses",
+      "Social media content",
     ],
     startingFrom: "$59",
     packagesNote:
@@ -271,7 +273,7 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       },
       {
         q: "Can I try one video first?",
-        a: "Yes. Start with the free sample or the Essential package, and move to a monthly plan once you like the results",
+        a: "Yes. Start with the free sample, then send more videos once you like the results",
       },
       {
         q: "Where are your clients based?",
@@ -302,7 +304,7 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
     ],
     startingFrom: "$199",
     packagesNote:
-      "Want us to keep your site updated? Add our Care Plan for $49 / month: updates, small changes and backups",
+      "Want us to keep your site updated? Ask about our Care Plan: updates, small changes and backups",
     purposeQuestion: "What kind of website do you need?",
     purposes: [
       {
@@ -382,7 +384,7 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       },
       {
         q: "How many revisions do I get?",
-        a: `Every package includes ${REVISIONS} free revisions, so the site looks exactly the way you want`,
+        a: `Every website includes ${REVISIONS} free revisions, so the site looks exactly the way you want`,
       },
       {
         q: "What do I need to give you?",

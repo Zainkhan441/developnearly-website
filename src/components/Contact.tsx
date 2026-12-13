@@ -4,7 +4,7 @@ import { Check, Copy, Mail, Send } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import type { Choice } from "../data/services";
 import { SERVICES as SERVICE_INFO, purposeOf } from "../data/services";
-import { CHOOSE_PACKAGE_EVENT } from "./Packages";
+const CHOOSE_PACKAGE_EVENT = "dn:choose-package";
 import Reveal from "./Reveal";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { WHATSAPP_DISPLAY as WHATSAPP_NUMBER, introMessage, waLink } from "../data/whatsapp";
@@ -98,7 +98,7 @@ export default function Contact({ choice }: { choice: Choice }) {
           // full picture, even when the visitor writes nothing else.
           message: [
             `For: ${purposeOf(choice).label}`,
-            `Budget: ${choice.budgetLabel}`,
+            ...(choice.budgetLabel ? [`Size of work: ${choice.budgetLabel}`] : []),
             pkg ? `Package: ${pkg}` : "",
             form.whatsapp.trim() ? `WhatsApp: ${form.whatsapp.trim()}` : "",
             "",
