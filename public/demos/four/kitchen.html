@@ -15,10 +15,10 @@ body{background:#0b0b0c}
 .sel{background:var(--ink3);border:1px solid var(--line);color:#fff;border-radius:999px;padding:8px 12px;font-weight:700;font-size:13px}
 .snd{padding:8px 14px;border-radius:999px;font-weight:800;font-size:13px;background:var(--red)}
 .snd.on{background:#16a34a}
-.board{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px 20px}
+.board{display:grid;grid-template-columns:2fr 1fr;gap:14px;padding:18px 20px}
 .col h2{font-size:26px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .col h2 b{font-family:Inter;font-size:13px;background:var(--ink3);border-radius:999px;padding:4px 10px}
-.col.new h2{color:#f87171}.col.cooking h2{color:#fbbf24}.col.ready h2{color:#4ade80}.col.delivered h2{color:#a1a1aa}
+.col.new h2{color:#f87171}.col.new .ords{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.col.new .ord{margin:0}.col.delivered .ord{opacity:.7}.ord .act button.go{padding:16px;font-size:16px;background:#16a34a!important}.col.cooking h2{color:#fbbf24}.col.ready h2{color:#4ade80}.col.delivered h2{color:#a1a1aa}
 .ord{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
 .ord.fresh{animation:flash 1s 4;border-color:var(--red)}
 @keyframes flash{50%{box-shadow:0 0 0 6px rgba(227,38,44,.35)}}
@@ -44,7 +44,7 @@ tr:nth-child(even) td{background:#fafafa}
 .gs{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .gs .lbl{display:flex;gap:8px;align-items:center;font-weight:800}.gs .lbl i{width:22px;height:22px;border-radius:5px;background:#16a34a;display:grid;place-items:center;font-style:normal;font-size:12px}
 .emptyk{color:var(--mute);font-size:13px;text-align:center;padding:24px 8px;border:1px dashed var(--line);border-radius:16px}
-@media(max-width:900px){.board{grid-template-columns:1fr 1fr}.sum{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.board{grid-template-columns:1fr}.sum{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.board{grid-template-columns:1fr}}
 </style>
 </head>
@@ -75,23 +75,24 @@ function ring(){if(!ac)return;const t=ac.currentTime;[0,.18,.36,.9,1.08,1.26].fo
 async function load(){try{const r=await rpc("demo_list_orders",{p_demo:DEMO});if(!Array.isArray(r))return;
  const ids=new Set(r.map(o=>o.id));if(seen){const nw=r.filter(o=>!seen.has(o.id));if(nw.length){nw.forEach(o=>fresh.add(o.id));ring();document.title="🔔 New order | FOUR Kitchen";setTimeout(()=>document.title="FOUR Kitchen Screen",4000)}}
  seen=ids;orders=r;draw()}catch(e){}}
-const COLS=[["new","New"],["cooking","Cooking"],["ready","Ready"],["delivered","Delivered"]];
-const NEXT={new:["cooking","Start cooking"],cooking:["ready","Mark ready"],ready:["delivered","Delivered"]};
+const COLS=[["new","New orders"],["delivered","Done"]];
+const NEXT={new:["delivered","✓ Done, order sent"]};
+const isDone=o=>o.status!=="new";
 function ago(d){const m=Math.round((Date.now()-new Date(d))/60000);return m<1?"just now":m<60?m+" min ago":Math.round(m/60)+" hr ago"}
 function list(){const b=$("br").value;return orders.filter(o=>!b||o.branch===b)}
 function draw(){const L=list();
- $("board").innerHTML=COLS.map(([k,l])=>{const os=L.filter(o=>o.status===k).slice(0,k=="delivered"?8:50);
-  return `<div class="col ${k}"><h2 class="display">${l}<b>${os.length}</b></h2>${os.map(o=>`<div class="ord ${fresh.has(o.id)?"fresh":""}"><div class="t"><b>#${o.id}</b><span>${ago(o.created_at)}</span></div>
+ $("board").innerHTML=COLS.map(([k,l])=>{const os=L.filter(o=>k=="new"?!isDone(o):isDone(o)).slice(0,k=="delivered"?10:50);
+  return `<div class="col ${k}"><h2 class="display">${l}<b>${os.length}</b></h2><div class="ords">${os.map(o=>`<div class="ord ${fresh.has(o.id)?"fresh":""}"><div class="t"><b>#${o.id}</b><span>${ago(o.created_at)}</span></div>
   <div class="who"><span class="badge">${esc(o.kind||"Delivery")}</span> <span class="badge">${esc(o.branch||"")}</span><br><b>${esc(o.name)}</b> ${esc(o.phone)}<br>${esc(o.address)}</div>
   <ul>${(o.items||[]).map(i=>`<li><span><b>${i.q}×</b>${esc(i.n)}</span><span>${fmt(i.p*i.q)}</span></li>`).join("")}</ul>
   <div class="row t" style="margin-top:8px;font-size:15px"><span>Total</span><span>${fmt(o.total)}</span></div>
   ${o.note?`<div class="note">📝 ${esc(o.note)}</div>`:""}
-  ${NEXT[k]?`<div class="act"><button class="go" onclick="st(${o.id},'${NEXT[k][0]}')">${NEXT[k][1]}</button></div>`:""}</div>`).join("")||`<div class="emptyk">No orders here</div>`}</div>`}).join("");
+  ${NEXT[k]?`<div class="act"><button class="go" onclick="st(${o.id},'${NEXT[k][0]}')">${NEXT[k][1]}</button></div>`:`<div class="act"><button onclick="st(${o.id},'new')" style="background:var(--ink3);color:#d4d4d8">↩ Undo</button></div>`}</div>`).join("")||`<div class="emptyk">${k=="new"?"No new orders, the screen will ring when one comes":"Nothing done yet"}</div>`}</div></div>`}).join("");
  const today=L.filter(o=>new Date(o.created_at).toDateString()===new Date().toDateString());
  const sales=today.reduce((s,o)=>s+o.total,0),items=today.reduce((s,o)=>s+(o.items||[]).reduce((a,i)=>a+i.q,0),0);
  const cnt={};L.forEach(o=>(o.items||[]).forEach(i=>cnt[i.n]=(cnt[i.n]||0)+i.q));const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
  $("sum").innerHTML=`<div><b>${today.length}</b><span>Orders today</span></div><div><b>${fmt(sales)}</b><span>Sales today</span></div><div><b>${items}</b><span>Items sold today</span></div><div><b style="font-size:20px;line-height:1.4">${top?esc(top[0]):"None yet"}</b><span>Best seller</span></div>`;
- $("rows").innerHTML=L.map(o=>`<tr><td>${o.id}</td><td>${new Date(o.created_at).toLocaleString("en-PK",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</td><td>${esc(o.branch)}</td><td>${esc(o.kind)}</td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td><td>${esc(o.address)}</td><td>${(o.items||[]).map(i=>i.q+"× "+esc(i.n)).join("<br>")}</td><td><b>${fmt(o.total)}</b></td><td>${o.status}</td></tr>`).join("")||`<tr><td colspan="10" style="text-align:center;padding:30px;color:#888">No orders yet, place a test order from the website</td></tr>`}
+ $("rows").innerHTML=L.map(o=>`<tr><td>${o.id}</td><td>${new Date(o.created_at).toLocaleString("en-PK",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</td><td>${esc(o.branch)}</td><td>${esc(o.kind)}</td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td><td>${esc(o.address)}</td><td>${(o.items||[]).map(i=>i.q+"× "+esc(i.n)).join("<br>")}</td><td><b>${fmt(o.total)}</b></td><td>${isDone(o)?"Done":"New"}</td></tr>`).join("")||`<tr><td colspan="10" style="text-align:center;padding:30px;color:#888">No orders yet, place a test order from the website</td></tr>`}
 async function st(id,s){const o=orders.find(x=>x.id===id);if(o)o.status=s;fresh.delete(id);draw();await rpc("demo_set_status",{p_demo:DEMO,p_id:id,p_status:s})}
 function tab(n){$("tb1").classList.toggle("on",n==1);$("tb2").classList.toggle("on",n==2);$("board").style.display=n==1?"grid":"none";$("sheet").style.display=n==2?"block":"none"}
 function csv(){const h=["Order","Time","Branch","Type","Name","Phone","Address","Items","Total","Status"];const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
