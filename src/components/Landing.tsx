@@ -38,11 +38,11 @@ import Work from "./Work";
 
 const START_MSG = "Hi DevelopNearly! I'd like a free sample for my project.";
 
-const thumbs = projects.filter((p) => p.image);
-const rowA = thumbs.filter((p) => p.kind === "video");
-const rowB = [...thumbs.filter((p) => p.kind === "website"), ...rowA.slice().reverse()];
+export const thumbs = projects.filter((p) => p.image);
+export const rowA = thumbs.filter((p) => p.kind === "video");
+export const rowB = [...thumbs.filter((p) => p.kind === "website"), ...rowA.slice().reverse()];
 
-function Marquee({ items, reverse = false }: { items: typeof thumbs; reverse?: boolean }) {
+export function Marquee({ items, reverse = false }: { items: typeof thumbs; reverse?: boolean }) {
   const list = [...items, ...items];
   return (
     <div className="flex w-max gap-4 sm:gap-6" style={{ animation: `marquee ${reverse ? 70 : 60}s linear infinite${reverse ? " reverse" : ""}` }}>
@@ -70,11 +70,11 @@ function MiniChat() {
   );
 }
 
-const CHOICES = [
+export const CHOICES = [
   { href: "/video", icon: Clapperboard, title: "Video Editing", text: "YouTube, Shorts, Reels & ads", tone: "from-[#2563eb] to-[#1e40af]", image: "/work/a380.webp" },
   { href: "/websites", icon: Globe, title: "Website", text: "Business sites & online stores", tone: "from-[#0ea5e9] to-[#0369a1]", image: "/work/alaska-restaurant.webp" },
   { href: "/chatbots", icon: Bot, title: "AI Assistant", text: "Replies to customers 24/7", tone: "from-[#7c3aed] to-[#4c1d95]", image: "" },
-  { href: "#automation", icon: Zap, title: "Automation", text: "Orders & alerts on autopilot", tone: "from-[#10b981] to-[#047857]", image: "" },
+  { href: "/automation", icon: Zap, title: "Automation", text: "Orders & alerts on autopilot", tone: "from-[#10b981] to-[#047857]", image: "" },
 ];
 
 function Chooser() {
@@ -160,7 +160,7 @@ const FAQS = [
   { q: "How do we talk?", a: "WhatsApp or email, whichever you like, with fast replies and updates at every step" },
 ];
 
-function Faq() {
+export function Faq() {
   const [open, setOpen] = useState(0);
   return (
     <section id="faq" aria-label="Frequently asked questions" className="scroll-mt-24 border-t border-white/5">
@@ -298,122 +298,11 @@ export default function Landing({ year }: { year: number }) {
         <BeforeAfter />
         <ClientStrip />
 
-        {/* AUTOMATION */}
-        <section id="automation" aria-label="Business automation" className="scroll-mt-24 border-t border-white/5">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2">
-            <Reveal>
-              <p className="text-xs font-semibold tracking-[0.22em] text-emerald-600">BUSINESS AUTOMATION</p>
-              <h2 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Stop doing the same work every day</h2>
-              <p className="mt-5 text-base leading-relaxed text-mist sm:text-lg">
-                New order? You get a WhatsApp alert, it is saved in your sheet and your customer gets a thank you message, all by itself while you focus on your business
-              </p>
-              <ul className="mt-6 space-y-3">
-                {["Instant WhatsApp alert for every new order or lead", "Orders saved to Google Sheets automatically", "Automatic follow-up messages to customers"].map((t) => (
-                  <li key={t} className="flex items-start gap-3 text-[15px] text-white/90">
-                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" strokeWidth={3} />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={waLink("Hi DevelopNearly! I'd like to automate my business work (orders, alerts, follow-ups).")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-8 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-emerald-500 px-7 text-sm font-semibold text-ink transition-colors hover:bg-emerald-400"
-              >
-                <WhatsAppIcon className="h-5 w-5" />
-                Tell us what to automate
-              </a>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <div className="relative rounded-3xl border border-white/10 bg-panel p-6 sm:p-8">
-                {[
-                  { icon: ShoppingCart, title: "New order", text: "Lawn 3pc from your website", c: "bg-[#2563eb]" },
-                  { icon: Sheet, title: "Saved to Google Sheets", text: "Row added automatically", c: "bg-emerald-500" },
-                  { icon: BellRing, title: "WhatsApp alert sent", text: "To you, in one second", c: "bg-[#25D366]" },
-                  { icon: MessageSquareText, title: "Customer thanked", text: "Follow-up message sent", c: "bg-[#7c3aed]" },
-                ].map((r, i, arr) => (
-                  <div key={r.title} className="relative flex items-center gap-4 py-3">
-                    {i < arr.length - 1 ? <span aria-hidden="true" className="absolute left-6 top-14 h-[calc(100%-2.5rem)] w-px bg-gradient-to-b from-white/30 to-transparent" /> : null}
-                    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${r.c} text-white shadow-lg`}>
-                      <r.icon className="h-6 w-6" />
-                    </span>
-                    <span className="flex-1 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
-                      <span className="block font-semibold">{r.title}</span>
-                      <span className="block text-sm text-mist">{r.text}</span>
-                    </span>
-                    <Check className="h-5 w-5 text-emerald-600" strokeWidth={3} />
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        <AutomationSection />
 
-        {/* PROMISES */}
-        <section aria-label="Our promise" className="border-t border-white/5">
-          <div className="mx-auto grid max-w-6xl gap-4 px-5 py-16 sm:grid-cols-3 sm:px-8">
-            {PROMISES.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.06}>
-                <div className="flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#2563eb]/15 text-bright">
-                    <p.icon className="h-6 w-6" />
-                  </span>
-                  <span>
-                    <span className="block font-display text-lg font-bold">{p.title}</span>
-                    <span className="mt-1 block text-sm leading-relaxed text-mist">{p.text}</span>
-                  </span>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
+        <PromisesAndProcess />
 
-        {/* PROCESS */}
-        <section id="process" aria-label="How it works" className="scroll-mt-24 border-t border-white/5 bg-panel/40">
-          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-            <Reveal>
-              <p className="text-center text-xs font-semibold tracking-[0.22em] text-bright">HOW IT WORKS</p>
-              <h2 className="mt-4 text-center font-display text-4xl font-bold tracking-tight sm:text-5xl">Simple, from first message to delivery</h2>
-            </Reveal>
-            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {STEPS.map((s, i) => (
-                <Reveal key={s.title} delay={i * 0.08} className="h-full">
-                  <div className="relative h-full rounded-3xl border border-white/10 bg-ink p-7">
-                    <span className="font-display text-6xl font-bold text-white/[0.06]">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="absolute right-6 top-7 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2563eb] text-[#fff] shadow-[0_10px_30px_rgba(37,99,235,0.45)]">
-                      <s.icon className="h-6 w-6" />
-                    </span>
-                    <h3 className="mt-2 font-display text-xl font-bold">{s.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-mist">{s.text}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section aria-label="Start your project" className="px-5 py-20 sm:px-8 sm:py-24">
-          <Reveal>
-            <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-bright/30 text-[#fff] bg-gradient-to-br from-[#2563eb] via-[#1d4ed8] to-[#0b1b4d] px-6 py-14 text-center sm:px-12 sm:py-16">
-              <div aria-hidden="true" className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#fff]/15 blur-3xl" />
-              <h2 className="relative font-display text-3xl font-bold leading-tight sm:text-5xl">Let us show you, not just tell you</h2>
-              <p className="relative mx-auto mt-4 max-w-2xl text-base text-[#fff]/85 sm:text-lg">
-                Send us your project and get a free sample, if you love it we finish the rest
-              </p>
-              <a
-                href={waLink(START_MSG)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative mt-8 inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-[#fff] px-8 text-base font-bold text-[#1d4ed8] shadow-xl transition-transform hover:-translate-y-0.5"
-              >
-                <WhatsAppIcon className="h-5 w-5" />
-                Get my free sample
-              </a>
-            </div>
-          </Reveal>
-        </section>
+        <CtaBand />
 
         <Faq />
         <Contact choice={choice} />
@@ -421,5 +310,143 @@ export default function Landing({ year }: { year: number }) {
       <Footer year={year} />
       <WhatsAppFloat />
     </div>
+  );
+}
+
+export function AutomationSection() {
+  return (
+    <>
+        {/* AUTOMATION */}
+      <section id="automation" aria-label="Business automation" className="scroll-mt-24 border-t border-white/5">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2">
+          <Reveal>
+            <p className="text-xs font-semibold tracking-[0.22em] text-emerald-600">BUSINESS AUTOMATION</p>
+            <h2 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Stop doing the same work every day</h2>
+            <p className="mt-5 text-base leading-relaxed text-mist sm:text-lg">
+              New order? You get a WhatsApp alert, it is saved in your sheet and your customer gets a thank you message, all by itself while you focus on your business
+            </p>
+            <ul className="mt-6 space-y-3">
+              {["Instant WhatsApp alert for every new order or lead", "Orders saved to Google Sheets automatically", "Automatic follow-up messages to customers"].map((t) => (
+                <li key={t} className="flex items-start gap-3 text-[15px] text-white/90">
+                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" strokeWidth={3} />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={waLink("Hi DevelopNearly! I'd like to automate my business work (orders, alerts, follow-ups).")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-emerald-500 px-7 text-sm font-semibold text-ink transition-colors hover:bg-emerald-400"
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+              Tell us what to automate
+            </a>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="relative rounded-3xl border border-white/10 bg-panel p-6 sm:p-8">
+              {[
+                { icon: ShoppingCart, title: "New order", text: "Lawn 3pc from your website", c: "bg-[#2563eb]" },
+                { icon: Sheet, title: "Saved to Google Sheets", text: "Row added automatically", c: "bg-emerald-500" },
+                { icon: BellRing, title: "WhatsApp alert sent", text: "To you, in one second", c: "bg-[#25D366]" },
+                { icon: MessageSquareText, title: "Customer thanked", text: "Follow-up message sent", c: "bg-[#7c3aed]" },
+              ].map((r, i, arr) => (
+                <div key={r.title} className="relative flex items-center gap-4 py-3">
+                  {i < arr.length - 1 ? <span aria-hidden="true" className="absolute left-6 top-14 h-[calc(100%-2.5rem)] w-px bg-gradient-to-b from-white/30 to-transparent" /> : null}
+                  <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${r.c} text-white shadow-lg`}>
+                    <r.icon className="h-6 w-6" />
+                  </span>
+                  <span className="flex-1 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
+                    <span className="block font-semibold">{r.title}</span>
+                    <span className="block text-sm text-mist">{r.text}</span>
+                  </span>
+                  <Check className="h-5 w-5 text-emerald-600" strokeWidth={3} />
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+    </>
+  );
+}
+
+export function PromisesAndProcess() {
+  return (
+    <>
+        {/* PROMISES */}
+      <section aria-label="Our promise" className="border-t border-white/5">
+        <div className="mx-auto grid max-w-6xl gap-4 px-5 py-16 sm:grid-cols-3 sm:px-8">
+          {PROMISES.map((p, i) => (
+            <Reveal key={p.title} delay={i * 0.06}>
+              <div className="flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#2563eb]/15 text-bright">
+                  <p.icon className="h-6 w-6" />
+                </span>
+                <span>
+                  <span className="block font-display text-lg font-bold">{p.title}</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-mist">{p.text}</span>
+                </span>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section id="process" aria-label="How it works" className="scroll-mt-24 border-t border-white/5 bg-panel/40">
+        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+          <Reveal>
+            <p className="text-center text-xs font-semibold tracking-[0.22em] text-bright">HOW IT WORKS</p>
+            <h2 className="mt-4 text-center font-display text-4xl font-bold tracking-tight sm:text-5xl">Simple, from first message to delivery</h2>
+          </Reveal>
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map((s, i) => (
+              <Reveal key={s.title} delay={i * 0.08} className="h-full">
+                <div className="relative h-full rounded-3xl border border-white/10 bg-ink p-7">
+                  <span className="font-display text-6xl font-bold text-white/[0.06]">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="absolute right-6 top-7 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2563eb] text-[#fff] shadow-[0_10px_30px_rgba(37,99,235,0.45)]">
+                    <s.icon className="h-6 w-6" />
+                  </span>
+                  <h3 className="mt-2 font-display text-xl font-bold">{s.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-mist">{s.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+    </>
+  );
+}
+
+export function CtaBand() {
+  return (
+    <>
+        {/* CTA */}
+      <section aria-label="Start your project" className="px-5 py-20 sm:px-8 sm:py-24">
+        <Reveal>
+          <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-bright/30 text-[#fff] bg-gradient-to-br from-[#2563eb] via-[#1d4ed8] to-[#0b1b4d] px-6 py-14 text-center sm:px-12 sm:py-16">
+            <div aria-hidden="true" className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#fff]/15 blur-3xl" />
+            <h2 className="relative font-display text-3xl font-bold leading-tight sm:text-5xl">Let us show you, not just tell you</h2>
+            <p className="relative mx-auto mt-4 max-w-2xl text-base text-[#fff]/85 sm:text-lg">
+              Send us your project and get a free sample, if you love it we finish the rest
+            </p>
+            <a
+              href={waLink(START_MSG)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative mt-8 inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-[#fff] px-8 text-base font-bold text-[#1d4ed8] shadow-xl transition-transform hover:-translate-y-0.5"
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+              Get my free sample
+            </a>
+          </div>
+        </Reveal>
+      </section>
+
+    </>
   );
 }

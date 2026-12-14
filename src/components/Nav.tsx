@@ -22,9 +22,14 @@ const SITE_LINKS = [
   { label: "Our Work", href: "#work" },
 ];
 
-export default function Nav({ choice }: { choice?: Choice }) {
+const ONLY_LINKS = [
+  { label: "How It Works", href: "#process" },
+  { label: "FAQ", href: "#faq" },
+];
+
+export default function Nav({ choice, only = false }: { choice?: Choice; only?: boolean }) {
   const service = choice?.service;
-  const LINKS = service ? PAGE_LINKS : SITE_LINKS;
+  const LINKS = only ? ONLY_LINKS : service ? PAGE_LINKS : SITE_LINKS;
   const ctaHref = waLink(introMessage(choice));
   const ctaLabel = "WhatsApp Us";
   const [scrolled, setScrolled] = useState(false);

@@ -13,6 +13,7 @@ import Process from "./Process";
 import ServiceHero from "./ServiceHero";
 import Services from "./Services";
 import WhatsAppFloat from "./WhatsAppFloat";
+import ServiceSwitcher from "./ServiceSwitcher";
 import Why from "./Why";
 import Work from "./Work";
 
@@ -42,6 +43,7 @@ export default function ServicePage({
       </main>
       <Footer year={year} servicePage choice={choice} />
       <WhatsAppFloat choice={choice} />
+      <ServiceSwitcher current={service === "video" ? "/video" : service === "web" ? "/websites" : "/chatbots"} />
     </div>
   );
 }
