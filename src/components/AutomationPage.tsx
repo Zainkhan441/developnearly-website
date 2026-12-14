@@ -3,6 +3,7 @@
 import Footer from "./Footer";
 import Nav from "./Nav";
 import WhatsAppFloat from "./WhatsAppFloat";
+import ServiceSwitcher from "./ServiceSwitcher";
 import { AutomationSection, CtaBand, Faq, PromisesAndProcess } from "./Landing";
 
 /** Automation only: nothing about the other services on this page. */
@@ -18,6 +19,7 @@ export default function AutomationPage({ year }: { year: number }) {
       </main>
       <Footer year={year} />
       <WhatsAppFloat />
+      <ServiceSwitcher current="/automation" />
     </div>
   );
 }

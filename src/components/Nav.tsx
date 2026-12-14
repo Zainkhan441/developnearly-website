@@ -10,7 +10,6 @@ import Link from "next/link";
 import DLogo from "./DLogo";
 
 const PAGE_LINKS = [
-  { label: "Other services", href: "/" },
   { label: "Our Work", href: "#work" },
   { label: "How It Works", href: "#process" },
   { label: "FAQ", href: "#faq" },
@@ -24,7 +23,6 @@ const SITE_LINKS = [
 ];
 
 const ONLY_LINKS = [
-  { label: "Other services", href: "/" },
   { label: "How It Works", href: "#process" },
   { label: "FAQ", href: "#faq" },
 ];
