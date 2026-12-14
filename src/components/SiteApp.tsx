@@ -2,7 +2,7 @@
 
 import type { Choice, ServiceKey } from "../data/services";
 import { SERVICES } from "../data/services";
-import Landing from "./Landing";
+import Welcome from "./Welcome";
 import ServicePage from "./ServicePage";
 
 /** The default setup for a service page: no questions, the site opens straight away. */
@@ -16,9 +16,9 @@ export function defaultChoice(service: ServiceKey): Choice {
   };
 }
 
-/** Home page shows all services; each service link opens its own page. */
+/** Home opens the service popup; each choice opens a page with only that service. */
 export default function SiteApp({ year, initialService }: { year: number; initialService?: ServiceKey }) {
-  if (!initialService) return <Landing year={year} />;
+  if (!initialService) return <Welcome />;
   return <ServicePage choice={defaultChoice(initialService)} year={year} />;
 }
 
