@@ -6,6 +6,7 @@ import BeforeAfter from "./BeforeAfter";
 import ClientStrip from "./ClientStrip";
 import Contact from "./Contact";
 import Faq from "./Faq";
+import ExplainerVideo from "./ExplainerVideo";
 import FreeOffer from "./FreeOffer";
 import Footer from "./Footer";
 import Nav from "./Nav";
@@ -32,6 +33,16 @@ export default function ServicePage({
       <main id="main-content">
         <ServiceHero choice={choice} />
         {service === "video" ? <BeforeAfter /> : null}
+        {service === "chatbot" ? (
+          <ExplainerVideo
+            id="assistant-video"
+            eyebrow="SEE IT IN 60 SECONDS"
+            title="How your AI assistant works"
+            text="It answers your customers day and night, shows your products and takes orders by itself"
+            src="/videos/ai-assistant-explainer.mp4"
+            poster="/videos/ai-assistant-poster.jpg"
+          />
+        ) : null}
         <FreeOffer choice={choice} />
         {service === "web" ? <ClientStrip /> : null}
         <Work kind={service === "video" ? "video" : "website"} showFirst={purposeOf(choice).showFirst} />

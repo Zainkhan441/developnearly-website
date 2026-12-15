@@ -1,5 +1,6 @@
 "use client";
 
+import ExplainerVideo from "./ExplainerVideo";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -346,7 +347,7 @@ export function AutomationSection() {
           <Reveal delay={0.1}>
             <div className="relative rounded-3xl border border-white/10 bg-panel p-6 sm:p-8">
               {[
-                { icon: ShoppingCart, title: "New order", text: "Lawn 3pc from your website", c: "bg-[#2563eb]" },
+                { icon: ShoppingCart, title: "New order", text: "Floral dress from your website", c: "bg-[#2563eb]" },
                 { icon: Sheet, title: "Saved to Google Sheets", text: "Row added automatically", c: "bg-emerald-500" },
                 { icon: BellRing, title: "WhatsApp alert sent", text: "To you, in one second", c: "bg-[#25D366]" },
                 { icon: MessageSquareText, title: "Customer thanked", text: "Thank you email sent", c: "bg-[#7c3aed]" },
@@ -394,6 +395,14 @@ export function AutomationSection() {
           </Reveal>
         </div>
       </section>
+      <ExplainerVideo
+        id="automation-video"
+        eyebrow="SEE IT IN 60 SECONDS"
+        title="How automation works"
+        text="Meet Sam, a store owner who stopped answering the same questions all day"
+        src="/videos/automation-explainer.mp4"
+        poster="/videos/automation-poster.jpg"
+      />
 
     </>
   );
