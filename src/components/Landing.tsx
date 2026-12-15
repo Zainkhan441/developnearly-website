@@ -323,10 +323,10 @@ export function AutomationSection() {
             <p className="text-xs font-semibold tracking-[0.22em] text-emerald-600">BUSINESS AUTOMATION</p>
             <h2 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Stop doing the same work every day</h2>
             <p className="mt-5 text-base leading-relaxed text-mist sm:text-lg">
-              New order? You get a WhatsApp alert, it is saved in your sheet and your customer gets a thank you message, all by itself while you focus on your business
+              New order or new lead? You get a WhatsApp alert in seconds, it is saved in your Google Sheet and your customer gets a thank you email, all by itself while you focus on your business
             </p>
             <ul className="mt-6 space-y-3">
-              {["Instant WhatsApp alert for every new order or lead", "Orders saved to Google Sheets automatically", "Automatic follow-up messages to customers"].map((t) => (
+              {["Instant WhatsApp alert to you for every new order or lead", "Orders and leads saved to Google Sheets automatically", "Thank you and follow-up emails to your customers", "Works with your website, your AI assistant or your order form"].map((t) => (
                 <li key={t} className="flex items-start gap-3 text-[15px] text-white/90">
                   <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" strokeWidth={3} />
                   {t}
@@ -349,7 +349,7 @@ export function AutomationSection() {
                 { icon: ShoppingCart, title: "New order", text: "Lawn 3pc from your website", c: "bg-[#2563eb]" },
                 { icon: Sheet, title: "Saved to Google Sheets", text: "Row added automatically", c: "bg-emerald-500" },
                 { icon: BellRing, title: "WhatsApp alert sent", text: "To you, in one second", c: "bg-[#25D366]" },
-                { icon: MessageSquareText, title: "Customer thanked", text: "Follow-up message sent", c: "bg-[#7c3aed]" },
+                { icon: MessageSquareText, title: "Customer thanked", text: "Thank you email sent", c: "bg-[#7c3aed]" },
               ].map((r, i, arr) => (
                 <div key={r.title} className="relative flex items-center gap-4 py-3">
                   {i < arr.length - 1 ? <span aria-hidden="true" className="absolute left-6 top-14 h-[calc(100%-2.5rem)] w-px bg-gradient-to-b from-white/30 to-transparent" /> : null}
@@ -363,6 +363,33 @@ export function AutomationSection() {
                   <Check className="h-5 w-5 text-emerald-600" strokeWidth={3} />
                 </div>
               ))}
+            </div>
+          </Reveal>
+        </div>
+        <div className="mx-auto max-w-6xl px-5 pb-20 sm:px-8 sm:pb-24">
+          <Reveal>
+            <div className="rounded-3xl border border-emerald-500/25 bg-emerald-500/[0.06] p-6 sm:p-10">
+              <p className="text-xs font-semibold tracking-[0.22em] text-emerald-600">BUILT AROUND YOU</p>
+              <h3 className="mt-3 font-display text-2xl font-bold leading-tight sm:text-3xl">Your business, your way</h3>
+              <p className="mt-3 max-w-3xl text-base leading-relaxed text-mist">
+                Every business works differently, so we set everything up the way you need it
+              </p>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                {[
+                  { t: "Alerts where you want them", d: "WhatsApp, email or Telegram" },
+                  { t: "Your data where you want it", d: "Google Sheets, Excel or your own dashboard" },
+                  { t: "Your own messages", d: "Written in your words and your language" },
+                  { t: "Something else in mind?", d: "Tell us your idea and we build it for you" },
+                ].map((r) => (
+                  <div key={r.t} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" strokeWidth={3} />
+                    <span>
+                      <span className="block font-semibold">{r.t}</span>
+                      <span className="block text-sm text-mist">{r.d}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </Reveal>
         </div>
