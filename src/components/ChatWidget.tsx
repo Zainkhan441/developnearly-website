@@ -165,7 +165,7 @@ export default function ChatWidget() {
               <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
                 <p
                   className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
-                    m.role === "user" ? "rounded-br-md bg-primary text-[#fff]" : "rounded-bl-md bg-white/[0.06] text-[#fff]/90"
+                    m.role === "user" ? "rounded-br-md bg-primary text-[#fff]" : "rounded-bl-md bg-white/10 text-white/90"
                   }`}
                 >
                   {m.role === "assistant" ? <RichText text={m.content} /> : m.content}
@@ -174,7 +174,7 @@ export default function ChatWidget() {
             ))}
             {busy && (
               <div className="flex justify-start">
-                <p className="flex gap-1 rounded-2xl rounded-bl-md bg-white/[0.06] px-4 py-3">
+                <p className="flex gap-1 rounded-2xl rounded-bl-md bg-white/10 px-4 py-3">
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-mist [animation-delay:-0.3s]" />
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-mist [animation-delay:-0.15s]" />
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-mist" />
