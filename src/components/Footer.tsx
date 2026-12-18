@@ -1,9 +1,10 @@
 "use client";
 
 import { Mail } from "lucide-react";
+import Link from "next/link";
 import DLogo from "./DLogo";
 import WhatsAppIcon from "./WhatsAppIcon";
-import { InstagramIcon, TikTokIcon } from "./SocialIcons";
+import { TikTokIcon, FacebookIcon } from "./SocialIcons";
 import type { Choice } from "../data/services";
 import { introMessage, waLink } from "../data/whatsapp";
 
@@ -22,7 +23,7 @@ const SERVICE_ITEMS: Record<string, string[]> = {
 };
 
 const SOCIALS = [
-  { name: "Instagram", href: "https://www.instagram.com/developnearly/", Icon: InstagramIcon },
+  { name: "Facebook", href: "https://www.facebook.com/DevelopNearly", Icon: FacebookIcon },
   { name: "TikTok", href: "https://www.tiktok.com/@developnearly", Icon: TikTokIcon },
 ];
 
@@ -60,9 +61,9 @@ export default function Footer({ year, servicePage = false, choice }: { year: nu
               <ul className="mt-4 space-y-3">
                 {navLinks.map((link) => (
                   <li key={link.href}>
-                    <a href={link.href} className="text-sm text-white/85 transition-colors hover:text-bright">
+                    <Link href={link.href} className="text-sm text-white/85 transition-colors hover:text-bright">
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -84,11 +85,11 @@ export default function Footer({ year, servicePage = false, choice }: { year: nu
             <div className="col-span-2 sm:col-span-1">
               <h3 className="text-xs font-semibold tracking-[0.2em] text-mist">CONTACT</h3>
               <a
-                href="mailto:zain@developnearly.online"
+                href="mailto:developnearly@gmail.com"
                 className="mt-4 flex min-w-0 items-center gap-2 text-sm text-white/85 transition-colors hover:text-bright"
               >
                 <Mail className="h-4 w-4 shrink-0 text-bright" />
-                <span className="min-w-0 break-all">zain@developnearly.online</span>
+                <span className="min-w-0 break-all">developnearly@gmail.com</span>
               </a>
               <a
                 href={waLink(introMessage(choice))}
@@ -123,8 +124,8 @@ export default function Footer({ year, servicePage = false, choice }: { year: nu
           <DLogo withWordmark />
           <p className="text-sm text-mist">© {year} DevelopNearly, all rights reserved</p>
           <nav aria-label="Legal" className="flex items-center gap-5 text-sm text-mist">
-            <a href="/privacy" className="transition-colors hover:text-bright">Privacy Policy</a>
-            <a href="/terms" className="transition-colors hover:text-bright">Terms of Service</a>
+            <Link href="/privacy" className="transition-colors hover:text-bright">Privacy Policy</Link>
+            <Link href="/terms" className="transition-colors hover:text-bright">Terms of Service</Link>
           </nav>
         </div>
       </div>

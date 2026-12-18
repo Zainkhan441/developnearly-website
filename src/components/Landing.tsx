@@ -49,7 +49,7 @@ export function Marquee({ items, reverse = false }: { items: typeof thumbs; reve
     <div className="flex w-max gap-4 sm:gap-6" style={{ animation: `marquee ${reverse ? 70 : 60}s linear infinite${reverse ? " reverse" : ""}` }}>
       {list.map((p, i) => (
         <div key={`${p.slug}-${i}`} className="relative h-36 w-64 shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:h-48 sm:w-[22rem]">
-          <Image src={p.image!} alt="" fill sizes="(max-width: 640px) 256px, 352px" className="object-cover" />
+          <Image src={p.image!} alt={p.imageAlt ?? p.title} loading="lazy" fill sizes="(max-width: 640px) 256px, 352px" className="object-cover" />
         </div>
       ))}
     </div>
@@ -90,7 +90,7 @@ function Chooser() {
             className="group relative flex min-h-32 flex-col justify-end overflow-hidden rounded-2xl border border-white/10 p-4 text-left transition-all duration-300 hover:-translate-y-1 hover:border-white/40 sm:min-h-40"
           >
             {c.image ? (
-              <Image src={c.image} alt="" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover opacity-40 transition-all duration-500 group-hover:scale-110 group-hover:opacity-60" />
+              <Image src={c.image} alt={`${c.title} service by DevelopNearly`} loading="lazy" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover opacity-40 transition-all duration-500 group-hover:scale-110 group-hover:opacity-60" />
             ) : null}
             <span className={`absolute inset-0 bg-gradient-to-br ${c.tone} opacity-70 mix-blend-multiply transition-opacity group-hover:opacity-50`} />
             <span className={`absolute inset-0 bg-gradient-to-t ${c.tone} opacity-40`} />
@@ -262,7 +262,7 @@ export default function Landing({ year }: { year: number }) {
                 >
                   <div className="relative h-52 overflow-hidden">
                     {s.image ? (
-                      <Image src={s.image} alt="" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                      <Image src={s.image} alt={`${s.title} by DevelopNearly`} loading="lazy" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                     ) : (
                       <MiniChat />
                     )}
@@ -314,7 +314,7 @@ export default function Landing({ year }: { year: number }) {
   );
 }
 
-export function AutomationSection() {
+export function AutomationSection({ asH1 = false }: { asH1?: boolean }) {
   return (
     <>
         {/* AUTOMATION */}
@@ -322,7 +322,11 @@ export function AutomationSection() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2">
           <Reveal>
             <p className="text-xs font-semibold tracking-[0.22em] text-emerald-600">BUSINESS AUTOMATION</p>
-            <h2 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Stop doing the same work every day</h2>
+            {asH1 ? (
+              <h1 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Business automation in Pakistan, stop doing the same work every day</h1>
+            ) : (
+              <h2 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Stop doing the same work every day</h2>
+            )}
             <p className="mt-5 text-base leading-relaxed text-mist sm:text-lg">
               New order or new lead? You get a WhatsApp alert in seconds, it is saved in your Google Sheet and your customer gets a thank you email, all by itself while you focus on your business
             </p>

@@ -3,11 +3,13 @@ import Footer from "../../components/Footer";
 import Nav from "../../components/Nav";
 import { Gate } from "../../components/SiteApp";
 import { getCurrentYear } from "../year";
+import { pageMetadata } from "../../data/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Terms of Service | DevelopNearly",
-  description: "The terms under which DevelopNearly provides its services",
-};
+  description: "The terms under which DevelopNearly provides website development, AI assistant and video editing services",
+  path: "/terms",
+});
 
 export default async function TermsPage() {
   const year = await getCurrentYear();
@@ -116,8 +118,8 @@ export default async function TermsPage() {
             <h2 className="font-display text-2xl font-bold text-white">Contact us</h2>
             <p className="mt-3">
               Questions about these terms can be sent to{" "}
-              <a href="mailto:zain@developnearly.online" className="font-medium text-bright hover:underline">
-                zain@developnearly.online
+              <a href="mailto:developnearly@gmail.com" className="font-medium text-bright hover:underline">
+                developnearly@gmail.com
               </a>
             </p>
           </section>
