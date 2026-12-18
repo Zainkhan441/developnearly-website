@@ -36,6 +36,7 @@ export const metadata: Metadata = {
   publisher: "DevelopNearly",
   category: "Digital agency",
   robots: { index: true, follow: true },
+  verification: { google: "3P-mgcmbJkmBEoGcWmlOFqa8WgSLxYIxobX6wFODlac" },
   openGraph: {
     title: "DevelopNearly | Websites, AI Assistants and Video Editing in Karachi",
     description:
