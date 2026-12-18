@@ -53,7 +53,7 @@ export function ServiceChoices({ current, onPick }: { current?: string; onPick?:
               className={`group relative flex min-h-36 flex-col justify-end overflow-hidden rounded-2xl border border-white/10 p-4 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(37,99,235,0.3)] focus-visible:outline-2 sm:min-h-44 sm:p-5 ${current === c.href ? "ring-4 ring-[#2563eb]/50" : ""}`}
             >
               {c.image ? (
-                <Image src={c.image} alt="" fill sizes="(max-width: 640px) 50vw, 360px" className="object-cover opacity-40 transition-all duration-500 group-hover:scale-110 group-hover:opacity-60" />
+                <Image src={c.image} alt={`${c.title} service by DevelopNearly`} fill sizes="(max-width: 640px) 50vw, 360px" className="object-cover opacity-40 transition-all duration-500 group-hover:scale-110 group-hover:opacity-60" />
               ) : null}
               <span className={`absolute inset-0 bg-gradient-to-br ${c.tone} opacity-75 mix-blend-multiply transition-opacity group-hover:opacity-55`} />
               <span className={`absolute inset-0 bg-gradient-to-t ${c.tone} opacity-45`} />

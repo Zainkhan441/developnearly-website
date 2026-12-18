@@ -19,7 +19,7 @@ const SITE_LINKS = [
   { label: "Video Editing", href: "/video" },
   { label: "Websites", href: "/websites" },
   { label: "AI Assistants", href: "/chatbots" },
-  { label: "Our Work", href: "#work" },
+  { label: "Automation", href: "/automation" },
 ];
 
 const ONLY_LINKS = [

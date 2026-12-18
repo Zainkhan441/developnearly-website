@@ -18,48 +18,116 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "DevelopNearly | YouTube Video Editing & Websites",
+  title: "DevelopNearly | Website Development, AI Assistants and Video Editing in Karachi",
   description:
-    "DevelopNearly is a creative digital agency that helps creators and businesses grow online",
+    "DevelopNearly is a Karachi digital agency building small business websites, AI assistants that take orders and documentary YouTube videos, with a free demo first",
   metadataBase: new URL("https://developnearly.online"),
-  alternates: {
-    canonical: "/",
-  },
+  alternates: { canonical: "/" },
+  keywords: [
+    "DevelopNearly",
+    "website development Karachi",
+    "small business website Pakistan",
+    "AI assistant for business Pakistan",
+    "WhatsApp chatbot for orders",
+    "faceless YouTube documentary editor",
+  ],
+  authors: [{ name: "DevelopNearly", url: "https://developnearly.online" }],
+  creator: "DevelopNearly",
+  publisher: "DevelopNearly",
+  category: "Digital agency",
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "DevelopNearly | YouTube Video Editing & Websites",
+    title: "DevelopNearly | Websites, AI Assistants and Video Editing in Karachi",
     description:
-      "DevelopNearly is a creative digital agency that helps creators and businesses grow online",
+      "Karachi digital agency building small business websites, AI assistants that take orders and documentary YouTube videos, with a free demo first",
+    url: "/",
     type: "website",
     siteName: "DevelopNearly",
+    locale: "en_PK",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "DevelopNearly, we turn ideas into reality",
+        alt: "DevelopNearly digital agency in Karachi, Pakistan",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "DevelopNearly | YouTube Video Editing & Websites",
+    title: "DevelopNearly | Websites, AI Assistants and Video Editing in Karachi",
     description:
-      "DevelopNearly is a creative digital agency that helps creators and businesses grow online",
+      "Karachi digital agency building small business websites, AI assistants that take orders and documentary YouTube videos, with a free demo first",
     images: ["/og.png"],
   },
-  icons: {
-    icon: "/favicon.svg",
-  },
+  icons: { icon: "/favicon.svg" },
 };
 
-const organizationJsonLd = {
+const schemaGraph = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "DevelopNearly",
-  url: "https://developnearly.online",
-  email: "zain@developnearly.online",
-  description:
-    "DevelopNearly is a creative digital agency that helps creators and businesses grow online",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://developnearly.online/#organization",
+      name: "DevelopNearly",
+      url: "https://developnearly.online",
+      logo: "https://developnearly.online/og.png",
+      email: "developnearly@gmail.com",
+      telephone: "+92 313 1134962",
+      description:
+        "DevelopNearly is a Karachi digital agency that builds websites, edits videos and builds AI solutions",
+      sameAs: [
+        "https://www.facebook.com/DevelopNearly",
+        "https://www.tiktok.com/@developnearly",
+      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+92 313 1134962",
+        email: "developnearly@gmail.com",
+        contactType: "sales",
+        areaServed: ["PK"],
+        availableLanguage: ["en", "ur"],
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://developnearly.online/#website",
+      url: "https://developnearly.online",
+      name: "DevelopNearly",
+      publisher: { "@id": "https://developnearly.online/#organization" },
+      inLanguage: "en-PK",
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://developnearly.online/#business",
+      name: "DevelopNearly",
+      url: "https://developnearly.online",
+      image: "https://developnearly.online/og.png",
+      email: "developnearly@gmail.com",
+      telephone: "+92 313 1134962",
+      priceRange: "$$",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Karachi",
+        addressCountry: "PK",
+      },
+      areaServed: [
+        { "@type": "City", name: "Karachi" },
+        { "@type": "Country", name: "Pakistan" },
+      ],
+      parentOrganization: { "@id": "https://developnearly.online/#organization" },
+      sameAs: [
+        "https://www.facebook.com/DevelopNearly",
+        "https://www.tiktok.com/@developnearly",
+      ],
+      makesOffer: [
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website development" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI assistant for businesses" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Documentary YouTube video editing" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Business automation" } },
+      ],
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -75,7 +143,7 @@ export default function RootLayout({
       <body className="min-h-full bg-ink font-sans text-white">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
         />
         {/* No-JS fallback: framer-motion renders the hero at opacity 0 until
             JS runs. Without JS, force the hero visible. */}

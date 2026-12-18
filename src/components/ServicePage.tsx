@@ -16,6 +16,7 @@ import Services from "./Services";
 import WhatsAppFloat from "./WhatsAppFloat";
 import ServiceSwitcher from "./ServiceSwitcher";
 import Why from "./Why";
+import { ServiceCrossLinks } from "./SeoSections";
 import Work from "./Work";
 
 /** One page per service: only the work, process and FAQs for that service. */
@@ -50,6 +51,7 @@ export default function ServicePage({
         <Process service={service} />
         <Why service={service} />
         <Faq choice={choice} />
+        <ServiceCrossLinks />
         <Contact choice={choice} />
       </main>
       <Footer year={year} servicePage choice={choice} />
