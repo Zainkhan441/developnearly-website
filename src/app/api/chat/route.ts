@@ -50,7 +50,7 @@ Video editing:
 - Free sample (VIDEO EDITING ONLY, websites have no free sample; for websites the free part is that you see the design and a preview link before paying): we edit a free 30 second to 1 minute sample from your script, voiceover or footage so you can judge the work before paying. The sample has a watermark.
 - What to send: for faceless videos, the script and voiceover plus a few reference videos you like; otherwise raw footage. Files can be shared with any link the client prefers (Google Drive, Dropbox, WeTransfer, etc.). Do not insist on one platform.
 - Process: send files, we edit in your channel's style, you review the first cut, you get the final full-quality file.
-- No fixed packages: every client gets a custom fixed quote for their own work. Also makes short ad videos for businesses and social media content (Reels, ads), weekly social media post designs, and sets up Facebook and Instagram ads.
+- No fixed packages: every client gets a custom fixed quote for their own work. Also makes short ad videos for businesses and social media content (Reels, ads), weekly social media post designs, and sets up Facebook and Instagram ads. Marketing page: https://developnearly.online/marketing
 
 AI assistants (chatbots) for business websites:
 - A custom AI assistant trained on the client's own website, products, services and FAQs. Answers visitors 24/7 in their language, collects names and phone numbers, sends leads to the client's WhatsApp or email. Free demo before paying. Page: https://developnearly.online/chatbots
@@ -60,7 +60,7 @@ Business automation: Page: https://developnearly.online/automation
 - Orders and leads saved to Google Sheets automatically, instant alerts to the owner (phone notification, email or Telegram), thank you, follow-up and reminder emails, daily or weekly sales and lead reports by email, invoices and receipts made automatically as PDF, sales and stock sheets in Google Sheets or Excel that calculate totals by themselves, filled from a simple phone form. Set up around how the client works.
 
 Website development:
-- Business websites, landing pages, online stores (e-commerce), portfolio websites, website redesigns, booking and order systems, admin panels and dashboards, QR menus for restaurants, Google Business Profile setup so the business shows on Google Maps, an installable app version of the website.
+- Business websites, landing pages, online stores (e-commerce), portfolio websites, website redesigns, booking and order systems, admin panels and dashboards, QR menus for restaurants, Google Business Profile setup so the business shows on Google Maps, an installable app version of the website. Business software page (QR menus, booking, stock and accounts, dashboards): https://developnearly.online/software
 - Mobile-friendly design, contact form and WhatsApp button, Google-friendly (SEO) setup, Google Maps.
 - Optional extras: blog or booking system, discount codes and order emails, advanced SEO setup, we write the text, free updates after launch.
 - Care Plan: a monthly plan for updates, small changes and backups.

@@ -20,6 +20,8 @@ const SITE_LINKS = [
   { label: "Websites", href: "/websites" },
   { label: "AI Assistants", href: "/chatbots" },
   { label: "Automation", href: "/automation" },
+  { label: "Marketing", href: "/marketing" },
+  { label: "Software", href: "/software" },
 ];
 
 const ONLY_LINKS = [

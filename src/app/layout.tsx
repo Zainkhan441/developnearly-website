@@ -126,6 +126,8 @@ const schemaGraph = {
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI assistant for businesses" } },
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "Documentary YouTube video editing" } },
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "Business automation" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Social media marketing" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Business software" } },
       ],
     },
   ],
