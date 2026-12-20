@@ -13,7 +13,7 @@ const SERVICES = [
   {
     href: "/chatbots",
     title: "AI assistant for your business",
-    text: "An assistant trained on your products and prices that answers customers and takes orders on your website and WhatsApp day and night",
+    text: "An assistant trained on your products and prices that answers customers and takes orders day and night on your website or a share link",
   },
   {
     href: "/video",
@@ -23,7 +23,17 @@ const SERVICES = [
   {
     href: "/automation",
     title: "Business automation",
-    text: "WhatsApp alerts for every order, orders saved to Google Sheets and automatic follow ups for your customers",
+    text: "Instant alerts for every order, orders saved to Google Sheets, automatic emails, reports and sheets that do the maths",
+  },
+  {
+    href: "/marketing",
+    title: "Social media marketing",
+    text: "Weekly posts, Facebook and Instagram ads and Google Maps listing that bring new customers",
+  },
+  {
+    href: "/software",
+    title: "Business software",
+    text: "QR menus, booking systems, stock and accounts systems and admin dashboards made for your business",
   },
 ];
 

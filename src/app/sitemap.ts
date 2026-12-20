@@ -9,6 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/chatbots`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/video`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/automation`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/marketing`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/software`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/terms`, lastModified, changeFrequency: "yearly", priority: 0.3 },
   ];

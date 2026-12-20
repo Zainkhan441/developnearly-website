@@ -21,6 +21,8 @@ import {
   BellRing,
   Sheet,
   ShoppingCart,
+  Megaphone,
+  LayoutDashboard,
 } from "lucide-react";
 import { useState } from "react";
 import { projects } from "../data/projects";
@@ -76,13 +78,15 @@ export const CHOICES = [
   { href: "/websites", icon: Globe, title: "Website", text: "Business sites & online stores", tone: "from-[#0ea5e9] to-[#0369a1]", image: "/work/alaska-restaurant.webp" },
   { href: "/chatbots", icon: Bot, title: "AI Assistant", text: "Replies to customers 24/7", tone: "from-[#7c3aed] to-[#4c1d95]", image: "" },
   { href: "/automation", icon: Zap, title: "Automation", text: "Orders & alerts on autopilot", tone: "from-[#10b981] to-[#047857]", image: "" },
+  { href: "/marketing", icon: Megaphone, title: "Marketing", text: "Posts, ads & Google Maps", tone: "from-[#e11d48] to-[#9f1239]", image: "" },
+  { href: "/software", icon: LayoutDashboard, title: "Business Software", text: "QR menus, bookings & stock", tone: "from-[#d97706] to-[#92400e]", image: "" },
 ];
 
 function Chooser() {
   return (
     <div style={{ animationDelay: "0.2s" }} className="mx-auto mt-9 max-w-4xl animate-hero-fade-up rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-3 backdrop-blur-md sm:p-4">
       <p className="px-2 pb-3 pt-1 text-left text-sm font-semibold text-white/80 sm:text-base">What do you need?</p>
-      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
         {CHOICES.map((c) => (
           <Link
             key={c.title}
