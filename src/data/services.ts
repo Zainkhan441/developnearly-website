@@ -166,6 +166,8 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       "Podcast clips",
       "Ad videos for businesses",
       "Social media content",
+      "Weekly social media posts",
+      "Facebook & Instagram ads setup",
     ],
     startingFrom: "$59",
     packagesNote:
@@ -303,6 +305,9 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       "Website redesigns",
       "Booking & order systems",
       "Admin panels & dashboards",
+      "QR menus for restaurants",
+      "Google Business Profile setup",
+      "Installable app version of your site",
     ],
     startingFrom: "$199",
     packagesNote:

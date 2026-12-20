@@ -331,7 +331,7 @@ export function AutomationSection({ asH1 = false }: { asH1?: boolean }) {
               New order or new lead? You get an alert on your phone in seconds, it is saved in your Google Sheet and your customer gets a thank you email, all by itself while you focus on your business
             </p>
             <ul className="mt-6 space-y-3">
-              {["Instant alert on your phone for every new order or lead", "Orders and leads saved to Google Sheets automatically", "Thank you, follow-up and reminder emails to your customers", "Daily or weekly sales and lead reports in your inbox", "Invoices and receipts made automatically as PDF", "Works with your website, your AI assistant or your order form"].map((t) => (
+              {["Instant alert on your phone for every new order or lead", "Orders and leads saved to Google Sheets automatically", "Thank you, follow-up and reminder emails to your customers", "Daily or weekly sales and lead reports in your inbox", "Invoices and receipts made automatically as PDF", "Sales and stock sheets that do the maths for you, filled from a simple phone form", "Works with your website, your AI assistant or your order form"].map((t) => (
                 <li key={t} className="flex items-start gap-3 text-[15px] text-white/90">
                   <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" strokeWidth={3} />
                   {t}
