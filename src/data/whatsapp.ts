@@ -18,7 +18,7 @@ const details = (choice: Choice) => {
   if (choice.service === "chatbot") {
     if (choice.channels)
       parts.push(
-        choice.channels === "website" ? "on your website" : choice.channels === "whatsapp" ? "on WhatsApp" : "on your website and WhatsApp",
+        choice.channels === "website" ? "on your website" : choice.channels === "whatsapp" ? "as a share link" : "on your website and as a share link",
       );
     const t = TIMING_OPTIONS.find((o) => o.id === choice.timing);
     if (t) parts.push(t.label.toLowerCase());

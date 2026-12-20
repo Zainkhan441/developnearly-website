@@ -124,7 +124,7 @@ const SERVICE_CARDS = [
     tag: "WEBSITES",
     title: "Websites that turn visitors into customers",
     text: "Fast, mobile-friendly websites, landing pages and online stores for businesses",
-    points: ["Business websites & landing pages", "Online stores", "WhatsApp & Google-ready"],
+    points: ["Business websites & online stores", "Booking systems & dashboards", "WhatsApp & Google-ready"],
     image: "/work/alaska-restaurant.webp",
     color: "from-[#0ea5e9]/40",
   },
@@ -328,10 +328,10 @@ export function AutomationSection({ asH1 = false }: { asH1?: boolean }) {
               <h2 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Stop doing the same work every day</h2>
             )}
             <p className="mt-5 text-base leading-relaxed text-mist sm:text-lg">
-              New order or new lead? You get a WhatsApp alert in seconds, it is saved in your Google Sheet and your customer gets a thank you email, all by itself while you focus on your business
+              New order or new lead? You get an alert on your phone in seconds, it is saved in your Google Sheet and your customer gets a thank you email, all by itself while you focus on your business
             </p>
             <ul className="mt-6 space-y-3">
-              {["Instant WhatsApp alert to you for every new order or lead", "Orders and leads saved to Google Sheets automatically", "Thank you and follow-up emails to your customers", "Works with your website, your AI assistant or your order form"].map((t) => (
+              {["Instant alert on your phone for every new order or lead", "Orders and leads saved to Google Sheets automatically", "Thank you, follow-up and reminder emails to your customers", "Daily or weekly sales and lead reports in your inbox", "Invoices and receipts made automatically as PDF", "Works with your website, your AI assistant or your order form"].map((t) => (
                 <li key={t} className="flex items-start gap-3 text-[15px] text-white/90">
                   <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" strokeWidth={3} />
                   {t}
@@ -353,7 +353,7 @@ export function AutomationSection({ asH1 = false }: { asH1?: boolean }) {
               {[
                 { icon: ShoppingCart, title: "New order", text: "Floral dress from your website", c: "bg-[#2563eb]" },
                 { icon: Sheet, title: "Saved to Google Sheets", text: "Row added automatically", c: "bg-emerald-500" },
-                { icon: BellRing, title: "WhatsApp alert sent", text: "To you, in one second", c: "bg-[#25D366]" },
+                { icon: BellRing, title: "Alert sent to you", text: "On your phone, in one second", c: "bg-[#25D366]" },
                 { icon: MessageSquareText, title: "Customer thanked", text: "Thank you email sent", c: "bg-[#7c3aed]" },
               ].map((r, i, arr) => (
                 <div key={r.title} className="relative flex items-center gap-4 py-3">
@@ -381,7 +381,7 @@ export function AutomationSection({ asH1 = false }: { asH1?: boolean }) {
               </p>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {[
-                  { t: "Alerts where you want them", d: "WhatsApp, email or Telegram" },
+                  { t: "Alerts where you want them", d: "Phone notification, email or Telegram" },
                   { t: "Your data where you want it", d: "Google Sheets, Excel or your own dashboard" },
                   { t: "Your own messages", d: "Written in your words and your language" },
                   { t: "Something else in mind?", d: "Tell us your idea and we build it for you" },

@@ -123,14 +123,14 @@ export const NICHE_PAGES: NichePage[] = [
   },
   {
     slug: "whatsapp-chatbot-for-orders-pakistan",
-    title: "WhatsApp Chatbot for Taking Orders in Pakistan | DevelopNearly",
+    title: "AI Chatbot for Taking Orders in Pakistan | DevelopNearly",
     description:
-      "An AI assistant for Pakistani businesses that answers customers on WhatsApp and your website, shows products with prices and takes orders day and night",
-    eyebrow: "WHATSAPP AI ASSISTANT FOR ORDERS",
-    h1: "WhatsApp chatbot for taking orders in Pakistan",
+      "An AI assistant for Pakistani businesses that answers customers on your website or a share link, shows products with prices, takes orders day and night and sends them to your WhatsApp",
+    eyebrow: "AI ASSISTANT FOR ORDERS",
+    h1: "AI chatbot for taking orders in Pakistan",
     intro: [
       "Most small businesses in Pakistan take orders on WhatsApp, and most of those chats ask the same questions about price, sizes, delivery and timing",
-      "DevelopNearly builds an AI assistant trained on your own products and prices, so customers get answers in seconds on WhatsApp and on your website, see product photos with real prices and place an order without waiting for you to wake up",
+      "DevelopNearly builds an AI assistant trained on your own products and prices, so customers get answers in seconds on your website or through a link you share on Instagram and WhatsApp, see product photos with real prices and place an order without waiting for you to wake up",
       "You try a free demo assistant built for your business first, ask it anything your customers would ask, and pay only after delivery",
     ],
     includedTitle: "What the assistant can do for your business",
@@ -153,7 +153,7 @@ export const NICHE_PAGES: NichePage[] = [
       "Share your website, catalogue or price list with us",
       "We build a free demo assistant trained on your products and policies",
       "You test it like a customer and we fix anything that sounds wrong",
-      "After approval and payment, we connect it to your website and WhatsApp",
+      "After approval and payment, we add it to your website or give you your share link",
     ],
     portfolio: ["Aysh Collection", "Alaska Restaurant", "Dynamic Gym"],
     faqs: [
@@ -166,8 +166,8 @@ export const NICHE_PAGES: NichePage[] = [
         a: "Yes, it collects the product, quantity, name, phone and address, shows the total and asks the customer to confirm before sending the order to you",
       },
       {
-        q: "Does it work on my website as well as WhatsApp?",
-        a: "Yes, the same assistant can live on your website, on WhatsApp, or on both together",
+        q: "Can I use it without a website?",
+        a: "Yes, you get a share link you can put in your Instagram bio, WhatsApp status and posts, and every order still reaches your WhatsApp",
       },
       {
         q: "Can I try it before paying?",
@@ -175,9 +175,9 @@ export const NICHE_PAGES: NichePage[] = [
       },
     ],
     related: ["small-business-website-development-pakistan", "restaurant-website-whatsapp-ordering-pakistan", "salon-website-online-booking-pakistan"],
-    serviceName: "WhatsApp AI assistant for orders",
+    serviceName: "AI assistant for orders",
     servicePath: "/chatbots",
-    whatsappText: "Hi DevelopNearly! I want an AI assistant that takes orders on WhatsApp. Can I see a free demo?",
+    whatsappText: "Hi DevelopNearly! I want an AI assistant that takes orders for my business. Can I see a free demo?",
   },
   {
     slug: "restaurant-website-whatsapp-ordering-pakistan",

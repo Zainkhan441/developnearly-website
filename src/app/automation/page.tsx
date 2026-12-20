@@ -5,7 +5,7 @@ import { faqSchema, jsonLdScript, pageMetadata, serviceSchema } from "../../data
 
 const title = "Business Automation in Pakistan | DevelopNearly";
 const description =
-  "Business automation in Pakistan with WhatsApp alerts for every order, orders saved to Google Sheets and automatic customer follow ups, set up around how your business works";
+  "Business automation in Pakistan with instant alerts for every order, orders saved to Google Sheets, automatic emails, reports and invoices, set up around how your business works";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/automation" });
 

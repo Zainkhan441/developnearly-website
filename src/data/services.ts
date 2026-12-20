@@ -301,6 +301,8 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       "WhatsApp & contact forms",
       "Google-friendly (SEO) setup",
       "Website redesigns",
+      "Booking & order systems",
+      "Admin panels & dashboards",
     ],
     startingFrom: "$199",
     packagesNote:
@@ -416,8 +418,9 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       "Answers questions 24/7",
       "Takes orders, details and customer numbers",
       "Books appointments",
-      "Sends orders to WhatsApp",
-      "Works on your website and WhatsApp",
+      "Sends orders to your WhatsApp",
+      "Works on your website or as a share link",
+      "Your own panel to see every chat",
       "Trained on your prices and services",
       "Free demo chatbot first",
     ],
@@ -473,7 +476,7 @@ export const SERVICES: Record<ServiceKey, ServiceInfo> = {
       { title: "Tell us about your business", text: "Your website, menu or price list, and what the chatbot should do" },
       { title: "We build it", text: "Your chatbot is trained on your business and tested on a preview link" },
       { title: "You try it", text: `Ask it anything and ask for changes, ${REVISIONS} revisions are free` },
-      { title: "Go live", text: "We connect it to your website and WhatsApp, and show you how it works" },
+      { title: "Go live", text: "We add it to your website or give you a share link for Instagram and WhatsApp, and show you how it works" },
     ],
     faqs: [
       PAY_FAQ,
@@ -559,8 +562,8 @@ export type ChannelKey = "website" | "whatsapp" | "both";
 /** Where the chatbot works (chatbot branch, step 3). */
 export const CHANNEL_OPTIONS: Array<{ id: ChannelKey; label: string; hint: string }> = [
   { id: "website", label: "Your website", hint: "Customers chat with it on your site" },
-  { id: "whatsapp", label: "WhatsApp", hint: "Customers chat with it on WhatsApp" },
-  { id: "both", label: "Both", hint: "Your website and WhatsApp, together" },
+  { id: "whatsapp", label: "Share link", hint: "A link for your Instagram bio and WhatsApp status" },
+  { id: "both", label: "Both", hint: "Your website and a share link, together" },
 ];
 
 /**
@@ -735,7 +738,7 @@ function webPackage(target: number, purpose: string, name: string, tagline: stri
  * like the video and website packages. The card shows the "On request"
  * label instead of a number. Basic answers questions day and night;
  * Advanced also takes and confirms orders, books appointments and
- * connects to WhatsApp. `monthly` is unused: chatbots are one-time,
+ * sends them to WhatsApp. `monthly` is unused: chatbots are one-time,
  * like websites.
  */
 function chatbotPackage(target: number, purpose: string, name: string, tagline: string, monthly: boolean, opts: Opts): Package {
@@ -751,8 +754,8 @@ function chatbotPackage(target: number, purpose: string, name: string, tagline: 
   if (name === "Advanced") {
     features.push("Takes and confirms orders");
     features.push("Books appointments for you");
-    features.push("Connected to WhatsApp");
-    features.push("Order and booking notifications on WhatsApp");
+    features.push("Orders and bookings sent to your WhatsApp");
+    features.push("Your own panel to see every chat and reply yourself");
   }
   features.push(`${REVISIONS} free revisions`);
   return { name, price: CHATBOT_PRICE_LABEL, value: target, tagline, features };
