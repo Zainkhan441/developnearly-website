@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     "website development Karachi",
     "small business website Pakistan",
     "AI assistant for business Pakistan",
-    "WhatsApp chatbot for orders",
+    "AI chatbot for orders",
     "faceless YouTube documentary editor",
   ],
   authors: [{ name: "DevelopNearly", url: "https://developnearly.online" }],
